@@ -142,7 +142,9 @@ export default function ConteudoPanel() {
         Editar produtos
       </button>
     </p>
-      {ficha.length > 0 && <FichaDoProduto campos={ficha} />}
+      {ficha.length > 0 && (
+        <FichaDoProduto campos={ficha} uid={selectedUid} conteudo={selection.content} />
+      )}
     </>
   );
   // Peças da página de categoria: nome, descrição e FAQ são do cadastro da categoria.

@@ -346,3 +346,20 @@
   opacity: 0.5;
   cursor: default;
 }
+
+/* Descrição/ficha que vem do produto da loja: travada, cinza (o texto é o do cadastro). */
+.fichaTravada {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  opacity: 0.55;
+  filter: grayscale(1);
+  cursor: not-allowed;
+}
+.campoDaSecao fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
