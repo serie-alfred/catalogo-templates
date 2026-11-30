@@ -2,6 +2,7 @@ import React from 'react';
 
 import Spot07 from '@/components/templates/common/template_7/Spot';
 import CardDaLoja from '@/components/templates/CardDaLoja';
+import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
 
 import styles from './index.module.css';
@@ -19,7 +20,17 @@ import styles from './index.module.css';
  */
 const SLOTS = ['r1', 'r2', 'r3', 'r4'];
 
+/** O conteúdo da seção: o `title` nativo da seção CrossSellingShelf (CMS). O "Ver mais" é fixo do tema. */
+interface ProductRelated07Conteudo {
+  title?: string;
+}
+
+const MOCK: ProductRelated07Conteudo = {
+  title: 'Produtos relacionados',
+};
+
 export default function ProductRelated07() {
+  const { title } = useConteudoDaSecao(MOCK);
   // Os da loja, menos o primeiro (é ele que a PDP mostra), quando há mais de um.
   const daLoja = useProdutosDaLoja();
   const daPdp = daLoja && daLoja.length > 1 ? daLoja.slice(1) : daLoja;
@@ -30,9 +41,11 @@ export default function ProductRelated07() {
     /* envelope só do catálogo: carrega o container-type das @container */
     <div className={styles.crossSellingShelf07Box}>
       <section className={`section section-product-shelf layout__section ${styles.crossSellingShelf07}`}>
-        <h2 className="text__title-section layout__content" data-role="related-title">
-          Produtos relacionados
-        </h2>
+        {title && (
+          <h2 className="text__title-section layout__content" data-role="related-title">
+            {title}
+          </h2>
+        )}
         <div data-fs-product-shelf>
           <a className={styles.more} href="#relacionados">
             Ver mais →
@@ -51,3 +64,6 @@ export default function ProductRelated07() {
     </div>
   );
 }
+
+/** O mock da seção, para o painel Conteúdo mostrar o valor de partida de cada campo. */
+ProductRelated07.conteudoPadrao = MOCK;

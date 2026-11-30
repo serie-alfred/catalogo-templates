@@ -74,6 +74,7 @@ interface CategoryMain16Conteudo {
   priceUpToLabel?: string;
   priceBetweenLabel?: string;
   priceOverLabel?: string;
+  priceTitle?: string;
   resultsLabel?: string;
   emptyCountLabel?: string;
   emptyTitle?: string;
@@ -110,6 +111,7 @@ const MOCK: CategoryMain16Conteudo = {
   priceUpToLabel: 'Até {max}',
   priceBetweenLabel: '{min} a {max}',
   priceOverLabel: 'Acima de {min}',
+  priceTitle: 'Preço',
   resultsLabel: 'Ver {total} produtos',
   emptyCountLabel: '0 resultados',
   emptyTitle: 'Ops! Não achamos nada para',
@@ -465,6 +467,7 @@ export default function CategoryMain16() {
     priceUpToLabel,
     priceBetweenLabel,
     priceOverLabel,
+    priceTitle,
     resultsLabel,
     emptyCountLabel,
     emptyTitle,
@@ -502,8 +505,8 @@ export default function CategoryMain16() {
   const loading = false;
   const rawFacets: RawFacet16[] = mockFacets16;
   const facets = useMemo(
-    () => pickFacets(rawFacets, 0, SPEC_FACET_KEY),
-    [rawFacets]
+    () => pickFacets(rawFacets, 0, SPEC_FACET_KEY).map(f => (f.kind === 'price' ? { ...f, label: priceTitle || f.label } : f)),
+    [rawFacets, priceTitle]
   );
   const priceFacet = facets.find(f => f.kind === 'price');
   const specFacet = facets.find(f => f.spec);

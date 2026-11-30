@@ -61,23 +61,26 @@ const ChevronRight = () => (
   </svg>
 );
 
-/** O conteúdo da seção: os campos do `section.schema` do Showcase05 que o cabeçalho desenha. */
+/** O conteúdo da seção: os campos do `section.schema` do Showcase05 que a réplica desenha (cabeçalho e selo dos cards). */
 interface Showcase05Conteudo {
   title?: string;
   link?: string;
   viewAllLabel?: string;
+  /** Selo sobre a imagem dos cards da vitrine (o `badge` do schema). */
+  badge?: string;
 }
 
 const MOCK: Showcase05Conteudo = {
   title: 'Vitrine de Ofertas',
   link: '#',
   viewAllLabel: 'Ver Todos',
+  badge: 'NOVO',
 };
 
 export default function Showcase() {
   const { selections } = useLayout();
   const daLoja = useProdutosDaLoja();
-  const { title, link, viewAllLabel } = useConteudoDaSecao(MOCK);
+  const { title, link, viewAllLabel, badge } = useConteudoDaSecao(MOCK);
   const swiperRef = useRef<SwiperType | null>(null);
   const [isBeginning, setIsBeginning] = useState(true);
   const [isEnd, setIsEnd] = useState(false);
@@ -151,9 +154,9 @@ export default function Showcase() {
                 itemType="https://schema.org/SomeProducts"
               >
                 {Component ? (
-                  <Component soCard produto={daLoja?.[index]} />
+                  <Component soCard produto={daLoja?.[index]} badge={badge} />
                 ) : (
-                  <Spot soCard produto={daLoja?.[index]} />
+                  <Spot soCard produto={daLoja?.[index]} badge={badge} />
                 )}
               </SwiperSlide>
             ))}

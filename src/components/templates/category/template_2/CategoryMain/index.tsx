@@ -11,6 +11,7 @@ import Spot from '@/components/templates/common/template_2/Spot';
 interface CategoryMain02Conteudo {
   pageSize?: number;
   filterLabel?: string;
+  clearAllLabel?: string;
   sortButtonLabel?: string;
   sortLabel?: string;
   emptyMessage?: string;
@@ -19,13 +20,14 @@ interface CategoryMain02Conteudo {
 const MOCK: CategoryMain02Conteudo = {
   pageSize: 12,
   filterLabel: 'Filtrar',
+  clearAllLabel: 'Limpar',
   sortButtonLabel: 'Ordenar Por',
   sortLabel: 'Ordenar por',
   emptyMessage: 'Nenhum produto encontrado',
 };
 
 const CategoryMain = () => {
-  const { pageSize, filterLabel, sortButtonLabel, sortLabel, emptyMessage } =
+  const { pageSize, filterLabel, clearAllLabel, sortButtonLabel, sortLabel, emptyMessage } =
     useConteudoDaSecao(MOCK);
   const [showFilters, setShowFilters] = useState(false);
   const [showSort, setShowSort] = useState(false);
@@ -142,7 +144,21 @@ const CategoryMain = () => {
         </div>
       </div>
 
-      <span className={styles.filterTitleForm} data-role="filter-title">{filterLabel}</span>
+      <span className={styles.filterTitleForm} data-role="filter-title">
+        {filterLabel}
+        {clearAllLabel && (
+          <button type="button" className={styles.filterButtonClear} data-role="filter-clear">
+            {clearAllLabel}
+            <svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M17.75 9.66699V19.1114C17.75 20.1546 16.9043 21.0003 15.8611 21.0003H8.30556C7.26235 21.0003 6.41667 20.1546 6.41667 19.1114V9.66699" stroke="#0F0F0F" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
+              <path d="M10.1944 10.6115V17.2226" stroke="#0F0F0F" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
+              <path d="M13.9722 10.6115V17.2226" stroke="#0F0F0F" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
+              <path d="M19.1666 6.83367H4.99996" stroke="#0F0F0F" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
+              <path d="M15.8611 6.8337L15.3473 5.29237C15.0903 4.52068 14.3681 4.00017 13.5548 4.00037H10.6119C9.7978 3.99936 9.07466 4.52002 8.81742 5.29237L8.30553 6.8337" stroke="#0F0F0F" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
+            </svg>
+          </button>
+        )}
+      </span>
 
       <form className={styles.filterForm} method="get">
         <input type="hidden" name="loja" value="1" />

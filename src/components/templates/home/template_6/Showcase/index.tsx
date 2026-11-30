@@ -10,17 +10,18 @@ import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
 
 /**
- * Conteúdo: o `title` do `section.schema` do Showcase06 do starter, com o mock por
- * baixo do que o CS subir. O subtítulo não tem campo no schema e segue fixo;
- * `collectionId`, `collectionUrl`, `numberOfItems` e `sort` ficam fora (os
+ * Conteúdo: o `title` e o `subtitle` do `section.schema` do Showcase06 do starter, com o
+ * mock por baixo do que o CS subir; `collectionId`, `collectionUrl`, `numberOfItems` e `sort` ficam fora (os
  * produtos do preview são os cards de exemplo).
  */
 interface ShowcaseConteudo {
   title?: string;
+  subtitle?: string;
 }
 
 const MOCK: ShowcaseConteudo = {
   title: 'Vitrine de Ofertas',
+  subtitle: 'Confira as novidades da semana',
 };
 
 export default function Showcase() {
@@ -28,7 +29,7 @@ export default function Showcase() {
   const daLoja = useProdutosDaLoja();
   // Com produtos da loja, um slot por produto; sem, os 4 de exemplo.
   const posicoes = daLoja ? daLoja.map((_, i) => i) : [1, 2, 3, 4];
-  const { title } = useConteudoDaSecao(MOCK);
+  const { title, subtitle } = useConteudoDaSecao(MOCK);
 
   // Filtra os spots selecionados
   const selectedSpots = selections.filter(item => item.layoutKey === 'spot');
@@ -37,7 +38,7 @@ export default function Showcase() {
       <div className={`${styles.showcaseContainer} component__container`}>
         <div className={styles.showcaseTitle}>
           {title && <h2>{title}</h2>}
-          <span>Confira as novidades da semana</span>
+          {subtitle && <span>{subtitle}</span>}
         </div>
 
         <div className={styles.showcaseWrapper}>

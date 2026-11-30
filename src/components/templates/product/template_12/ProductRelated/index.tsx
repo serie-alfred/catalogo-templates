@@ -12,6 +12,7 @@ import CardDaLoja from '@/components/templates/CardDaLoja';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
 
 import styles from './index.module.css';
+import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 
 /**
  * Espelha os relacionados da família 12 do faststore.starter (desenho `ProductRelated12`):
@@ -39,7 +40,17 @@ const Seta = ({ dir }: { dir: 'prev' | 'next' }) => (
   </svg>
 );
 
+/** O conteúdo da seção: o `title` nativo da seção CrossSellingShelf (CMS). */
+interface ProductRelated12Conteudo {
+  title?: string;
+}
+
+const MOCK: ProductRelated12Conteudo = {
+  title: 'Quem comprou, também levou',
+};
+
 export default function ProductRelated12() {
+  const conteudo = useConteudoDaSecao(MOCK);
   // Os da loja, menos o primeiro (é ele que a PDP mostra), quando há mais de um.
   const daLoja = useProdutosDaLoja();
   const daPdp = daLoja && daLoja.length > 1 ? daLoja.slice(1) : daLoja;
@@ -79,7 +90,7 @@ export default function ProductRelated12() {
   return (
     <div className={styles.crossSellingShelf12Box}>
       <section className={`section section-product-shelf layout__section ${styles.crossSellingShelf12}`}>
-        <h2 className="text__title-section layout__content">Quem comprou, também levou</h2>
+        <h2 className="text__title-section layout__content">{conteudo.title}</h2>
         <div data-fs-product-shelf>
           <div className={styles.productShowcase12} data-lista="productShowcase12" id="quem-comprou-tambem-levou" data-role="rel-carousel">
             {/* As fontes da família (o título é o h2 nativo da seção, fora deste nó). */}
@@ -112,3 +123,6 @@ export default function ProductRelated12() {
     </div>
   );
 }
+
+/** O mock da seção, para o painel Conteúdo mostrar o valor de partida de cada campo. */
+ProductRelated12.conteudoPadrao = MOCK;

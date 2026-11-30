@@ -29,12 +29,18 @@ interface ProductDescription17Conteudo {
   specsTitle?: string;
   /** Especificações a esconder, separadas por vírgula ("Composição, Níveis de garantia"). */
   hiddenSpecs?: string;
+  /** Rótulo da linha da marca na ficha (vazio = sem a linha). */
+  brandLabel?: string;
+  /** Rótulo da linha da referência na ficha (vazio = sem a linha). */
+  referenceLabel?: string;
 }
 
 const MOCK: ProductDescription17Conteudo = {
   title: 'Sobre o produto',
   specsTitle: 'Especificações',
   hiddenSpecs: 'Composição, Níveis de garantia',
+  brandLabel: 'Marca',
+  referenceLabel: 'Referência',
 };
 
 const NOME = 'Ração Premium Cães Adultos Frango e Arroz 15 kg';
@@ -71,7 +77,7 @@ const norm = (s: string) =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
 
 export default function ProductDescription17() {
-  const { title, specsTitle, hiddenSpecs } = useConteudoDaSecao(MOCK);
+  const { title, specsTitle, hiddenSpecs, brandLabel, referenceLabel } = useConteudoDaSecao(MOCK);
   const escondidas = new Set(
     String(hiddenSpecs ?? '')
       .split(',')
@@ -85,6 +91,15 @@ export default function ProductDescription17() {
   // Os destaques do exemplo não são do cliente: com produto, só a descrição, a ficha e a foto.
   const features = produto ? [] : FEATURES;
   const specs = (produto ? produto.specs : SPECS).filter(s => !escondidas.has(norm(s.name)));
+  // Marca e referência do produto da loja, na frente da ficha, com o rótulo do CS (o exemplo não tem).
+  const cadastro = [
+    { name: brandLabel, value: produto?.brand ?? '' },
+    { name: referenceLabel, value: produto?.id ?? '' },
+  ];
+  for (const c of cadastro.reverse()) {
+    if (c.name && c.value && !specs.some(sp => norm(sp.name) === norm(c.name!)))
+      specs.unshift({ name: c.name, value: c.value });
+  }
 
   return (
     <div className={styles.productDescription17Box}>

@@ -16,8 +16,8 @@ import styles from './index.module.css';
  *
  * Os rótulos e o tamanho da página são do CMS e vêm do `useConteudoDaSecao`; as
  * avaliações são as de exemplo (o preview não tem Reviews and Ratings). O tipo não traz
- * `emptyText` nem `formError`: o exemplo sempre tem avaliações e o envio sempre dá certo
- * (o 1-conteudo os lista como não desenhados).
+ * `formError`: o envio sempre dá certo (o 1-conteudo o lista como não desenhado). O `emptyText`
+ * está no tipo e no ramo sem avaliações, que o exemplo (sempre com avaliações) não mostra.
  */
 
 interface ProductReviews09Conteudo {
@@ -27,6 +27,7 @@ interface ProductReviews09Conteudo {
   starPlural?: string;
   writeLabel?: string;
   moreLabel?: string;
+  emptyText?: string;
   pageSize: number;
   pageSizeMobile: number;
   formRatingLabel?: string;
@@ -44,6 +45,7 @@ const MOCK: ProductReviews09Conteudo = {
   starPlural: 'estrelas',
   writeLabel: 'Escrever avaliação',
   moreLabel: 'Ver mais avaliações',
+  emptyText: 'Este produto ainda não tem avaliações. Conte o que achou.',
   pageSize: 3,
   pageSizeMobile: 2,
   formRatingLabel: 'Sua nota',
@@ -166,6 +168,8 @@ export default function ProductReviews09({ isMobile = false }: { isMobile?: bool
               {m.title}
             </h2>
 
+            {total > 0 ? (
+              <>
             <div className={styles.average} data-role="rv-average">
               <span className={styles.averageValue} aria-hidden="true">
                 {average(avg)}
@@ -191,6 +195,10 @@ export default function ProductReviews09({ isMobile = false }: { isMobile?: bool
                 </li>
               ))}
             </ul>
+              </>
+            ) : (
+              m.emptyText && <p className={styles.empty}>{m.emptyText}</p>
+            )}
 
             <button
               type="button"

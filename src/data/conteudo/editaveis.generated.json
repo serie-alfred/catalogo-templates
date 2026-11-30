@@ -235,14 +235,17 @@
     "BannerDuplo02": {
       "Tray": [
         "title",
+        "titleUrl",
         "banners"
       ],
       "Wake 2.0": [
         "title",
+        "titleUrl",
         "banners"
       ],
       "Nuvemshop": [
         "title",
+        "titleUrl",
         "banners"
       ]
     },
@@ -536,7 +539,8 @@
         "description",
         "image.desktop",
         "image.mobile",
-        "image.alt"
+        "image.alt",
+        "image.url"
       ],
       "Wake 2.0": [
         "eyebrow",
@@ -1308,11 +1312,13 @@
     },
     "CategoryDescription06": {
       "Tray": [
+        "showSeoTitle",
         "faqTitle",
         "readMoreLabel",
         "readLessLabel"
       ],
       "Wake 2.0": [
+        "showSeoTitle",
         "faqTitle",
         "readMoreLabel",
         "readLessLabel"
@@ -1520,6 +1526,7 @@
     "CategoryMain02": {
       "Tray": [
         "filterLabel",
+        "clearAllLabel",
         "sortButtonLabel",
         "sortLabel",
         "emptyMessage"
@@ -1527,6 +1534,7 @@
       "Wake 2.0": [
         "pageSize",
         "filterLabel",
+        "clearAllLabel",
         "sortButtonLabel",
         "sortLabel",
         "emptyMessage"
@@ -1541,20 +1549,30 @@
     "CategoryMain06": {
       "Tray": [
         "filterLabel",
-        "sortLabel"
+        "sortLabel",
+        "resultsLabel",
+        "clearAllLabel",
+        "priceLabel"
       ],
       "Wake 2.0": [
         "filterLabel",
         "sortLabel",
+        "resultsLabel",
+        "clearAllLabel",
+        "priceLabel",
         "colorSwatches"
       ],
       "Nuvemshop": [
         "filterLabel",
-        "sortLabel"
+        "sortLabel",
+        "resultsLabel",
+        "clearAllLabel",
+        "priceLabel"
       ]
     },
     "CategoryMain07": {
       "Tray": [
+        "sizeGuideTitle",
         "subtitle",
         "resultsNoun",
         "filtersTitle",
@@ -1562,6 +1580,8 @@
         "sortLabel"
       ],
       "Wake 2.0": [
+        "sizeGuideTitle",
+        "sizeGuideItems",
         "subtitle",
         "resultsNoun",
         "filtersTitle",
@@ -1569,6 +1589,7 @@
         "sortLabel"
       ],
       "Nuvemshop": [
+        "sizeGuideTitle",
         "subtitle",
         "resultsNoun",
         "filtersTitle",
@@ -1779,6 +1800,7 @@
         "priceUpToLabel",
         "priceBetweenLabel",
         "priceOverLabel",
+        "priceTitle",
         "selectedOneLabel",
         "selectedManyLabel",
         "resultsLabel",
@@ -1807,6 +1829,7 @@
         "priceUpToLabel",
         "priceBetweenLabel",
         "priceOverLabel",
+        "priceTitle",
         "selectedOneLabel",
         "selectedManyLabel",
         "resultsLabel",
@@ -1834,6 +1857,7 @@
         "priceUpToLabel",
         "priceBetweenLabel",
         "priceOverLabel",
+        "priceTitle",
         "selectedOneLabel",
         "selectedManyLabel",
         "resultsLabel",
@@ -1864,6 +1888,7 @@
         "priceUpToLabel",
         "priceBetweenLabel",
         "priceOverLabel",
+        "priceTitle",
         "resultsLabel",
         "progressLabel",
         "loadMoreLabel",
@@ -1893,6 +1918,7 @@
         "priceUpToLabel",
         "priceBetweenLabel",
         "priceOverLabel",
+        "priceTitle",
         "resultsLabel",
         "progressLabel",
         "loadMoreLabel",
@@ -1921,6 +1947,7 @@
         "priceUpToLabel",
         "priceBetweenLabel",
         "priceOverLabel",
+        "priceTitle",
         "resultsLabel",
         "progressLabel",
         "loadMoreLabel",
@@ -1947,6 +1974,7 @@
         "priceUpToLabel",
         "priceBetweenLabel",
         "priceOverLabel",
+        "priceTitle",
         "resultsLabel",
         "rangeLabel",
         "emptyArtBig",
@@ -1974,6 +2002,7 @@
         "priceUpToLabel",
         "priceBetweenLabel",
         "priceOverLabel",
+        "priceTitle",
         "resultsLabel",
         "rangeLabel",
         "emptyArtBig",
@@ -2000,6 +2029,7 @@
         "priceUpToLabel",
         "priceBetweenLabel",
         "priceOverLabel",
+        "priceTitle",
         "resultsLabel",
         "rangeLabel",
         "emptyArtBig",
@@ -2023,6 +2053,10 @@
         "clearAllLabel",
         "resultsLabel",
         "sizeTitle",
+        "priceTitle",
+        "priceUpToLabel",
+        "priceBetweenLabel",
+        "priceOverLabel",
         "sizeGuideLabel",
         "sizeGuideUrl",
         "progressLabel",
@@ -2045,6 +2079,10 @@
         "clearAllLabel",
         "resultsLabel",
         "sizeTitle",
+        "priceTitle",
+        "priceUpToLabel",
+        "priceBetweenLabel",
+        "priceOverLabel",
         "sizeGuideLabel",
         "sizeGuideUrl",
         "progressLabel",
@@ -2067,6 +2105,10 @@
         "clearAllLabel",
         "resultsLabel",
         "sizeTitle",
+        "priceTitle",
+        "priceUpToLabel",
+        "priceBetweenLabel",
+        "priceOverLabel",
         "sizeGuideLabel",
         "sizeGuideUrl",
         "progressLabel",
@@ -2094,6 +2136,7 @@
         "priceUpToLabel",
         "priceBetweenLabel",
         "priceOverLabel",
+        "priceTitle",
         "resultsLabel",
         "emptyCountLabel",
         "emptyTitle",
@@ -2120,6 +2163,7 @@
         "priceUpToLabel",
         "priceBetweenLabel",
         "priceOverLabel",
+        "priceTitle",
         "resultsLabel",
         "emptyCountLabel",
         "emptyTitle",
@@ -2145,6 +2189,7 @@
         "priceUpToLabel",
         "priceBetweenLabel",
         "priceOverLabel",
+        "priceTitle",
         "resultsLabel",
         "emptyCountLabel",
         "emptyTitle",
@@ -2170,6 +2215,7 @@
         "priceUpToLabel",
         "priceBetweenLabel",
         "priceOverLabel",
+        "priceTitle",
         "resultsLabel",
         "progressLabel",
         "loadMoreLabel",
@@ -2199,6 +2245,7 @@
         "priceUpToLabel",
         "priceBetweenLabel",
         "priceOverLabel",
+        "priceTitle",
         "resultsLabel",
         "progressLabel",
         "loadMoreLabel",
@@ -2226,6 +2273,7 @@
         "priceUpToLabel",
         "priceBetweenLabel",
         "priceOverLabel",
+        "priceTitle",
         "resultsLabel",
         "progressLabel",
         "loadMoreLabel",
@@ -3341,6 +3389,9 @@
         "redesSociaisTitle",
         "socialFacebook",
         "socialTwitter",
+        "socialInstagram",
+        "socialLinkedin",
+        "socialYoutube",
         "pagamentoTitle",
         "paymentMethods",
         "segurancaTitle",
@@ -3357,6 +3408,9 @@
         "redesSociaisTitle",
         "socialFacebook",
         "socialTwitter",
+        "socialInstagram",
+        "socialLinkedin",
+        "socialYoutube",
         "pagamentoTitle",
         "paymentMethods",
         "segurancaTitle",
@@ -3373,6 +3427,9 @@
         "redesSociaisTitle",
         "socialFacebook",
         "socialTwitter",
+        "socialInstagram",
+        "socialLinkedin",
+        "socialYoutube",
         "pagamentoTitle",
         "paymentMethods",
         "segurancaTitle",
@@ -3525,6 +3582,7 @@
     "Footer04": {
       "Tray": [
         "brandName",
+        "brandTagline",
         "brandDescription",
         "address",
         "socials",
@@ -3540,6 +3598,7 @@
       ],
       "Wake 2.0": [
         "brandName",
+        "brandTagline",
         "brandDescription",
         "address",
         "socials",
@@ -3555,6 +3614,7 @@
       ],
       "Nuvemshop": [
         "brandName",
+        "brandTagline",
         "brandDescription",
         "address",
         "socials",
@@ -4286,7 +4346,6 @@
     "Header03": {
       "Tray": [
         "logo",
-        "topbar.messages",
         "topbar",
         "menu",
         "loginLabel",
@@ -4311,6 +4370,7 @@
         "accountLabel",
         "announcementMessages",
         "brandName",
+        "brandTagline",
         "navItems",
         "megaImage",
         "searchPlaceholder",
@@ -4328,6 +4388,7 @@
         "accountLabel",
         "announcementMessages",
         "brandName",
+        "brandTagline",
         "navItems",
         "megaImage",
         "searchPlaceholder",
@@ -5114,7 +5175,8 @@
         "formTitle",
         "namePlaceholder",
         "emailPlaceholder",
-        "buttonLabel"
+        "buttonLabel",
+        "successMessage"
       ],
       "Nuvemshop": [
         "title",
@@ -5122,7 +5184,8 @@
         "formTitle",
         "namePlaceholder",
         "emailPlaceholder",
-        "buttonLabel"
+        "buttonLabel",
+        "successMessage"
       ]
     },
     "Newsletter09": {
@@ -6068,6 +6131,20 @@
         "dismissLabel"
       ]
     },
+    "ProductBanner01": {
+      "Tray": [
+        "desktopSrc",
+        "mobileSrc",
+        "alt",
+        "href"
+      ],
+      "Wake 2.0": [],
+      "Nuvemshop": [
+        "desktopSrc",
+        "mobileSrc",
+        "alt"
+      ]
+    },
     "ProductDescription07": {
       "Tray": [
         "descEyebrow",
@@ -6142,12 +6219,15 @@
     "ProductDescription11": {
       "Tray": [
         "title",
-        "descriptionLabel"
+        "descriptionLabel",
+        "brandLabel",
+        "referenceLabel"
       ],
       "Wake 2.0": [],
       "Nuvemshop": [
         "title",
-        "descriptionLabel"
+        "descriptionLabel",
+        "brandLabel"
       ]
     },
     "ProductDescription12": {
@@ -6161,55 +6241,75 @@
     },
     "ProductDescription13": {
       "Tray": [
-        "title"
+        "title",
+        "brandLabel",
+        "referenceLabel"
       ],
       "Wake 2.0": [],
       "Nuvemshop": [
-        "title"
+        "title",
+        "brandLabel",
+        "referenceLabel"
       ]
     },
     "ProductDescription14": {
       "Tray": [
         "title",
-        "specsTitle"
+        "specsTitle",
+        "brandLabel",
+        "referenceLabel"
       ],
       "Wake 2.0": [],
       "Nuvemshop": [
         "title",
-        "specsTitle"
+        "specsTitle",
+        "brandLabel",
+        "referenceLabel"
       ]
     },
     "ProductDescription15": {
       "Tray": [
         "eyebrow",
         "title",
-        "titleEmphasis"
+        "titleEmphasis",
+        "brandLabel",
+        "referenceLabel"
       ],
       "Wake 2.0": [],
       "Nuvemshop": [
         "eyebrow",
         "title",
-        "titleEmphasis"
+        "titleEmphasis",
+        "brandLabel",
+        "referenceLabel"
       ]
     },
     "ProductDescription16": {
       "Tray": [
-        "title"
+        "title",
+        "brandLabel",
+        "referenceLabel"
       ],
       "Wake 2.0": [],
       "Nuvemshop": [
-        "title"
+        "title",
+        "brandLabel",
+        "referenceLabel"
       ]
     },
     "ProductDescription17": {
       "Tray": [
         "title",
-        "specsTitle"
+        "specsTitle",
+        "brandLabel",
+        "referenceLabel"
       ],
       "Wake 2.0": [],
       "Nuvemshop": [
         "title",
-        "specsTitle"
+        "specsTitle",
+        "brandLabel",
+        "referenceLabel"
       ]
     },
     "ProductInfo01": {
@@ -6279,6 +6379,15 @@
         "extraAccordion"
       ]
     },
+    "ProductInfo04": {
+      "Tray": [
+        "trustBadges"
+      ],
+      "Wake 2.0": [],
+      "Nuvemshop": [
+        "trustBadges"
+      ]
+    },
     "ProductInfo06": {
       "Tray": [
         "barText",
@@ -6289,6 +6398,8 @@
         "envioText",
         "trocaBold",
         "trocaText",
+        "cashbackText",
+        "descriptionTitle",
         "buyLabel",
         "shareInstagramUrl"
       ],
@@ -6306,6 +6417,7 @@
         "trocaIconUrl",
         "trocaBold",
         "trocaText",
+        "descriptionTitle",
         "buyLabel",
         "shareInstagramUrl"
       ]
@@ -6596,6 +6708,94 @@
         "accordions"
       ]
     },
+    "ProductRelated07": {
+      "Tray": [
+        "title"
+      ],
+      "Wake 2.0": [],
+      "Nuvemshop": [
+        "title"
+      ]
+    },
+    "ProductRelated09": {
+      "Tray": [
+        "title"
+      ],
+      "Wake 2.0": [],
+      "Nuvemshop": []
+    },
+    "ProductRelated10": {
+      "Tray": [
+        "title"
+      ],
+      "Wake 2.0": [],
+      "Nuvemshop": [
+        "title"
+      ]
+    },
+    "ProductRelated11": {
+      "Tray": [
+        "title"
+      ],
+      "Wake 2.0": [],
+      "Nuvemshop": [
+        "title"
+      ]
+    },
+    "ProductRelated12": {
+      "Tray": [
+        "title"
+      ],
+      "Wake 2.0": [],
+      "Nuvemshop": [
+        "title"
+      ]
+    },
+    "ProductRelated13": {
+      "Tray": [
+        "title"
+      ],
+      "Wake 2.0": [],
+      "Nuvemshop": [
+        "title"
+      ]
+    },
+    "ProductRelated14": {
+      "Tray": [
+        "title"
+      ],
+      "Wake 2.0": [],
+      "Nuvemshop": [
+        "title"
+      ]
+    },
+    "ProductRelated15": {
+      "Tray": [
+        "title"
+      ],
+      "Wake 2.0": [],
+      "Nuvemshop": [
+        "title"
+      ]
+    },
+    "ProductRelated16": {
+      "Tray": [
+        "title"
+      ],
+      "Wake 2.0": [],
+      "Nuvemshop": [
+        "title"
+      ]
+    },
+    "ProductRelated17": {
+      "Tray": [
+        "title"
+      ],
+      "Wake 2.0": [],
+      "Nuvemshop": [
+        "title"
+      ]
+    },
     "ProductReviews06": {
       "Tray": [
         "title",
@@ -6614,6 +6814,7 @@
         "starSingular",
         "starPlural",
         "moreLabel",
+        "emptyText",
         "pageSize",
         "pageSizeMobile"
       ],
@@ -6629,6 +6830,7 @@
         "starSingular",
         "starPlural",
         "moreLabel",
+        "emptyText",
         "pageSize"
       ],
       "Wake 2.0": [],
@@ -6642,6 +6844,7 @@
         "countLabel",
         "starSingular",
         "starPlural",
+        "emptyText",
         "dateLabel",
         "customerLabel",
         "ratingLabel",
@@ -6677,6 +6880,7 @@
         "countLabel",
         "starSingular",
         "starPlural",
+        "emptyText",
         "prevLabel",
         "nextLabel",
         "pageSize"
@@ -6692,6 +6896,7 @@
         "countLabel",
         "starSingular",
         "starPlural",
+        "emptyText",
         "prevLabel",
         "nextLabel",
         "pageSize"
@@ -6708,6 +6913,7 @@
         "countLabel",
         "starSingular",
         "starPlural",
+        "emptyText",
         "prevLabel",
         "nextLabel",
         "pageSize"
@@ -6724,6 +6930,7 @@
         "countLabel",
         "starSingular",
         "starPlural",
+        "emptyText",
         "prevLabel",
         "nextLabel",
         "pageSize",
@@ -6741,6 +6948,7 @@
         "countLabel",
         "starSingular",
         "starPlural",
+        "emptyText",
         "prevLabel",
         "nextLabel",
         "pageSize",
@@ -7147,13 +7355,21 @@
     },
     "Showcase01": {
       "Tray": [
-        "title"
+        "title",
+        "description",
+        "link",
+        "viewAllLabel"
       ],
       "Wake 2.0": [
-        "title"
+        "title",
+        "description",
+        "link",
+        "viewAllLabel"
       ],
       "Nuvemshop": [
-        "title"
+        "title",
+        "link",
+        "viewAllLabel"
       ]
     },
     "Showcase02": {
@@ -7208,12 +7424,14 @@
       "Tray": [
         "title",
         "link",
-        "viewAllLabel"
+        "viewAllLabel",
+        "badge"
       ],
       "Wake 2.0": [
         "title",
         "link",
-        "viewAllLabel"
+        "viewAllLabel",
+        "badge"
       ],
       "Nuvemshop": [
         "title",
@@ -7223,27 +7441,35 @@
     },
     "Showcase06": {
       "Tray": [
-        "title"
+        "title",
+        "subtitle"
       ],
       "Wake 2.0": [
-        "title"
+        "title",
+        "subtitle"
       ],
       "Nuvemshop": [
-        "title"
+        "title",
+        "subtitle"
       ]
     },
     "Showcase07": {
       "Tray": [
+        "eyebrow",
         "title",
+        "titleMobile",
         "viewAllLabel",
         "viewAllUrl"
       ],
       "Wake 2.0": [
+        "eyebrow",
         "title",
+        "titleMobile",
         "viewAllLabel",
         "viewAllUrl"
       ],
       "Nuvemshop": [
+        "eyebrow",
         "title",
         "viewAllLabel",
         "viewAllUrl"

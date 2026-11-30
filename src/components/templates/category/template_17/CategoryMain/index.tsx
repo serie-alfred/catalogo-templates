@@ -76,6 +76,7 @@ interface CategoryMain17Conteudo {
   priceUpToLabel?: string;
   priceBetweenLabel?: string;
   priceOverLabel?: string;
+  priceTitle?: string;
   resultsLabel?: string;
   progressLabel?: string;
   loadMoreLabel?: string;
@@ -115,6 +116,7 @@ const MOCK: CategoryMain17Conteudo = {
   priceUpToLabel: 'Até {max}',
   priceBetweenLabel: '{min} a {max}',
   priceOverLabel: 'Acima de {min}',
+  priceTitle: 'Preço',
   resultsLabel: 'Ver {total} produtos',
   progressLabel: 'Você viu {shown} de {total} produtos',
   loadMoreLabel: 'Carregar mais',
@@ -628,6 +630,7 @@ export default function CategoryMain17() {
     priceUpToLabel,
     priceBetweenLabel,
     priceOverLabel,
+    priceTitle,
     resultsLabel,
     progressLabel,
     loadMoreLabel,
@@ -677,8 +680,8 @@ export default function CategoryMain17() {
   const loading = false;
   const rawFacets: RawFacet17[] = mockFacets17;
   const facets = useMemo(
-    () => pickFacets(rawFacets, pageLevel, catLevel, specFacetKey),
-    [rawFacets, pageLevel, catLevel, specFacetKey]
+    () => pickFacets(rawFacets, pageLevel, catLevel, specFacetKey).map(f => (f.kind === 'price' ? { ...f, label: priceTitle || f.label } : f)),
+    [rawFacets, pageLevel, catLevel, specFacetKey, priceTitle]
   );
   const speciesFacet = speciesOn
     ? rawFacets.find(f => f?.key === SPECIES_KEY)

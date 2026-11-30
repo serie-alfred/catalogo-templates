@@ -75,6 +75,7 @@ interface CategoryMain13Conteudo {
   priceBetweenLabel: string;
   /** `{min}`. */
   priceOverLabel: string;
+  priceTitle?: string;
   /** `{total}` vira a contagem. */
   resultsLabel: string;
   /** `{shown}` e `{total}` viram as contagens. */
@@ -116,6 +117,7 @@ const MOCK: CategoryMain13Conteudo = {
   priceUpToLabel: 'Até {max}',
   priceBetweenLabel: '{min} a {max}',
   priceOverLabel: 'Acima de {min}',
+  priceTitle: 'Preço',
   resultsLabel: 'Ver {total} resultados',
   progressLabel: '{shown} de {total} produtos',
   loadMoreLabel: 'Ver mais',
@@ -368,7 +370,10 @@ export default function CategoryMain13() {
       ? daLoja.map(deProduto13)
       : PRODUTOS.slice(0, PAGE);
   const totalCount = stageEmpty ? 0 : daLoja ? daLoja.length : TOTAL;
-  const facets = useMemo(() => pickFacets(FACETAS, 0, SPEC_FACET_KEY), []);
+  const facets = useMemo(
+    () => pickFacets(FACETAS, 0, SPEC_FACET_KEY).map(f => (f.kind === 'price' ? { ...f, label: L.priceTitle || f.label } : f)),
+    [L.priceTitle]
+  );
   const priceFacet = facets.find(f => f.kind === 'price');
   const buckets = useMemo(
     () =>

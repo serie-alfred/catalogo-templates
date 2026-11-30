@@ -62,19 +62,26 @@ const TRILHA = [
  * Do CS vêm só os rótulos e as opções, com os nomes do `section.schema` do
  * MainCategory06 do starter: `filterLabel`, `sortLabel` e as amostras de cor do
  * filtro (`colorSwatches`, o `utils/colorSwatches` da origem). Categoria, trilha,
- * produtos e contagem seguem os de exemplo. Ficam fora do tipo `loadMoreLabel` e
+ * produtos e contagem seguem os de exemplo. Os rótulos `resultsLabel` (texto da contagem),
+ * `clearAllLabel` (limpar) e `priceLabel` (título da faixa de preço) também são do CS. Ficam fora do tipo `loadMoreLabel` e
  * `emptyLabel` (não há "Mostrar mais" nem estado vazio na réplica), o bloco de SEO
  * e o FAQ, `title`, `collectionId`/`collectionUrl` e as chaves de ocultar.
  */
 interface CategoryMainConteudo {
   filterLabel?: string;
   sortLabel?: string;
+  resultsLabel?: string;
+  clearAllLabel?: string;
+  priceLabel?: string;
   colorSwatches: { name?: string; hex?: string }[];
 }
 
 const MOCK: CategoryMainConteudo = {
   filterLabel: 'Filtros',
   sortLabel: 'Ordenar por',
+  resultsLabel: 'Produtos encontrados',
+  clearAllLabel: 'Limpar',
+  priceLabel: 'Faixas de preço',
   colorSwatches: [
     { name: 'Marinho', hex: '#293C71' },
     { name: 'Bege', hex: '#C1B9B0' },
@@ -96,7 +103,6 @@ const MOCK: CategoryMainConteudo = {
 const TITULO = 'Sneakers';
 const TOTAL = 204;
 const ROTULO_FILTRAR = 'Filtrar por';
-const ROTULO_LIMPAR = 'Limpar';
 
 /* ── drawer de filtros (molecules/FilterDrawer06 + o estado do MainCategory06) ── */
 type Faceta = {
@@ -348,6 +354,8 @@ function FilterDrawer({
   const {
     filterLabel: ROTULO_FILTRO,
     sortLabel: ROTULO_ORDENAR,
+    clearAllLabel: ROTULO_LIMPAR,
+    priceLabel: ROTULO_PRECO,
     colorSwatches,
   } = useConteudoDaSecao(MOCK);
   const mapaAmostras = useMemo(
@@ -513,7 +521,7 @@ function FilterDrawer({
                     setFechados(prev => ({ ...prev, [faceta.key]: aberto }))
                   }
                 >
-                  <span>{faceta.label}</span>
+                  <span>{ehFaixa(faceta) ? ROTULO_PRECO || faceta.label : faceta.label}</span>
                   <svg
                     className={styles.chevron}
                     width="12"
@@ -603,7 +611,8 @@ function FilterDrawer({
 export default function CategoryMain() {
   // O título é o nome da categoria da loja; sem ele, o de exemplo.
   const titulo = useCategoriaDaLoja()?.name || TITULO;
-  const { filterLabel: ROTULO_FILTRO } = useConteudoDaSecao(MOCK);
+  const { filterLabel: ROTULO_FILTRO, resultsLabel: ROTULO_CONTAGEM } =
+    useConteudoDaSecao(MOCK);
   // Com produtos da loja, a grade mostra todos e a contagem é a deles.
   const daLoja = useProdutosDaLoja();
   const produtos = daLoja ? daLoja.map(deProduto06) : PRODUTOS;
@@ -639,7 +648,7 @@ export default function CategoryMain() {
   /* a contagem mora na trilha (countInBreadcrumb), como na origem */
   const contagem = (extra?: string) => (
     <span className={`${styles.count}${extra ? ` ${extra}` : ''}`} data-role="plp-count">
-      {totalCount} Produtos encontrados
+      {totalCount} {ROTULO_CONTAGEM}
     </span>
   );
 

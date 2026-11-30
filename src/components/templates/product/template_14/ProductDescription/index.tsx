@@ -28,6 +28,10 @@ interface ProductDescription14Conteudo {
   imageSpecName?: string;
   /** Especificações a esconder, separadas por vírgula ("Detalhes, Destaques"). */
   hiddenSpecs?: string;
+  /** Rótulo da linha da marca na ficha (vazio = sem a linha). */
+  brandLabel?: string;
+  /** Rótulo da linha da referência na ficha (vazio = sem a linha). */
+  referenceLabel?: string;
 }
 
 const MOCK: ProductDescription14Conteudo = {
@@ -36,6 +40,8 @@ const MOCK: ProductDescription14Conteudo = {
   specsTitle: 'Especificações',
   imageSpecName: 'Imagem da descrição',
   hiddenSpecs: 'Detalhes, Destaques',
+  brandLabel: 'Marca',
+  referenceLabel: 'Referência',
 };
 
 const PRODUCT_NAME = 'Velox Run 3';
@@ -85,7 +91,7 @@ const split = (line: string) => {
 };
 
 export default function ProductDescription14() {
-  const { title, featuresSpecName, specsTitle, imageSpecName, hiddenSpecs } = useConteudoDaSecao(MOCK);
+  const { title, featuresSpecName, specsTitle, imageSpecName, hiddenSpecs, brandLabel, referenceLabel } = useConteudoDaSecao(MOCK);
   // O 1º produto da loja (o mesmo da PDP), quando o CS cadastrou; senão o produto de exemplo.
   const produto = useProdutosDaLoja()?.[0];
   const properties = produto ? produto.specs.map(s => ({ name: s.name, values: [s.value] })) : PROPERTIES;
@@ -121,6 +127,15 @@ export default function ProductDescription14() {
   )
     .map(p => ({ name: p.name, value: p.values.filter(Boolean).join(', ') }))
     .filter(p => p.value);
+  // Marca e referência do produto da loja, na frente da ficha, com o rótulo do CS (o exemplo não tem).
+  const cadastro = [
+    { name: brandLabel, value: produto?.brand ?? '' },
+    { name: referenceLabel, value: produto?.id ?? '' },
+  ];
+  for (const c of cadastro.reverse()) {
+    if (c.name && c.value && !specs.some(sp => norm(sp.name) === norm(c.name!)))
+      specs.unshift({ name: c.name, value: c.value });
+  }
 
   return (
     <div className={styles.productDescription14Box}>

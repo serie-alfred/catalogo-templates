@@ -95,6 +95,11 @@
             "type": "string",
             "title": "Título da seção"
           },
+          "titleUrl": {
+            "type": "string",
+            "title": "Link do título",
+            "description": "Ex: /colecao-xyz. Vazio = título sem link."
+          },
           "banners": {
             "type": "array",
             "title": "Banners",
@@ -4380,6 +4385,11 @@
             "title": "Rótulo do botão de filtros",
             "default": "Filtrar"
           },
+          "clearAllLabel": {
+            "type": "string",
+            "title": "Rótulo de limpar filtros",
+            "default": "Limpar"
+          },
           "sortButtonLabel": {
             "type": "string",
             "title": "Rótulo do botão de ordenar",
@@ -4415,6 +4425,23 @@
             "type": "string",
             "title": "Rótulo de ordenação",
             "default": "Ordenar por"
+          },
+          "resultsLabel": {
+            "type": "string",
+            "title": "Texto da contagem de produtos",
+            "description": "Depois do total: \"204 <texto>\".",
+            "default": "Produtos encontrados"
+          },
+          "clearAllLabel": {
+            "type": "string",
+            "title": "Rótulo de limpar filtros",
+            "default": "Limpar"
+          },
+          "priceLabel": {
+            "type": "string",
+            "title": "Título da faixa de preço",
+            "description": "Vazio = o rótulo que a busca devolve.",
+            "default": "Faixas de preço"
           },
           "loadMoreLabel": {
             "type": "string",
@@ -4561,6 +4588,27 @@
             "title": "Título do guia de tamanhos",
             "description": "Título do bloco do guia. O bloco só aparece se a categoria tiver HTML cadastrado na área de banner indicada abaixo.",
             "default": "Guia rápido de tamanhos"
+          },
+          "sizeGuideItems": {
+            "type": "array",
+            "title": "Guia de tamanhos — itens (etiqueta e medida)",
+            "description": "Lista do guia escrita aqui, para lojas sem banner do Intelligent Search. Se a categoria tiver HTML cadastrado na área do guia, o HTML vence; sem banner e sem itens, o bloco não aparece.",
+            "items": {
+              "type": "object",
+              "title": "Item do guia",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "title": "Etiqueta",
+                  "description": "Ex: P"
+                },
+                "measure": {
+                  "type": "string",
+                  "title": "Medida",
+                  "description": "Ex: 1,40m × 2,00m"
+                }
+              }
+            }
           },
           "sizeGuideArea": {
             "type": "string",
@@ -5196,6 +5244,11 @@
             "title": "Faixa de preço — a última",
             "description": "{min} vira o valor. Ex.: Acima de {min}"
           },
+          "priceTitle": {
+            "type": "string",
+            "title": "Nome do filtro de preço",
+            "description": "Vazio = o nome da faceta que a busca devolve."
+          },
           "selectedOneLabel": {
             "type": "string",
             "title": "Resumo na folha — 1 escolhido",
@@ -5390,6 +5443,11 @@
             "title": "Faixa de preço — a última",
             "description": "{min} vira o valor. Ex.: Acima de {min}"
           },
+          "priceTitle": {
+            "type": "string",
+            "title": "Nome do filtro de preço",
+            "description": "Vazio = o nome da faceta que a busca devolve."
+          },
           "resultsLabel": {
             "type": "string",
             "title": "Botão de resultados do painel",
@@ -5565,6 +5623,11 @@
             "title": "Faixa de preço — a última",
             "description": "{min} vira o valor. Ex.: Acima de {min}"
           },
+          "priceTitle": {
+            "type": "string",
+            "title": "Nome do filtro de preço",
+            "description": "Vazio = o nome da faceta que a busca devolve."
+          },
           "resultsLabel": {
             "type": "string",
             "title": "Botão de resultados do painel",
@@ -5718,6 +5781,26 @@
             "type": "string",
             "title": "Título do painel de tamanho (ex.: Tamanho do aro)",
             "description": "Vazio = o nome da faceta."
+          },
+          "priceTitle": {
+            "type": "string",
+            "title": "Nome do filtro de preço",
+            "description": "Vazio = o nome da faceta que a busca devolve."
+          },
+          "priceUpToLabel": {
+            "type": "string",
+            "title": "Faixa de preço — a primeira",
+            "description": "{max} vira o valor. Ex.: Até {max}"
+          },
+          "priceBetweenLabel": {
+            "type": "string",
+            "title": "Faixa de preço — as do meio",
+            "description": "{min} e {max} viram valores. Ex.: {min} a {max}"
+          },
+          "priceOverLabel": {
+            "type": "string",
+            "title": "Faixa de preço — a última",
+            "description": "{min} vira o valor. Ex.: Acima de {min}"
           },
           "sizeGuideLabel": {
             "type": "string",
@@ -5898,6 +5981,11 @@
             "type": "string",
             "title": "Última faixa — {min} (ex.: Acima de {min})"
           },
+          "priceTitle": {
+            "type": "string",
+            "title": "Nome do filtro de preço",
+            "description": "Vazio = o nome da faceta que a busca devolve."
+          },
           "resultsLabel": {
             "type": "string",
             "title": "Botão da tela de filtros — {total} (ex.: Ver {total} produtos)"
@@ -6057,6 +6145,11 @@
           "priceOverLabel": {
             "type": "string",
             "title": "Última faixa — {min} (ex.: Acima de {min})"
+          },
+          "priceTitle": {
+            "type": "string",
+            "title": "Nome do filtro de preço",
+            "description": "Vazio = o nome da faceta que a busca devolve."
           },
           "resultsLabel": {
             "type": "string",
@@ -16989,6 +17082,39 @@
         "required": []
       }
     },
+    "ProductBanner01": {
+      "path": "molecules/ProductDescriptionBanner01",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Banner do produto 01",
+        "description": "Banner da página de produto",
+        "properties": {
+          "desktopSrc": {
+            "type": "string",
+            "title": "Imagem desktop (1200×420)",
+            "widget": {
+              "ui:widget": "image-uploader"
+            }
+          },
+          "mobileSrc": {
+            "type": "string",
+            "title": "Imagem mobile (720×720)",
+            "widget": {
+              "ui:widget": "image-uploader"
+            }
+          },
+          "alt": {
+            "type": "string",
+            "title": "Texto alternativo (alt)"
+          },
+          "href": {
+            "type": "string",
+            "title": "Link do banner"
+          }
+        },
+        "required": []
+      }
+    },
     "ProductDescription07": {
       "path": "molecules/ProductDescription07",
       "schema": {
@@ -17190,6 +17316,18 @@
           "hiddenSpecs": {
             "type": "string",
             "title": "Especificações a esconder da ficha (nomes separados por vírgula)"
+          },
+          "brandLabel": {
+            "type": "string",
+            "title": "Rótulo da marca na ficha",
+            "description": "Nome da linha com a marca do produto, na frente da ficha. Vazio = sem a linha.",
+            "default": "Marca"
+          },
+          "referenceLabel": {
+            "type": "string",
+            "title": "Rótulo da referência na ficha",
+            "description": "Nome da linha com a referência (SKU) do produto, na frente da ficha. Vazio = sem a linha.",
+            "default": "Referência"
           }
         },
         "required": []
@@ -17266,6 +17404,18 @@
             "type": "string",
             "title": "Especificações a esconder da ficha",
             "description": "Nomes separados por vírgula. O guia de medidas já fica de fora."
+          },
+          "brandLabel": {
+            "type": "string",
+            "title": "Rótulo da marca na ficha",
+            "description": "Nome da linha com a marca do produto, na frente da ficha. Vazio = sem a linha.",
+            "default": "Marca"
+          },
+          "referenceLabel": {
+            "type": "string",
+            "title": "Rótulo da referência na ficha",
+            "description": "Nome da linha com a referência (SKU) do produto, na frente da ficha. Vazio = sem a linha.",
+            "default": "Referência"
           }
         },
         "required": []
@@ -17301,6 +17451,18 @@
             "type": "string",
             "title": "Especificações a esconder da ficha",
             "description": "Nomes separados por vírgula (ex.: Detalhes, Destaques). A tabela de medidas já fica de fora."
+          },
+          "brandLabel": {
+            "type": "string",
+            "title": "Rótulo da marca na ficha",
+            "description": "Nome da linha com a marca do produto, na frente da ficha. Vazio = sem a linha.",
+            "default": "Marca"
+          },
+          "referenceLabel": {
+            "type": "string",
+            "title": "Rótulo da referência na ficha",
+            "description": "Nome da linha com a referência (SKU) do produto, na frente da ficha. Vazio = sem a linha.",
+            "default": "Referência"
           }
         },
         "required": []
@@ -17340,6 +17502,18 @@
             "type": "string",
             "title": "Especificações a esconder da ficha",
             "description": "Nomes separados por vírgula. O guia de medidas já fica de fora."
+          },
+          "brandLabel": {
+            "type": "string",
+            "title": "Rótulo da marca na ficha",
+            "description": "Nome da linha com a marca do produto, na frente da ficha. Vazio = sem a linha.",
+            "default": "Marca"
+          },
+          "referenceLabel": {
+            "type": "string",
+            "title": "Rótulo da referência na ficha",
+            "description": "Nome da linha com a referência (SKU) do produto, na frente da ficha. Vazio = sem a linha.",
+            "default": "Referência"
           }
         },
         "required": []
@@ -17370,6 +17544,18 @@
             "type": "string",
             "title": "Especificações a esconder da ficha",
             "description": "Nomes separados por vírgula. O guia de medidas já fica de fora."
+          },
+          "brandLabel": {
+            "type": "string",
+            "title": "Rótulo da marca na ficha",
+            "description": "Nome da linha com a marca do produto, na frente da ficha. Vazio = sem a linha.",
+            "default": "Marca"
+          },
+          "referenceLabel": {
+            "type": "string",
+            "title": "Rótulo da referência na ficha",
+            "description": "Nome da linha com a referência (SKU) do produto, na frente da ficha. Vazio = sem a linha.",
+            "default": "Referência"
           }
         },
         "required": []
@@ -17405,6 +17591,18 @@
             "type": "string",
             "title": "Especificações a esconder da ficha",
             "description": "Separados por vírgula. Ex.: Composição, Níveis de garantia (os que a PDP já mostra nos acordeões)."
+          },
+          "brandLabel": {
+            "type": "string",
+            "title": "Rótulo da marca na ficha",
+            "description": "Nome da linha com a marca do produto, na frente da ficha. Vazio = sem a linha.",
+            "default": "Marca"
+          },
+          "referenceLabel": {
+            "type": "string",
+            "title": "Rótulo da referência na ficha",
+            "description": "Nome da linha com a referência (SKU) do produto, na frente da ficha. Vazio = sem a linha.",
+            "default": "Referência"
           }
         },
         "required": []
@@ -17634,6 +17832,26 @@
                   }
                 }
               }
+            }
+          }
+        },
+        "required": []
+      }
+    },
+    "ProductInfo04": {
+      "path": "organisms/ProductDetails03",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Detalhes do Produto 03",
+        "description": "Informações do produto",
+        "properties": {
+          "trustBadges": {
+            "type": "array",
+            "title": "Selos de confiança",
+            "description": "Texto de cada selo abaixo do botão de compra (o ícone é fixo, na ordem: frete, proteção, troca).",
+            "items": {
+              "type": "string",
+              "title": "Selo"
             }
           }
         },
@@ -19146,6 +19364,166 @@
                 }
               }
             }
+          }
+        },
+        "required": []
+      }
+    },
+    "ProductRelated07": {
+      "path": "overrides/CrossSellingShelf07",
+      "schema": {
+        "type": "object",
+        "title": "Produtos relacionados 07",
+        "description": "Campo NATIVO da seção CrossSellingShelf (o CMS da VTEX já o tem). Sem `name`: o generator não registra seção; só o catálogo do e-temas lê este schema.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título da seção",
+            "default": "Produtos relacionados"
+          }
+        },
+        "required": []
+      }
+    },
+    "ProductRelated09": {
+      "path": "overrides/CrossSellingShelf09",
+      "schema": {
+        "type": "object",
+        "title": "Produtos relacionados 09",
+        "description": "Campo NATIVO da seção CrossSellingShelf (o CMS da VTEX já o tem). Sem `name`: o generator não registra seção; só o catálogo do e-temas lê este schema.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título da seção",
+            "default": "Você também pode gostar"
+          }
+        },
+        "required": []
+      }
+    },
+    "ProductRelated10": {
+      "path": "overrides/CrossSellingShelf10",
+      "schema": {
+        "type": "object",
+        "title": "Produtos relacionados 10",
+        "description": "Campo NATIVO da seção CrossSellingShelf (o CMS da VTEX já o tem). Sem `name`: o generator não registra seção; só o catálogo do e-temas lê este schema.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título da seção",
+            "default": "Quem viu, também viu"
+          }
+        },
+        "required": []
+      }
+    },
+    "ProductRelated11": {
+      "path": "overrides/CrossSellingShelf11",
+      "schema": {
+        "type": "object",
+        "title": "Produtos relacionados 11",
+        "description": "Campo NATIVO da seção CrossSellingShelf (o CMS da VTEX já o tem). Sem `name`: o generator não registra seção; só o catálogo do e-temas lê este schema.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título da seção",
+            "default": "Quem viu também viu"
+          }
+        },
+        "required": []
+      }
+    },
+    "ProductRelated12": {
+      "path": "overrides/CrossSellingShelf12",
+      "schema": {
+        "type": "object",
+        "title": "Produtos relacionados 12",
+        "description": "Campo NATIVO da seção CrossSellingShelf (o CMS da VTEX já o tem). Sem `name`: o generator não registra seção; só o catálogo do e-temas lê este schema.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título da seção",
+            "default": "Quem comprou, também levou"
+          }
+        },
+        "required": []
+      }
+    },
+    "ProductRelated13": {
+      "path": "overrides/CrossSellingShelf13",
+      "schema": {
+        "type": "object",
+        "title": "Produtos relacionados 13",
+        "description": "Campo NATIVO da seção CrossSellingShelf (o CMS da VTEX já o tem). Sem `name`: o generator não registra seção; só o catálogo do e-temas lê este schema.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título da seção",
+            "default": "Quem viu, também viu"
+          }
+        },
+        "required": []
+      }
+    },
+    "ProductRelated14": {
+      "path": "overrides/CrossSellingShelf14",
+      "schema": {
+        "type": "object",
+        "title": "Produtos relacionados 14",
+        "description": "Campo NATIVO da seção CrossSellingShelf (o CMS da VTEX já o tem). Sem `name`: o generator não registra seção; só o catálogo do e-temas lê este schema.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título da seção",
+            "default": "Complete seu treino"
+          }
+        },
+        "required": []
+      }
+    },
+    "ProductRelated15": {
+      "path": "overrides/CrossSellingShelf15",
+      "schema": {
+        "type": "object",
+        "title": "Produtos relacionados 15",
+        "description": "Campo NATIVO da seção CrossSellingShelf (o CMS da VTEX já o tem). Sem `name`: o generator não registra seção; só o catálogo do e-temas lê este schema.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título da seção",
+            "default": "Você também pode gostar"
+          }
+        },
+        "required": []
+      }
+    },
+    "ProductRelated16": {
+      "path": "overrides/CrossSellingShelf16",
+      "schema": {
+        "type": "object",
+        "title": "Produtos relacionados 16",
+        "description": "Campo NATIVO da seção CrossSellingShelf (o CMS da VTEX já o tem). Sem `name`: o generator não registra seção; só o catálogo do e-temas lê este schema.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título da seção",
+            "default": "Quem levou este, também levou"
+          }
+        },
+        "required": []
+      }
+    },
+    "ProductRelated17": {
+      "path": "overrides/CrossSellingShelf17",
+      "schema": {
+        "type": "object",
+        "title": "Produtos relacionados 17",
+        "description": "Campo NATIVO da seção CrossSellingShelf (o CMS da VTEX já o tem). Sem `name`: o generator não registra seção; só o catálogo do e-temas lê este schema.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título da seção",
+            "default": "Quem levou esta ração também levou"
           }
         },
         "required": []
@@ -21688,6 +22066,11 @@
             "title": "Título da vitrine",
             "default": "Novidades:"
           },
+          "subtitle": {
+            "type": "string",
+            "title": "Subtítulo da vitrine",
+            "description": "Texto curto abaixo do título. Ex: Confira as novidades da semana"
+          },
           "collectionId": {
             "type": "string",
             "title": "ID da coleção (productClusterIds)",
@@ -22265,20 +22648,8 @@
     "Breadcrumb16",
     "Breadcrumb17",
     "CategoryDescription01",
-    "ProductBanner01",
     "ProductDescription01",
-    "ProductInfo04",
     "ProductRelated01",
-    "ProductRelated07",
-    "ProductRelated09",
-    "ProductRelated10",
-    "ProductRelated11",
-    "ProductRelated12",
-    "ProductRelated13",
-    "ProductRelated14",
-    "ProductRelated15",
-    "ProductRelated16",
-    "ProductRelated17",
     "Spot01",
     "Spot02",
     "Spot03",

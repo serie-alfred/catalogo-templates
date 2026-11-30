@@ -33,6 +33,10 @@ interface ProductDescription11Conteudo {
   materialsLabel?: string;
   /** Especificações a esconder da ficha, separadas por vírgula ("Peso, Cabo"). */
   hiddenSpecs?: string;
+  /** Rótulo da linha da marca na ficha (vazio = sem a linha). */
+  brandLabel?: string;
+  /** Rótulo da linha da referência na ficha (vazio = sem a linha). */
+  referenceLabel?: string;
 }
 
 const MOCK: ProductDescription11Conteudo = {
@@ -41,6 +45,7 @@ const MOCK: ProductDescription11Conteudo = {
   drawingLabel: 'Desenho técnico',
   materialsLabel: 'Materiais',
   hiddenSpecs: '',
+  brandLabel: 'Marca',
 };
 
 const SKU = '024';
@@ -84,7 +89,7 @@ const norm = (s: string) =>
     .toLowerCase();
 
 export default function ProductDescription11() {
-  const { title, descriptionLabel, drawingLabel, materialsLabel, hiddenSpecs } =
+  const { title, descriptionLabel, drawingLabel, materialsLabel, hiddenSpecs, brandLabel, referenceLabel } =
     useConteudoDaSecao(MOCK);
   const daLoja = useProdutosDaLoja()?.[0];
   // Texto do CS, nunca HTML: o /p é público. Linha em branco separa parágrafos.
@@ -97,6 +102,15 @@ export default function ProductDescription11() {
       .filter(Boolean)
   );
   const specs = (daLoja ? daLoja.specs : SPECS).filter(s => !escondidas.has(norm(s.name)));
+  // Marca e referência do produto da loja, na frente da ficha, com o rótulo do CS (o exemplo não tem).
+  const cadastro = [
+    { name: brandLabel, value: daLoja?.brand ?? '' },
+    { name: referenceLabel, value: daLoja?.id ?? '' },
+  ];
+  for (const c of cadastro.reverse()) {
+    if (c.name && c.value && !specs.some(sp => norm(sp.name) === norm(c.name!)))
+      specs.unshift({ name: c.name, value: c.value });
+  }
 
   return (
     <div className={styles.productDescription11Box}>

@@ -20,9 +20,9 @@ import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
  * documento (no canvas, o do iframe).
  *
  * Os rótulos e o tamanho da página são do CMS e vêm do `useConteudoDaSecao`; as avaliações
- * são as de exemplo (o preview não tem Reviews and Ratings). O tipo não traz `emptyText`
- * nem `formError`: o exemplo sempre tem avaliações e o envio sempre dá certo (o
- * 1-conteudo os lista como não desenhados).
+ * são as de exemplo (o preview não tem Reviews and Ratings). O tipo não traz
+ * `formError`: o envio sempre dá certo (o 1-conteudo o lista como não desenhado). O `emptyText`
+ * está no tipo e no ramo sem avaliações, que o exemplo (sempre com avaliações) não mostra.
  */
 interface Review11 {
   id?: string;
@@ -40,6 +40,7 @@ interface ProductReviews11Conteudo {
   starSingular?: string;
   starPlural?: string;
   writeLabel?: string;
+  emptyText?: string;
   dateLabel?: string;
   customerLabel?: string;
   ratingLabel?: string;
@@ -67,6 +68,7 @@ const MOCK: ProductReviews11Conteudo = {
   starSingular: 'estrela',
   starPlural: 'estrelas',
   writeLabel: 'Escrever avaliação',
+  emptyText: 'Este produto ainda não tem avaliações. Conte o que achou.',
   dateLabel: 'Data',
   customerLabel: 'Cliente',
   ratingLabel: 'Nota',
@@ -260,15 +262,18 @@ export default function ProductReviews11() {
             <h2 className={styles.title} data-role="rv-title">
               {L.title}
             </h2>
-            <span className={styles.average} data-role="rv-average">
-              <Star size={16} />
-              <span className={styles.srOnly}>Nota média </span>
-              {decimal(avg)} / 5 · {count(total)} {L.countLabel}
-            </span>
+            {total > 0 && (
+              <span className={styles.average} data-role="rv-average">
+                <Star size={16} />
+                <span className={styles.srOnly}>Nota média </span>
+                {decimal(avg)} / 5 · {count(total)} {L.countLabel}
+              </span>
+            )}
             <span className={styles.spacer} />
             {writeButton(styles.onlyDesktop)}
           </div>
 
+          {total > 0 ? (
           <ul
             className={styles.dist}
             aria-label="Distribuição das notas"
@@ -292,6 +297,9 @@ export default function ProductReviews11() {
               </li>
             ))}
           </ul>
+          ) : (
+            L.emptyText && <p className={styles.empty}>{L.emptyText}</p>
+          )}
 
           {writeButton(styles.onlyMobile)}
 

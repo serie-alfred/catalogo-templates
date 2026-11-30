@@ -34,6 +34,8 @@ export interface Facet15 {
   values: FacetValue15[]
   min: number
   max: number
+  /** Textos das faixas de preço (CMS); {min} e {max} viram valores. Vazio = o texto de sempre. */
+  priceLabels?: { upTo: string; between: string; over: string }
 }
 
 export interface Selected15 {
@@ -131,9 +133,11 @@ export function priceBuckets(f: Facet15): FacetValue15[] {
 export function priceLabel(value: string, f?: Facet15) {
   const [a, b] = value.split('-to-').map(Number)
   if (!isFinite(a) || !isFinite(b)) return value
-  if (a <= (f?.min ?? 0)) return `Até ${moeda(b)}`
-  if (f && b >= f.max) return `Acima de ${moeda(a)}`
-  return `${moeda(a)} a ${moeda(b)}`
+  const L = f?.priceLabels
+  const fill = (t: string, v: Record<string, string>) => t.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m)
+  if (a <= (f?.min ?? 0)) return L?.upTo ? fill(L.upTo, { max: moeda(b) }) : `Até ${moeda(b)}`
+  if (f && b >= f.max) return L?.over ? fill(L.over, { min: moeda(a) }) : `Acima de ${moeda(a)}`
+  return L?.between ? fill(L.between, { min: moeda(a), max: moeda(b) }) : `${moeda(a)} a ${moeda(b)}`
 }
 
 /** Rótulo do chip ativo: o nome do valor na faceta (ou a faixa de preço). */

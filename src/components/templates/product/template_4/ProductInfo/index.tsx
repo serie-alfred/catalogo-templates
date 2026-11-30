@@ -6,6 +6,7 @@ import { Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 
+import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
 import type { ProdutoNormal } from '@/utils/produtos';
 
@@ -144,7 +145,50 @@ const Estrelas = () => (
   </ul>
 );
 
+/** O conteúdo da seção: os campos do `section.schema` do ProductDetails03 que a réplica desenha. */
+interface ProductInfo04Conteudo {
+  /** Texto dos selos de confiança abaixo da compra (o ícone é fixo, na ordem). */
+  trustBadges?: string[];
+}
+
+const MOCK: ProductInfo04Conteudo = {
+  trustBadges: ['Frete e devolução grátis', '5 anos de proteção', '30 dias para troca'],
+};
+
+const svgSelo = {
+  width: 28,
+  height: 28,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.5,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  xmlns: 'http://www.w3.org/2000/svg',
+} as const;
+
+// Ícones fixos dos selos, na ordem do texto (frete, proteção, troca); passando de 3, repete.
+const SELOS_ICONES = [
+  <svg key="frete" {...svgSelo}>
+    <path d="M1 3h13v13H1z" />
+    <path d="M14 8h4l3 3v5h-7" />
+    <circle cx="6" cy="18.5" r="1.5" />
+    <circle cx="17" cy="18.5" r="1.5" />
+  </svg>,
+  <svg key="protecao" {...svgSelo}>
+    <path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" />
+    <path d="M9 12l2 2 4-4" />
+  </svg>,
+  <svg key="troca" {...svgSelo}>
+    <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
+    <path d="M21 3v5h-5" />
+    <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
+    <path d="M3 21v-5h5" />
+  </svg>,
+];
+
 export default function ProductInfo() {
+  const { trustBadges: selos } = useConteudoDaSecao(MOCK);
   // O produto é o 1º da loja quando o CS cadastrou; senão o de exemplo.
   const pLoja = useProdutosDaLoja()?.[0];
   const PRODUTO = pLoja ? daLoja(pLoja) : EXEMPLO;
@@ -433,31 +477,12 @@ export default function ProductInfo() {
             </div>
 
             <ul className={styles.trustBadges} data-role="pd03-trust">
-              <li>
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M1 3h13v13H1z" />
-                  <path d="M14 8h4l3 3v5h-7" />
-                  <circle cx="6" cy="18.5" r="1.5" />
-                  <circle cx="17" cy="18.5" r="1.5" />
-                </svg>
-                <span>Frete e devolução grátis</span>
-              </li>
-              <li>
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" />
-                  <path d="M9 12l2 2 4-4" />
-                </svg>
-                <span>5 anos de proteção</span>
-              </li>
-              <li>
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
-                  <path d="M21 3v5h-5" />
-                  <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
-                  <path d="M3 21v-5h5" />
-                </svg>
-                <span>30 dias para troca</span>
-              </li>
+              {(selos ?? []).filter(Boolean).map((texto, i) => (
+                <li key={i}>
+                  {SELOS_ICONES[i % SELOS_ICONES.length]}
+                  <span>{texto}</span>
+                </li>
+              ))}
             </ul>
 
             <div className={styles.accordion} data-role="pd03-accordion">
@@ -496,3 +521,6 @@ export default function ProductInfo() {
     </div>
   );
 }
+
+/** O mock da seção, para o painel Conteúdo mostrar o valor de partida de cada campo. */
+ProductInfo.conteudoPadrao = MOCK;

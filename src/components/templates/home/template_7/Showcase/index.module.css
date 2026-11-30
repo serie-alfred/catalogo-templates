@@ -183,3 +183,29 @@
 .navNext {
   background: var(--shelf-nav-bg, #ffffff);
 }
+
+.eyebrow {
+  font-family: var(--shelf-font, var(--font-secundary, 'DM Sans', sans-serif));
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--shelf-link-color, var(--text-primary-color, #8c7d74));
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+/* O título do celular só aparece abaixo de 768px (o schema tem os dois, como o starter). */
+.titleMobile {
+  display: none !important;
+}
+
+@container (max-width: 767px) {
+  .titleDesktop {
+    display: none !important;
+  }
+
+  .titleMobile {
+    display: flex !important;
+  }
+}

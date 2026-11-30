@@ -10,6 +10,7 @@ import CardDaLoja from '@/components/templates/CardDaLoja';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
 
 import styles from './index.module.css';
+import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 
 /**
  * Espelha os relacionados da família 09 do faststore.starter (desenho `ProductRelated09`):
@@ -42,7 +43,17 @@ const Seta = ({ dir }: { dir: 'prev' | 'next' }) => (
   </svg>
 );
 
+/** O conteúdo da seção: o `title` nativo da seção CrossSellingShelf (CMS). */
+interface ProductRelated09Conteudo {
+  title?: string;
+}
+
+const MOCK: ProductRelated09Conteudo = {
+  title: 'Você também pode gostar',
+};
+
 export default function ProductRelated09() {
+  const conteudo = useConteudoDaSecao(MOCK);
   // Os da loja, menos o primeiro (é ele que a PDP mostra), quando há mais de um.
   const daLoja = useProdutosDaLoja();
   const daPdp = daLoja && daLoja.length > 1 ? daLoja.slice(1) : daLoja;
@@ -78,7 +89,7 @@ export default function ProductRelated09() {
     <div className={styles.crossSellingShelf09Box}>
       <link rel="stylesheet" href={FONTES_09} />
       <section className={`section section-product-shelf layout__section ${styles.crossSellingShelf09}`}>
-        <h2 className="text__title-section layout__content">Você também pode gostar</h2>
+        <h2 className="text__title-section layout__content">{conteudo.title}</h2>
         <div data-fs-product-shelf>
           <div className={styles.productShowcase09} id="voce-tambem-pode-gostar" data-role="rel-carousel">
             <div className={styles.arrows}>
@@ -119,3 +130,6 @@ export default function ProductRelated09() {
     </div>
   );
 }
+
+/** O mock da seção, para o painel Conteúdo mostrar o valor de partida de cada campo. */
+ProductRelated09.conteudoPadrao = MOCK;

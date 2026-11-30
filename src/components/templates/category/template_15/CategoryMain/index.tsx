@@ -62,6 +62,10 @@ interface CategoryMain15Conteudo {
   /** `{total}` vira a contagem. */
   resultsLabel?: string;
   sizeTitle?: string;
+  priceTitle?: string;
+  priceUpToLabel?: string;
+  priceBetweenLabel?: string;
+  priceOverLabel?: string;
   sizeGuideLabel?: string;
   sizeGuideUrl?: string;
   /** `{shown}` e `{total}` viram as contagens. */
@@ -96,6 +100,10 @@ const MOCK: CategoryMain15Conteudo = {
   clearAllLabel: 'Limpar tudo',
   resultsLabel: 'Ver {total} peças',
   sizeTitle: 'Tamanho do aro',
+  priceTitle: 'Preço',
+  priceUpToLabel: 'Até {max}',
+  priceBetweenLabel: '{min} a {max}',
+  priceOverLabel: 'Acima de {min}',
   sizeGuideLabel: 'Como medir o seu aro',
   sizeGuideUrl: '#',
   progressLabel: 'Exibindo {shown} de {total} peças',
@@ -303,7 +311,10 @@ export default function CategoryMain15() {
 
   const products: Produto15[] = stageEmpty ? [] : daLoja ? daLoja.map(deProduto15) : PRODUTOS;
   const totalCount = stageEmpty ? 0 : daLoja ? daLoja.length : TOTAL;
-  const facets = useMemo(() => pickFacets(FACETAS, 0, L.specFacetKey ?? ''), [L.specFacetKey]);
+  const facets = useMemo(
+    () => pickFacets(FACETAS, 0, L.specFacetKey ?? '').map(f => (f.kind === 'price' ? { ...f, label: L.priceTitle || f.label, priceLabels: { upTo: L.priceUpToLabel || '', between: L.priceBetweenLabel || '', over: L.priceOverLabel || '' } } : f)),
+    [L.specFacetKey, L.priceTitle, L.priceUpToLabel, L.priceBetweenLabel, L.priceOverLabel]
+  );
 
   const commit = (nextUser: Selected15[]) => setMockSelected(nextUser);
   const facetOf = (key: string) => facets.find(f => f.key === key);

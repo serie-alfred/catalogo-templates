@@ -24,16 +24,18 @@ import styles from './index.module.css';
  *
  * Do CS vêm só os rótulos (nomes do `section.schema`: `faqTitle`, `readMoreLabel`,
  * `readLessLabel`); o texto de SEO e as perguntas seguem os de exemplo, como a
- * categoria. `seoHtml`, `seoTitle`, `showSeoTitle`, `faq[]` e as cores/tamanhos do
- * texto ficam fora do tipo.
+ * categoria. `seoHtml`, `seoTitle` e `faq[]` são o cadastro da categoria da loja;
+ * as cores/tamanhos do texto ficam fora do tipo.
  */
 interface CategoryDescriptionConteudo {
+  showSeoTitle?: boolean;
   faqTitle?: string;
   readMoreLabel?: string;
   readLessLabel?: string;
 }
 
 const MOCK: CategoryDescriptionConteudo = {
+  showSeoTitle: true,
   faqTitle: 'Perguntas frequentes',
   readMoreLabel: 'saiba mais',
   readLessLabel: 'ver menos',
@@ -84,6 +86,7 @@ export default function CategoryDescription() {
   const seoHtml = categoria?.paragrafos.length ? paragrafosEmHtml(categoria.paragrafos) : SEO_HTML;
   const faq = categoria?.faq.length ? categoria.faq.map(f => ({ q: f.question, a: f.answer })) : FAQ;
   const {
+    showSeoTitle,
     faqTitle: FAQ_TITULO,
     readMoreLabel: ROTULO_MAIS,
     readLessLabel: ROTULO_MENOS,
@@ -109,7 +112,9 @@ export default function CategoryDescription() {
       <section className={styles.categorySeoFaq06} data-fs-category-seo-faq data-role="seo-faq">
         <div className={styles.seoBlock} data-role="seo-block">
           <div className={styles.seoWrapper}>
-            <h2 className={styles.seoTitle} data-role="seo-title">{seoTitulo}</h2>
+            {showSeoTitle && (
+              <h2 className={styles.seoTitle} data-role="seo-title">{seoTitulo}</h2>
+            )}
             <div
               className={styles.seoContent}
               data-role="seo-content"

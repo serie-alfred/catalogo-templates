@@ -37,11 +37,14 @@ import { ProductCard07, deProduto07, type ProdutoCard07 } from '@/components/tem
  *
  * Conteúdo: só os rótulos do CMS (`useConteudoDaSecao`, campos do schema do
  * MainCategory07): o subtítulo e o substantivo do contador. Categoria, filtros,
- * contagem e produtos continuam os de exemplo. `sizeGuideTitle`/`sizeGuideArea`
- * (o guia de tamanhos não é replicado) e `cardCtaLabel` (o card é o da loja) ficam
- * fora do tipo.
+ * contagem e produtos continuam os de exemplo. O guia de tamanhos (`sizeGuideTitle`
+ * + `sizeGuideItems`, etiqueta e medida) é desenhado quando há itens; o do banner do
+ * Intelligent Search por categoria (`sizeGuideArea`) e o `cardCtaLabel` (o card é o
+ * da loja) ficam fora do tipo.
  */
 interface CategoryMain07Conteudo {
+  sizeGuideTitle?: string;
+  sizeGuideItems?: { label?: string; measure?: string }[];
   subtitle?: string;
   resultsNoun?: string;
   filtersTitle?: string;
@@ -82,6 +85,8 @@ const TOTAL = 248;
 const MOCK: CategoryMain07Conteudo = {
   subtitle:
     'Escolha tapetes para sala, quarto, banheiro, cozinha, corredores e entrada com curadoria de materiais, formatos e medidas.',
+  sizeGuideTitle: 'Guia rápido de tamanhos',
+  sizeGuideItems: [],
   resultsNoun: 'produtos',
   filtersTitle: 'Filtros',
   clearAllLabel: 'Limpar tudo',
@@ -227,7 +232,37 @@ export default function CategoryMain() {
     filtersTitle: TITULO_FILTROS,
     clearAllLabel: LIMPAR_TUDO,
     sortLabel: ROTULO_ORDEM,
+    sizeGuideTitle: TITULO_GUIA,
+    sizeGuideItems: ITENS_GUIA,
   } = useConteudoDaSecao(MOCK);
+  const itensGuia = (ITENS_GUIA ?? []).filter(it => it?.label);
+  // Guia de tamanhos (desktop e mobile): só com itens, como na origem (sem fallback).
+  const guia = (pfx: 'd' | 'm') => {
+    if (!itensGuia.length) return null;
+    const c =
+      pfx === 'd'
+        ? { role: 'seo', box: styles.seo, title: styles.seoTitle }
+        : { role: 'm-seo', box: styles.mSeo, title: styles.mSeoTitle };
+    return (
+      <div className={c.box} data-role={c.role}>
+        {TITULO_GUIA && (
+          <h2 className={c.title} data-role={`${c.role}-title`}>
+            {TITULO_GUIA}
+          </h2>
+        )}
+        <div className={styles.seoHtml} data-role={`${c.role}-html`}>
+          <ul>
+            {itensGuia.map((it, i) => (
+              <li key={i}>
+                <strong>{it.label}</strong>
+                <em>{it.measure}</em>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    );
+  };
   // Com produtos da loja, a grade mostra todos e a contagem é a deles.
   const daLoja = useProdutosDaLoja();
   const itens = daLoja
@@ -432,6 +467,7 @@ export default function CategoryMain() {
               </div>
             </div>
           </div>
+          {guia('d')}
         </div>
 
         {/* ═══ MOBILE ═══ */}
@@ -521,6 +557,8 @@ export default function CategoryMain() {
               </CardDaLoja>
             ))}
           </div>
+
+          {guia('m')}
 
           {drawerAberto && (
             <div className={styles.mDrawerOverlay} onClick={() => setDrawerAberto(false)}>

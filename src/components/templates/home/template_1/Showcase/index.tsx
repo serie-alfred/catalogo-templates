@@ -17,10 +17,16 @@ import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
 /** O conteúdo da seção: os campos do `section.schema` do ProductShelfCustom01 que a réplica desenha. */
 interface Showcase01Conteudo {
   title?: string;
+  description?: string;
+  link?: string;
+  viewAllLabel?: string;
 }
 
 const MOCK: Showcase01Conteudo = {
   title: 'Título',
+  description: 'Os lançamentos que acabaram de chegar na loja',
+  link: '',
+  viewAllLabel: 'Ver todos',
 };
 
 // Espelha organisms/ProductShelfCustom01 do faststore.starter:
@@ -34,7 +40,7 @@ const BREAKPOINTS = {
 export default function Showcase() {
   const { selections } = useLayout();
   const daLoja = useProdutosDaLoja();
-  const { title } = useConteudoDaSecao(MOCK);
+  const { title, description, link, viewAllLabel } = useConteudoDaSecao(MOCK);
   const swiperRef = useRef<SwiperType | null>(null);
   const [isBeginning, setIsBeginning] = useState(true);
   const [isEnd, setIsEnd] = useState(false);
@@ -71,6 +77,7 @@ export default function Showcase() {
         {title && (
           <div className={styles.showcase__title}>
             <h2>{title}</h2>
+            {description && <p className={styles.description}>{description}</p>}
           </div>
         )}
 
@@ -154,6 +161,17 @@ export default function Showcase() {
             </div>
           )}
         </div>
+
+        {link && (
+          <a href={link} className={styles.linkButton}>
+            <span>{viewAllLabel}</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 12H5" stroke="#000" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M14 17L19 12" stroke="#000" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M14 7L19 12" stroke="#000" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+        )}
       </div>
     </div>
   );

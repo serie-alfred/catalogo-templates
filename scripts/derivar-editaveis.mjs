@@ -68,7 +68,7 @@ const decodificar = s =>
 /* ── O lado do catálogo: o mock de cada campo ─────────────────────────── */
 
 /** O texto do objeto literal passado a `useConteudoDaSecao(...)`. */
-function fonteDoMock(fonte) {
+export function fonteDoMock(fonte) {
   const id = /useConteudoDaSecao\((\w+)\)/.exec(fonte)?.[1];
   if (!id) return null;
   const m = new RegExp(`const\\s+${id}\\b[^=]*=\\s*\\{`).exec(fonte);
@@ -95,7 +95,7 @@ function fonteDoMock(fonte) {
 }
 
 /** Campo de 1º nível → os textos e números que o mock dele traz (aninhados inclusive). */
-function folhasDoMock(objeto) {
+export function folhasDoMock(objeto) {
   const folhas = {};
   let profundidade = 0;
   let chave = null;
@@ -129,7 +129,7 @@ function folhasDoMock(objeto) {
 }
 
 /** O tipo do campo, pelo schema do starter (o que diz se é imagem) e pelo nome. */
-function tipoDoCampo(chave, schema) {
+export function tipoDoCampo(chave, schema) {
   const widget = schema?.widget?.['ui:widget'];
   if (widget === 'image-uploader' || widget === 'media-gallery') return 'imagem';
   if (/(^|[a-z])(Url|Href)$|^(url|href|link)$|Link$/.test(chave) && schema?.type !== 'array')
@@ -242,7 +242,7 @@ function camposDoBloco(esquemas, html) {
 export const ERROS_DO_MAPA = [];
 
 /** Os settings que o porte define, e o texto em que o HTML os lê. */
-function settingsDoPorte(plataforma, arquivos) {
+export function settingsDoPorte(plataforma, arquivos) {
   const html = arquivos.filter(f => /\.(html|tpl)$/.test(f)).map(ler).join('\n');
   const nomes = new Set();
   if (plataforma === 'Tray') {
@@ -324,6 +324,9 @@ function mapaDoPorte(plataforma, pasta, arquivos, item, desenhados) {
  * o nome inteiro nao aparece no HTML, so o prefixo (ate o numero) e o sufixo.
  */
 function lidoPorIndice(nome, html) {
+  // Wake: `cms["guia_etiqueta_" + n]` — o índice vem no FIM do nome (`guia_etiqueta_1`).
+  const fim = /^(.+_)\d+$/.exec(nome);
+  if (fim && new RegExp(String.raw`["']${escaparRe(fim[1])}["']\s*[+~]`).test(html)) return true;
   for (const m of nome.matchAll(/(?<=\D)\d+_/g)) {
     const prefixo = nome.slice(0, m.index);
     const sufixo = nome.slice(m.index + m[0].length);
@@ -572,6 +575,8 @@ export async function derivarEditaveis(globalTemplates = process.env.DERIVAR_GLO
         }
       }
       doCadastro.forEach(c => editaveis.add(c));
+      // `campo.sub` do mapa é redundante quando o campo inteiro já é editável (bloco Wake "tudo").
+      for (const c of [...editaveis]) if (c.includes('.') && editaveis.has(c.split('.')[0])) editaveis.delete(c);
       porPlataforma[plataforma] = [...editaveis].sort(
         (a, b) => campos.indexOf(a.split('.')[0]) - campos.indexOf(b.split('.')[0])
       );

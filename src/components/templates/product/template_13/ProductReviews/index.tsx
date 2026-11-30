@@ -20,7 +20,7 @@ import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
  *
  * Os rótulos e o tamanho da página são do CMS e vêm do `useConteudoDaSecao`; as avaliações são as
  * de exemplo até o produto em destaque da loja existir (fase de produtos). O tipo não traz
- * `emptyText` nem `formError`: o exemplo sempre tem avaliações e o envio sempre dá certo (o
+ * `formError`: o envio sempre dá certo; o `emptyText` está no tipo e no ramo sem avaliações, que o exemplo (sempre com avaliações) não mostra, (o
  * 1-conteudo os lista como não desenhados).
  */
 
@@ -43,6 +43,7 @@ interface ProductReviews13Conteudo {
   starSingular?: string;
   starPlural?: string;
   writeLabel?: string;
+  emptyText?: string;
   prevLabel?: string;
   nextLabel?: string;
   /** Avaliações por página (1 a 20). */
@@ -61,6 +62,7 @@ const MOCK: ProductReviews13Conteudo = {
   starSingular: 'estrela',
   starPlural: 'estrelas',
   writeLabel: 'Escrever avaliação',
+  emptyText: 'Este produto ainda não tem avaliações. Conte o que achou.',
   prevLabel: 'Página anterior',
   nextLabel: 'Próxima página',
   pageSize: 3,
@@ -188,6 +190,8 @@ export default function ProductReviews13() {
 
           <div className={styles.body}>
             <aside className={styles.summary} data-role="rv-summary">
+            {total > 0 ? (
+              <>
               <div className={styles.average} data-role="rv-average">
                 <span className={styles.avgValue} aria-hidden="true">
                   {decimal(avg)}
@@ -219,6 +223,10 @@ export default function ProductReviews13() {
                   );
                 })}
               </ul>
+              </>
+            ) : (
+              L.emptyText && <p className={styles.empty}>{L.emptyText}</p>
+            )}
               <button
                 type="button"
                 className={styles.write}

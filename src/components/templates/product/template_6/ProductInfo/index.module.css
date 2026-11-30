@@ -2260,3 +2260,22 @@ tem, e o botão continua travado em 4.3125rem, então as duas linhas seguem igua
   }
 
 }
+/* Linha de cashback (frase do CMS, logo abaixo do preço) — espelha o .cashbackRow do starter */
+.cashbackRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 16px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--prod-cashback-color, var(--background-primary-color-safe, #4c9d7c));
+}
+
+.cashbackRow svg {
+  flex: none;
+}
+
+.cashbackText {
+  display: inline-block;
+}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 
@@ -23,6 +23,7 @@ interface Newsletter08Conteudo {
   namePlaceholder?: string;
   emailPlaceholder?: string;
   buttonLabel?: string;
+  successMessage?: string;
 }
 
 const MOCK: Newsletter08Conteudo = {
@@ -32,6 +33,7 @@ const MOCK: Newsletter08Conteudo = {
   namePlaceholder: 'Lorem ipsum',
   emailPlaceholder: 'Lorem ipsum',
   buttonLabel: 'Veja Coleção',
+  successMessage: 'Inscrição feita! Você vai receber as ofertas por e-mail.',
 };
 
 export default function Newsletter08() {
@@ -42,7 +44,10 @@ export default function Newsletter08() {
     namePlaceholder,
     emailPlaceholder,
     buttonLabel,
+    successMessage,
   } = useConteudoDaSecao(MOCK);
+  // No preview o envio não vai a lugar nenhum: o clique só mostra a confirmação, como na origem.
+  const [enviado, setEnviado] = useState(false);
 
   return (
     <div className={styles.newsletter08Box}>
@@ -74,38 +79,47 @@ export default function Newsletter08() {
               {formTitle}
             </p>
           )}
-          <form
-            className={styles.newsletterFields}
-            onSubmit={e => e.preventDefault()}
-          >
-            <label className={styles.newsletterField}>
-              <span className={styles.srOnly}>{namePlaceholder}</span>
-              <input
-                className={styles.newsletterInput}
-                data-role="nl-input"
-                type="text"
-                name="name"
-                placeholder={namePlaceholder}
-              />
-            </label>
-            <label className={styles.newsletterField}>
-              <span className={styles.srOnly}>{emailPlaceholder}</span>
-              <input
-                className={styles.newsletterInput}
-                data-role="nl-input"
-                type="email"
-                name="email"
-                placeholder={emailPlaceholder}
-              />
-            </label>
-            <button
-              type="submit"
-              className={styles.newsletterButton}
-              data-role="nl-button"
+          {enviado ? (
+            <p className={styles.newsletterFeedback} role="status">
+              {successMessage}
+            </p>
+          ) : (
+            <form
+              className={styles.newsletterFields}
+              onSubmit={e => {
+                e.preventDefault();
+                setEnviado(true);
+              }}
             >
-              {buttonLabel}
-            </button>
-          </form>
+              <label className={styles.newsletterField}>
+                <span className={styles.srOnly}>{namePlaceholder}</span>
+                <input
+                  className={styles.newsletterInput}
+                  data-role="nl-input"
+                  type="text"
+                  name="name"
+                  placeholder={namePlaceholder}
+                />
+              </label>
+              <label className={styles.newsletterField}>
+                <span className={styles.srOnly}>{emailPlaceholder}</span>
+                <input
+                  className={styles.newsletterInput}
+                  data-role="nl-input"
+                  type="email"
+                  name="email"
+                  placeholder={emailPlaceholder}
+                />
+              </label>
+              <button
+                type="submit"
+                className={styles.newsletterButton}
+                data-role="nl-button"
+              >
+                {buttonLabel}
+              </button>
+            </form>
+          )}
         </div>
       </section>
     </div>

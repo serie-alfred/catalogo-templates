@@ -31,7 +31,7 @@ import styles from './index.module.css';
  * ProductDetails06 do starter (`barText`, `consulteLabel`, `fretePill*`,
  * `cep*`, `envio*`, `troca*`, `aviseMeLabel`, `buyLabel`, `shareInstagramUrl`);
  * produto, preço, avaliação e fotos seguem os de exemplo. Ficam fora do tipo
- * `cashbackText`, `aviseSuccessMsg`, `aviseSubtitle` e os ícones de compartilhar
+ * `aviseSuccessMsg`, `aviseSubtitle` e os ícones de compartilhar
  * (sem lugar no markup), e o guia de medidas, que não é campo do schema.
  */
 const IMAGENS_EXEMPLO = [
@@ -96,6 +96,9 @@ interface ProductInfoConteudo {
   trocaIconUrl?: string;
   trocaBold?: string;
   trocaText?: string;
+  cashbackText?: string;
+  descriptionTitle?: string;
+  specsTitle?: string;
   aviseMeLabel?: string;
   buyLabel?: string;
   shareInstagramUrl?: string;
@@ -114,6 +117,8 @@ const MOCK: ProductInfoConteudo = {
   trocaIconUrl: 'https://placehold.co/24x24/f4f4f4/999999?text=%20',
   trocaBold: 'Troca fácil',
   trocaText: 'em até 7 dias úteis.',
+  descriptionTitle: 'Descrição',
+  specsTitle: 'Características',
   aviseMeLabel: 'AVISE-ME',
   buyLabel: 'COMPRAR AGORA',
   shareInstagramUrl: '#',
@@ -124,6 +129,13 @@ const GUIA = {
   sizeGuideLabel: 'Guia de medidas',
   sizeGuideImage: 'https://placehold.co/600x461/f0f0f0/999999?text=Guia+de+medidas',
 };
+
+const CashbackIcon = () => (
+  <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+    <path d="M2.20152 3.15662H3.95932C4.1349 3.15662 4.25684 3.58966 3.95759 3.63857C3.21755 3.56941 2.28791 3.73702 1.57092 3.64223C1.47461 3.62952 1.43799 3.5804 1.37982 3.51081L1.36388 1.01275C1.41558 0.735258 1.8469 0.860861 1.8469 1.0442V2.802C3.10056 1.32837 4.91718 0.350692 6.86241 0.189756C14.259 -0.422748 17.8076 9.12288 11.7909 13.4718C7.20776 16.7847 0.513737 13.7502 0.16989 8.10728C0.162565 7.98621 0.149854 7.45686 0.185617 7.38189C0.200483 7.35043 0.262746 7.31058 0.296786 7.30002C0.770114 7.15266 0.628568 7.81277 0.651836 8.07691C1.1034 13.1708 6.75404 16.0655 11.1329 13.3301C15.2561 10.7544 15.4582 4.73819 11.4815 1.92407C8.54028 -0.157323 4.46647 0.364911 2.20152 3.15662Z" fill="currentColor" stroke="currentColor" strokeWidth="0.323164" strokeMiterlimit="10"/>
+    <path d="M7.48006 4.92523C8.09687 4.88322 8.67965 5.10017 9.00971 5.63727C9.145 5.85746 9.42831 6.59104 9.00949 6.63434C8.70916 6.66537 8.75505 6.2933 8.70421 6.10414C8.63828 5.85939 8.37716 5.59936 8.14793 5.49939C7.842 5.36603 6.74562 5.36581 6.42267 5.46363C5.72743 5.67411 5.40621 6.51736 5.85454 7.11543C6.34877 7.7749 7.05262 7.52046 7.75604 7.5685C10.0415 7.7247 9.70666 10.9139 7.48049 10.6982C7.44796 10.9005 7.54771 11.6505 7.42469 11.7643C7.33205 11.8498 7.16788 11.8534 7.0761 11.7643C6.91689 11.6098 7.03237 10.9314 6.99704 10.6982C6.34511 10.7562 5.69275 10.4544 5.41052 9.84961C5.31227 9.63934 5.12979 9.05549 5.47256 8.99387C5.76858 8.94066 5.73734 9.34849 5.794 9.53076C5.87415 9.78821 6.10316 10.0323 6.35222 10.1338C6.66504 10.2611 7.81507 10.2577 8.13479 10.1428C8.87053 9.8787 9.09588 8.92105 8.53013 8.37534C7.73988 7.61267 6.43538 8.58216 5.51285 7.45777C4.59162 6.33509 5.621 4.76796 6.99747 4.92523C7.04831 4.67209 6.84881 3.87473 7.2099 3.82906C7.67762 3.77003 7.41133 4.65184 7.48006 4.92523Z" fill="currentColor" stroke="currentColor" strokeWidth="0.323164" strokeMiterlimit="10"/>
+  </svg>
+);
 
 const fmt = (n: number) => n.toFixed(2).replace('.', ',');
 
@@ -264,6 +276,9 @@ export default function ProductInfo() {
     trocaIconUrl,
     trocaBold,
     trocaText,
+    cashbackText,
+    descriptionTitle,
+    specsTitle,
     aviseMeLabel,
     buyLabel,
     shareInstagramUrl,
@@ -537,6 +552,13 @@ export default function ProductInfo() {
               )}
             </div>
 
+            {cashbackText && (
+              <p className={styles.cashbackRow} data-role="cashback">
+                <CashbackIcon />
+                <span className={styles.cashbackText}>{cashbackText}</span>
+              </p>
+            )}
+
             {pLoja &&
               pLoja.variants.map((v, vi) => {
                 const atual =
@@ -750,7 +772,7 @@ export default function ProductInfo() {
 
             {(!pLoja || paragrafos.length > 0) && (
               <section className={styles.descBlock}>
-                <h2 className={styles.descTitle} data-role="desc-title">Descrição</h2>
+                <h2 className={styles.descTitle} data-role="desc-title">{descriptionTitle}</h2>
                 {pLoja ? (
                   <div className={styles.descContent}>
                     {paragrafos.map((p, i) => (
@@ -770,7 +792,7 @@ export default function ProductInfo() {
 
             {(!pLoja || pLoja.specs.length > 0) && (
               <section className={styles.specs}>
-                <h3 className={styles.specTitle} data-role="spec-title">Características</h3>
+                <h3 className={styles.specTitle} data-role="spec-title">{specsTitle}</h3>
                 <div className={styles.specRow} data-role="spec-row">
                   {(pLoja ? pLoja.specs.map(s => ({ ...s, icon: '' })) : ESPECIFICACOES).map((p, i) => (
                     <div key={i} className={styles.specContent} data-role="spec-content">

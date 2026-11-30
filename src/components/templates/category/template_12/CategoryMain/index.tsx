@@ -75,6 +75,7 @@ interface CategoryMain12Conteudo {
   priceUpToLabel: string;
   priceBetweenLabel: string;
   priceOverLabel: string;
+  priceTitle?: string;
   selectedOneLabel: string;
   selectedManyLabel: string;
   /** `{total}` vira a contagem. */
@@ -117,6 +118,7 @@ const MOCK: CategoryMain12Conteudo = {
   priceUpToLabel: 'Até {max}',
   priceBetweenLabel: '{min} a {max}',
   priceOverLabel: 'Acima de {min}',
+  priceTitle: 'Faixa de preço',
   selectedOneLabel: '{n} selecionado',
   selectedManyLabel: '{n} selecionados',
   resultsLabel: 'Ver {total} resultados',
@@ -495,8 +497,8 @@ export default function CategoryMain12() {
       : PRODUTOS.slice(0, PAGE);
   const totalCount = stageEmpty ? 0 : daLoja ? daLoja.length : TOTAL;
   const facets = useMemo(
-    () => pickFacets(FACETAS, 0, specFacetKey),
-    [specFacetKey]
+    () => pickFacets(FACETAS, 0, specFacetKey).map(f => (f.kind === 'price' ? { ...f, label: L.priceTitle || f.label } : f)),
+    [specFacetKey, L.priceTitle]
   );
   const priceFacet = facets.find(f => f.kind === 'price');
   const buckets = useMemo(

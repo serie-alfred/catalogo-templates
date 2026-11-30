@@ -12,6 +12,7 @@ import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 /** O conteúdo da seção: os campos do `section.schema` do Footer04 que a réplica desenha. */
 interface Footer04Conteudo {
   brandName?: string;
+  brandTagline?: string;
   brandDescription?: string;
   address?: string;
   socials: { label?: string; url?: string }[];
@@ -30,6 +31,7 @@ interface Footer04Conteudo {
 }
 
 const MOCK: Footer04Conteudo = {
+  brandTagline: 'EST. 2018',
   brandDescription: 'Alfaiataria contemporânea para o homem moderno.',
   // Só marcadores para a loja preencher: nada de endereço ou razão social inventados (o mesmo
   // texto do ft04_endereco / ft04_copyright da Wake).
@@ -220,9 +222,14 @@ export default function Footer04() {
               {logo ? (
                 <img src={logo} alt="Logo" className={styles.logoImg} />
               ) : (
-                <strong className={styles.logoName}>
-                  {data.brandName || 'SERIE//A'}
-                </strong>
+                <>
+                  <strong className={styles.logoName}>
+                    {data.brandName || 'SERIE//A'}
+                  </strong>
+                  {data.brandTagline && (
+                    <span className={styles.logoTagline}>{data.brandTagline}</span>
+                  )}
+                </>
               )}
             </a>
             {data.brandDescription && (

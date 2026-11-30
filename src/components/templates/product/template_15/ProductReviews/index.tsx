@@ -20,7 +20,7 @@ import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
  * palco de lá).
  *
  * Os rótulos e o tamanho da página são do CMS e vêm do `useConteudoDaSecao`; as avaliações são
- * as de exemplo. O tipo não traz `emptyText` nem `formError`: o exemplo sempre tem avaliações e o
+ * as de exemplo. O tipo não traz `formError`: o
  * envio sempre dá certo.
  */
 
@@ -41,6 +41,7 @@ interface ProductReviews15Conteudo {
   starSingular?: string;
   starPlural?: string;
   writeLabel?: string;
+  emptyText?: string;
   prevLabel?: string;
   nextLabel?: string;
   pageSize: number;
@@ -59,6 +60,7 @@ const MOCK: ProductReviews15Conteudo = {
   starSingular: 'estrela',
   starPlural: 'estrelas',
   writeLabel: 'Escrever avaliação',
+  emptyText: 'Esta peça ainda não tem avaliações. Conte como foi a sua experiência.',
   prevLabel: 'Página anterior',
   nextLabel: 'Próxima página',
   pageSize: 3,
@@ -206,6 +208,8 @@ export default function ProductReviews15() {
 
           <div className={styles.body}>
             <aside className={styles.summary} data-role="rv-summary">
+            {total > 0 ? (
+              <>
               <div className={styles.average} data-role="rv-average">
                 <span className={styles.avgValue} aria-hidden="true">
                   {decimal(avg)}
@@ -237,6 +241,10 @@ export default function ProductReviews15() {
                   );
                 })}
               </ul>
+              </>
+            ) : (
+              m.emptyText && <p className={styles.empty}>{m.emptyText}</p>
+            )}
               <button
                 type="button"
                 className={styles.write}

@@ -54,15 +54,22 @@ export function deProduto05(p: ProdutoNormal): Produto05 {
 export default function Spot({
   soCard = false,
   produto,
+  badge,
 }: {
   soCard?: boolean;
   /** O produto da loja do slot (a lista passa um por slot). */
   produto?: ProdutoNormal;
+  /** O selo da vitrine (campo `badge` da seção): vale para todo card da lista; vazio, vale o do produto. */
+  badge?: string;
 }) {
   const daLoja = useProdutosDaLoja();
   // Item do catálogo (fora de lista): o 1º produto da loja; numa lista sem produto, o mock.
   const escolhido = produto ?? (soCard ? undefined : daLoja?.[0]);
-  const d: Produto05 = escolhido ? deProduto05(escolhido) : data;
+  const base: Produto05 = escolhido ? deProduto05(escolhido) : data;
+  const d: Produto05 =
+    badge === undefined
+      ? base
+      : { ...base, badge: badge || (escolhido ? base.badge : '') };
   return (
     <div className={styles.card} data-spot="Spot05">
       <div className={styles.card__topbar}>

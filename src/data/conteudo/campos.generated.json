@@ -7,6 +7,7 @@
     ],
     "BannerDuplo02": [
       "title",
+      "titleUrl",
       "banners"
     ],
     "BannerFull01": [
@@ -328,6 +329,7 @@
       "categories"
     ],
     "CategoryDescription06": [
+      "showSeoTitle",
       "faqTitle",
       "readMoreLabel",
       "readLessLabel"
@@ -393,6 +395,7 @@
     "CategoryMain02": [
       "pageSize",
       "filterLabel",
+      "clearAllLabel",
       "sortButtonLabel",
       "sortLabel",
       "emptyMessage"
@@ -400,9 +403,14 @@
     "CategoryMain06": [
       "filterLabel",
       "sortLabel",
+      "resultsLabel",
+      "clearAllLabel",
+      "priceLabel",
       "colorSwatches"
     ],
     "CategoryMain07": [
+      "sizeGuideTitle",
+      "sizeGuideItems",
       "subtitle",
       "resultsNoun",
       "filtersTitle",
@@ -493,6 +501,7 @@
       "priceUpToLabel",
       "priceBetweenLabel",
       "priceOverLabel",
+      "priceTitle",
       "selectedOneLabel",
       "selectedManyLabel",
       "resultsLabel",
@@ -523,6 +532,7 @@
       "priceUpToLabel",
       "priceBetweenLabel",
       "priceOverLabel",
+      "priceTitle",
       "resultsLabel",
       "progressLabel",
       "loadMoreLabel",
@@ -549,6 +559,7 @@
       "priceUpToLabel",
       "priceBetweenLabel",
       "priceOverLabel",
+      "priceTitle",
       "resultsLabel",
       "rangeLabel",
       "emptyArtBig",
@@ -572,6 +583,10 @@
       "clearAllLabel",
       "resultsLabel",
       "sizeTitle",
+      "priceTitle",
+      "priceUpToLabel",
+      "priceBetweenLabel",
+      "priceOverLabel",
       "sizeGuideLabel",
       "sizeGuideUrl",
       "progressLabel",
@@ -600,6 +615,7 @@
       "priceUpToLabel",
       "priceBetweenLabel",
       "priceOverLabel",
+      "priceTitle",
       "resultsLabel",
       "emptyCountLabel",
       "emptyTitle",
@@ -626,6 +642,7 @@
       "priceUpToLabel",
       "priceBetweenLabel",
       "priceOverLabel",
+      "priceTitle",
       "resultsLabel",
       "progressLabel",
       "loadMoreLabel",
@@ -984,6 +1001,9 @@
       "redesSociaisTitle",
       "socialFacebook",
       "socialTwitter",
+      "socialInstagram",
+      "socialLinkedin",
+      "socialYoutube",
       "pagamentoTitle",
       "paymentMethods",
       "segurancaTitle",
@@ -1039,6 +1059,7 @@
     ],
     "Footer04": [
       "brandName",
+      "brandTagline",
       "brandDescription",
       "address",
       "socials",
@@ -1300,6 +1321,7 @@
       "accountLabel",
       "announcementMessages",
       "brandName",
+      "brandTagline",
       "navItems",
       "megaColumns",
       "megaImage",
@@ -1618,7 +1640,8 @@
       "formTitle",
       "namePlaceholder",
       "emailPlaceholder",
-      "buttonLabel"
+      "buttonLabel",
+      "successMessage"
     ],
     "Newsletter09": [
       "eyebrow",
@@ -1928,6 +1951,12 @@
       "privacyUrl",
       "dismissLabel"
     ],
+    "ProductBanner01": [
+      "desktopSrc",
+      "mobileSrc",
+      "alt",
+      "href"
+    ],
     "ProductDescription07": [
       "descEyebrow",
       "descTitle",
@@ -1963,7 +1992,9 @@
       "descriptionLabel",
       "drawingLabel",
       "materialsLabel",
-      "hiddenSpecs"
+      "hiddenSpecs",
+      "brandLabel",
+      "referenceLabel"
     ],
     "ProductDescription12": [
       "title",
@@ -1973,29 +2004,39 @@
     ],
     "ProductDescription13": [
       "title",
-      "hiddenSpecs"
+      "hiddenSpecs",
+      "brandLabel",
+      "referenceLabel"
     ],
     "ProductDescription14": [
       "title",
       "featuresSpecName",
       "specsTitle",
       "imageSpecName",
-      "hiddenSpecs"
+      "hiddenSpecs",
+      "brandLabel",
+      "referenceLabel"
     ],
     "ProductDescription15": [
       "eyebrow",
       "title",
       "titleEmphasis",
-      "hiddenSpecs"
+      "hiddenSpecs",
+      "brandLabel",
+      "referenceLabel"
     ],
     "ProductDescription16": [
       "title",
-      "hiddenSpecs"
+      "hiddenSpecs",
+      "brandLabel",
+      "referenceLabel"
     ],
     "ProductDescription17": [
       "title",
       "specsTitle",
-      "hiddenSpecs"
+      "hiddenSpecs",
+      "brandLabel",
+      "referenceLabel"
     ],
     "ProductInfo01": [
       "trustMessage"
@@ -2030,6 +2071,9 @@
       "trustBadges",
       "extraAccordion"
     ],
+    "ProductInfo04": [
+      "trustBadges"
+    ],
     "ProductInfo06": [
       "barText",
       "consulteLabel",
@@ -2043,6 +2087,9 @@
       "trocaIconUrl",
       "trocaBold",
       "trocaText",
+      "cashbackText",
+      "descriptionTitle",
+      "specsTitle",
       "aviseMeLabel",
       "buyLabel",
       "shareInstagramUrl"
@@ -2264,6 +2311,36 @@
       "freeShippingLabel",
       "accordions"
     ],
+    "ProductRelated07": [
+      "title"
+    ],
+    "ProductRelated09": [
+      "title"
+    ],
+    "ProductRelated10": [
+      "title"
+    ],
+    "ProductRelated11": [
+      "title"
+    ],
+    "ProductRelated12": [
+      "title"
+    ],
+    "ProductRelated13": [
+      "title"
+    ],
+    "ProductRelated14": [
+      "title"
+    ],
+    "ProductRelated15": [
+      "title"
+    ],
+    "ProductRelated16": [
+      "title"
+    ],
+    "ProductRelated17": [
+      "title"
+    ],
     "ProductReviews06": [
       "title",
       "startExpanded"
@@ -2275,6 +2352,7 @@
       "starPlural",
       "writeLabel",
       "moreLabel",
+      "emptyText",
       "pageSize",
       "pageSizeMobile",
       "formRatingLabel",
@@ -2291,6 +2369,7 @@
       "starPlural",
       "writeLabel",
       "moreLabel",
+      "emptyText",
       "pageSize",
       "formRatingLabel",
       "formTitleLabel",
@@ -2305,6 +2384,7 @@
       "starSingular",
       "starPlural",
       "writeLabel",
+      "emptyText",
       "dateLabel",
       "customerLabel",
       "ratingLabel",
@@ -2342,6 +2422,7 @@
       "starSingular",
       "starPlural",
       "writeLabel",
+      "emptyText",
       "prevLabel",
       "nextLabel",
       "pageSize",
@@ -2358,6 +2439,7 @@
       "starSingular",
       "starPlural",
       "writeLabel",
+      "emptyText",
       "prevLabel",
       "nextLabel",
       "pageSize",
@@ -2375,6 +2457,7 @@
       "starSingular",
       "starPlural",
       "writeLabel",
+      "emptyText",
       "prevLabel",
       "nextLabel",
       "pageSize",
@@ -2391,6 +2474,7 @@
       "starSingular",
       "starPlural",
       "writeLabel",
+      "emptyText",
       "prevLabel",
       "nextLabel",
       "pageSize",
@@ -2409,6 +2493,7 @@
       "starSingular",
       "starPlural",
       "writeLabel",
+      "emptyText",
       "prevLabel",
       "nextLabel",
       "pageSize",
@@ -2535,7 +2620,10 @@
       "rooms"
     ],
     "Showcase01": [
-      "title"
+      "title",
+      "description",
+      "link",
+      "viewAllLabel"
     ],
     "Showcase02": [
       "title",
@@ -2554,13 +2642,17 @@
     "Showcase05": [
       "title",
       "link",
-      "viewAllLabel"
+      "viewAllLabel",
+      "badge"
     ],
     "Showcase06": [
-      "title"
+      "title",
+      "subtitle"
     ],
     "Showcase07": [
+      "eyebrow",
       "title",
+      "titleMobile",
       "viewAllLabel",
       "viewAllUrl"
     ],

@@ -10,18 +10,21 @@ import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
 
 /**
  * Conteúdo = o que a réplica mostra, por baixo do que o CS subir
- * (`useConteudoDaSecao`, campos do schema do ProductShelfCustom07). `eyebrow` e
- * `titleMobile` ficam fora (o markup daqui não tem onde desenhá-los) e
+ * (`useConteudoDaSecao`, campos do schema do ProductShelfCustom07).
  * `collectionId`/`collectionUrl` viram a coleção da loja na fase de produtos.
  */
 interface Showcase07Conteudo {
+  eyebrow?: string;
   title?: string;
+  titleMobile?: string;
   viewAllLabel?: string;
   viewAllUrl?: string;
 }
 
 const MOCK: Showcase07Conteudo = {
+  eyebrow: 'Best sellers',
   title: 'Lorem Ipsum Dolor Sit',
+  titleMobile: 'Mais desejados',
   viewAllLabel: 'Ver Todos',
   viewAllUrl: '/',
 };
@@ -31,7 +34,8 @@ export default function Showcase() {
   const daLoja = useProdutosDaLoja();
   // Com produtos da loja, um slot por produto; sem, os 4 de exemplo.
   const posicoes = daLoja ? daLoja.map((_, i) => i) : [1, 2, 3, 4];
-  const { title, viewAllLabel, viewAllUrl } = useConteudoDaSecao(MOCK);
+  const { eyebrow, title, titleMobile, viewAllLabel, viewAllUrl } =
+    useConteudoDaSecao(MOCK);
 
   // Filtra os spots selecionados
   const selectedSpots = selections.filter(item => item.layoutKey === 'spot');
@@ -40,7 +44,13 @@ export default function Showcase() {
     <div className={styles.home__showcase}>
       <div className={`${styles.showcase__container}`}>
         <div className={styles.showcase__title}>
-          {title && <h2>{title}</h2>}
+          {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
+          {title && (
+            <h2 className={titleMobile ? styles.titleDesktop : undefined}>{title}</h2>
+          )}
+          {titleMobile && (
+            <h2 className={styles.titleMobile}>{titleMobile}</h2>
+          )}
           {viewAllLabel && <a href={viewAllUrl || '#'}>{viewAllLabel}</a>}
         </div>
 

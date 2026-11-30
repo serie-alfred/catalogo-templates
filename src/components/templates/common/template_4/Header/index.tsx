@@ -25,6 +25,7 @@ interface Header04Conteudo {
   accountLabel?: string;
   announcementMessages: string[];
   brandName?: string;
+  brandTagline?: string;
   navItems: { label?: string; url?: string; hasMega?: boolean }[];
   megaColumns: {
     title?: string;
@@ -50,6 +51,7 @@ interface Header04Conteudo {
 const MOCK: Header04Conteudo = {
   loginLabel: 'Entre ou Cadastre-se',
   accountLabel: 'Minha conta',
+  brandTagline: 'EST. 2018',
   announcementMessages: [
     'Frete grátis para todo o Brasil · Pedidos acima de R$ 349',
     'Entrega em até 3 dias úteis · Embalagem exclusiva de presente',
@@ -317,7 +319,10 @@ export default function Header04() {
       {logo ? (
         <img src={logo} alt="Logo" className={styles.logoImg} />
       ) : (
-        <strong>{data.brandName || 'SERIE//A'}</strong>
+        <>
+          <strong>{data.brandName || 'SERIE//A'}</strong>
+          <span>{data.brandTagline}</span>
+        </>
       )}
     </a>
   );

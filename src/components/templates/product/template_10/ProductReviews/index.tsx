@@ -17,8 +17,8 @@ import styles from './index.module.css';
  * do formulário só confirma, como o starter faz no exemplo.
  *
  * Os rótulos e o tamanho da página são do CMS e vêm do `useConteudoDaSecao`; nota,
- * distribuição e avaliações são o exemplo de lá. Ficam fora `emptyText` (a lista de
- * exemplo nunca é vazia) e `formError` (o envio só confirma).
+ * distribuição e avaliações são o exemplo de lá. Fica fora `formError` (o envio só confirma);
+ * o `emptyText` está no tipo e no ramo sem avaliações, que a lista de exemplo nunca mostra.
  */
 
 interface Review {
@@ -38,6 +38,7 @@ interface ProductReviews10Conteudo {
   starPlural?: string;
   writeLabel?: string;
   moreLabel?: string;
+  emptyText?: string;
   /** Avaliações por página; vira o passo do "Ver mais". */
   pageSize?: number;
   formRatingLabel?: string;
@@ -55,6 +56,7 @@ const MOCK: ProductReviews10Conteudo = {
   starPlural: 'estrelas',
   writeLabel: 'Escrever avaliação',
   moreLabel: 'Ver mais avaliações',
+  emptyText: 'Este produto ainda não tem avaliações. Conte o que achou.',
   pageSize: 3,
   formRatingLabel: 'Sua nota',
   formTitleLabel: 'Título',
@@ -138,6 +140,7 @@ export default function ProductReviews10() {
     starPlural,
     writeLabel,
     moreLabel,
+    emptyText,
     pageSize: pageSizeDoCs,
     formRatingLabel,
     formTitleLabel,
@@ -191,6 +194,8 @@ export default function ProductReviews10() {
           </h2>
           <div className={styles.cols}>
             <div className={styles.summary} data-role="rv-summary">
+              {total > 0 ? (
+                <>
               <div className={styles.average} data-role="rv-average">
                 <span className={styles.averageValue} aria-hidden="true">
                   {average(avg)}
@@ -234,6 +239,10 @@ export default function ProductReviews10() {
                   </li>
                 ))}
               </ul>
+                </>
+              ) : (
+                emptyText && <p className={styles.empty}>{emptyText}</p>
+              )}
 
               <button
                 type="button"

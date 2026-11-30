@@ -20,7 +20,7 @@ import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
  * palco de lá).
  *
  * Os rótulos e o tamanho da página são do CMS e vêm do `useConteudoDaSecao`. O tipo não traz
- * `emptyText` nem `formError`: o exemplo sempre tem avaliações e o envio sempre dá certo.
+ * `formError`: o envio sempre dá certo; o `emptyText` está no tipo e no ramo sem avaliações, que o exemplo (sempre com avaliações) não mostra,.
  */
 
 type Review14 = {
@@ -41,6 +41,7 @@ interface ProductReviews14Conteudo {
   starPlural?: string;
   /** Vazio = sem o botão. */
   writeLabel?: string;
+  emptyText?: string;
   prevLabel?: string;
   nextLabel?: string;
   /** Avaliações por página (1 a 20). */
@@ -59,6 +60,7 @@ const MOCK: ProductReviews14Conteudo = {
   starSingular: 'estrela',
   starPlural: 'estrelas',
   writeLabel: 'Escrever avaliação',
+  emptyText: 'Este produto ainda não tem avaliações. Conte como foi o seu treino.',
   prevLabel: 'Página anterior',
   nextLabel: 'Próxima página',
   pageSize: 3,
@@ -189,6 +191,8 @@ export default function ProductReviews14() {
 
           <div className={styles.body}>
             <aside className={styles.summary} data-role="rv-summary">
+            {total > 0 ? (
+              <>
               <div className={styles.average} data-role="rv-average">
                 <span className={styles.avgValue} aria-hidden="true">
                   {decimal(avg)}
@@ -223,6 +227,10 @@ export default function ProductReviews14() {
                   );
                 })}
               </ul>
+              </>
+            ) : (
+              L.emptyText && <p className={styles.empty}>{L.emptyText}</p>
+            )}
               {L.writeLabel && (
                 <button
                   type="button"

@@ -69,6 +69,7 @@ interface CategoryMain14Conteudo {
   priceBetweenLabel?: string;
   /** `{min}`. */
   priceOverLabel?: string;
+  priceTitle?: string;
   /** `{total}`. */
   resultsLabel?: string;
   /** `{from}`, `{to}` e `{total}`. */
@@ -110,6 +111,7 @@ const MOCK: CategoryMain14Conteudo = {
   priceUpToLabel: 'Até {max}',
   priceBetweenLabel: '{min} a {max}',
   priceOverLabel: 'Acima de {min}',
+  priceTitle: 'Preço',
   resultsLabel: 'Ver {total} resultados',
   rangeLabel: 'Mostrando {from}–{to} de {total} produtos',
   emptyArtBig: '0',
@@ -374,7 +376,10 @@ export default function CategoryMain14() {
 
   const products: Produto14[] = stageEmpty ? [] : daLoja ? daLoja.map(deProduto14) : PRODUTOS.slice(0, PAGE);
   const totalCount = stageEmpty ? 0 : daLoja ? daLoja.length : TOTAL;
-  const facets = useMemo(() => pickFacets(FACETAS, 0, SPEC_FACET_KEY), []);
+  const facets = useMemo(
+    () => pickFacets(FACETAS, 0, SPEC_FACET_KEY).map(f => (f.kind === 'price' ? { ...f, label: L.priceTitle || f.label } : f)),
+    [L.priceTitle]
+  );
   const priceFacet = facets.find(f => f.kind === 'price');
   const buckets = useMemo(
     () =>

@@ -1,0 +1,474 @@
+{
+  "BannerFull01": {
+    "promotionId": "id ou nome de promoção para analytics, sem efeito visível",
+    "promotionName": "id ou nome de promoção para analytics, sem efeito visível"
+  },
+  "BannerFull02": {
+    "promotionId": "id ou nome de promoção para analytics, sem efeito visível",
+    "promotionName": "id ou nome de promoção para analytics, sem efeito visível"
+  },
+  "BannerMain06": {
+    "disableAspectRatio": "proporção da imagem, que o preview resolve pela própria imagem",
+    "loop": "comportamento do carrossel, que a réplica mostra como um banner estático",
+    "showArrows": "setas do carrossel, que a réplica mostra como um banner estático",
+    "showDots": "bolinhas do carrossel, que a réplica mostra como um banner estático"
+  },
+  "BannerSide01": {
+    "leftPromotionId": "id ou nome de promoção para analytics, sem efeito visível",
+    "leftPromotionName": "id ou nome de promoção para analytics, sem efeito visível",
+    "rightPromotionId": "id ou nome de promoção para analytics, sem efeito visível",
+    "rightPromotionName": "id ou nome de promoção para analytics, sem efeito visível"
+  },
+  "BannerSide02": {
+    "promotionId": "id ou nome de promoção para analytics, sem efeito visível",
+    "promotionName": "id ou nome de promoção para analytics, sem efeito visível"
+  },
+  "BannerTop01": {
+    "promotionId": "id ou nome de promoção para analytics, sem efeito visível",
+    "promotionName": "id ou nome de promoção para analytics, sem efeito visível"
+  },
+  "CategoryDescription06": {
+    "faq": "perguntas da categoria, que são o cadastro da categoria da loja, editável na própria seção de categoria",
+    "seoHtml": "texto de SEO da categoria, que é o cadastro da categoria da loja, editável na própria seção de categoria",
+    "seoTitle": "título de SEO da categoria, que é o cadastro da categoria da loja, editável na própria seção de categoria",
+    "textColor": "estilo do texto de SEO, que no E é a aba Estilo",
+    "textFontSizeDesktop": "estilo do texto de SEO, que no E é a aba Estilo",
+    "textFontSizeMobile": "estilo do texto de SEO, que no E é a aba Estilo",
+    "titleColor": "estilo do texto de SEO, que no E é a aba Estilo",
+    "titleFontSizeDesktop": "estilo do texto de SEO, que no E é a aba Estilo",
+    "titleFontSizeMobile": "estilo do texto de SEO, que no E é a aba Estilo"
+  },
+  "CategoryMain01": {
+    "emptyMessage": "texto do estado sem produtos, que o preview (sempre com produtos) não mostra"
+  },
+  "CategoryMain06": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "countInBreadcrumb": "posição da contagem na trilha de navegação, que a réplica não tem",
+    "emptyLabel": "texto do estado sem produtos, que o preview (sempre com produtos) não mostra",
+    "faq": "perguntas da categoria, que são o cadastro da categoria da loja, editável na própria seção de categoria",
+    "faqTitle": "título do FAQ do bloco de SEO e FAQ do rodapé, que é a seção CategoryDescription06 do catálogo",
+    "hideBreadcrumb": "esconde a trilha de navegação, que a réplica não tem",
+    "hideSeo": "esconde o bloco de SEO e FAQ do rodapé, que é a seção CategoryDescription06 do catálogo",
+    "hideTitle": "esconde o título e a contagem, que a réplica sempre mostra",
+    "loadMoreLabel": "botão de mostrar mais da paginação, que a réplica não tem",
+    "seoCloseLabel": "rótulo do ver menos do bloco de SEO e FAQ do rodapé, que é a seção CategoryDescription06 do catálogo",
+    "seoHtml": "texto de SEO da categoria, que é o cadastro da categoria da loja, editável na própria seção de categoria",
+    "seoLinkLabel": "rótulo do saiba mais do bloco de SEO e FAQ do rodapé, que é a seção CategoryDescription06 do catálogo",
+    "seoTitle": "título de SEO da categoria, que é o cadastro da categoria da loja, editável na própria seção de categoria",
+    "showSeoTitle": "título do bloco de SEO e FAQ do rodapé, que é a seção CategoryDescription06 do catálogo",
+    "title": "título da categoria, que vem do cadastro da categoria da loja, editável na própria seção de categoria"
+  },
+  "CategoryMain07": {
+    "cardCtaLabel": "rótulo do botão do card, que é o do Spot escolhido",
+    "emptyMessage": "texto do estado sem produtos, que o preview (sempre com produtos) não mostra",
+    "sizeGuideArea": "área do banner do guia de tamanhos na plataforma, que a réplica não replica"
+  },
+  "CategoryMain09": {
+    "pageSize": "quantidade de produtos por página da busca da plataforma",
+    "specFacetKey": "chave técnica de uma especificação da plataforma para o filtro"
+  },
+  "CategoryMain10": {
+    "pageSize": "quantidade de produtos por página da busca da plataforma",
+    "specFacetKey": "chave técnica de uma especificação da plataforma para o filtro"
+  },
+  "CategoryMain11": {
+    "pageSize": "quantidade de produtos por página da busca da plataforma",
+    "specFacetKey": "chave técnica de uma especificação da plataforma para o filtro"
+  },
+  "CategoryMain12": {
+    "pageSize": "quantidade de produtos por página da busca da plataforma"
+  },
+  "CategoryMain13": {
+    "pageSize": "quantidade de produtos por página da busca da plataforma",
+    "specFacetKey": "chave técnica de uma especificação da plataforma para o filtro"
+  },
+  "CategoryMain14": {
+    "pageSize": "quantidade de produtos por página da busca da plataforma",
+    "specFacetKey": "chave técnica de uma especificação da plataforma para o filtro"
+  },
+  "CategoryMain15": {
+    "pageSize": "quantidade de produtos por página da busca da plataforma"
+  },
+  "CategoryMain16": {
+    "pageSize": "quantidade de produtos por página da busca da plataforma",
+    "specFacetKey": "chave técnica de uma especificação da plataforma para o filtro"
+  },
+  "CategoryTitle06": {
+    "countInBreadcrumb": "posição da contagem na trilha de navegação, que a réplica não tem"
+  },
+  "CategoryTitle15": {
+    "searchEyebrow": "rótulo que só aparece na página de busca, que o preview não tem"
+  },
+  "Footer02": {
+    "devTitle": "campo do schema que o componente do starter não lê",
+    "devUrl": "campo do schema que o componente do starter não lê",
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "successMessage": "mensagem de sucesso, só aparece depois de um envio"
+  },
+  "Footer03": {
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "errorTitle": "título do aviso de erro de envio, só aparece depois de um envio que falha"
+  },
+  "Footer04": {
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "errorTitle": "título do aviso de erro de envio, só aparece depois de um envio que falha",
+    "newsletterSuccessText": "mensagem de sucesso da newsletter, só aparece depois de um envio"
+  },
+  "Footer05": {
+    "developedBy": "campo do schema que o componente do starter não lê",
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "errorTitle": "título do aviso de erro de envio, só aparece depois de um envio que falha",
+    "newsletterSuccessText": "mensagem de sucesso da newsletter, só aparece depois de um envio",
+    "newsletterSuccessTitle": "título de sucesso da newsletter, só aparece depois de um envio"
+  },
+  "Footer06": {
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "errorTitle": "título do aviso de erro de envio, só aparece depois de um envio que falha"
+  },
+  "Footer07": {
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "errorTitle": "título do aviso de erro de envio, só aparece depois de um envio que falha"
+  },
+  "Header04": {
+    "accountLinks": "campo do schema que o componente do starter não lê"
+  },
+  "Header06": {
+    "freeShipping": "configuração do mini-cart (frete grátis), que o preview não abre",
+    "mobileAccountLabel": "rótulo do link da conta com cliente logado, estado que o preview não tem"
+  },
+  "Header07": {
+    "clearLabel": "botão de limpar o histórico de buscas do cliente, que o preview não tem",
+    "productsTitle": "título dos produtos sugeridos pela busca da plataforma, que o preview não consulta",
+    "recentTitle": "título do histórico de buscas do cliente, que o preview não tem"
+  },
+  "Header08": {
+    "viewAllLabel": "link \"Ver tudo\" da gaveta do menu, que a réplica não tem"
+  },
+  "Newsletter08": {
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "successMessage": "mensagem de sucesso, só aparece depois de um envio"
+  },
+  "Newsletter09": {
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "Newsletter10": {
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "Newsletter11": {
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "Newsletter12": {
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "Newsletter13": {
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "Newsletter14": {
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "Newsletter15": {
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "Newsletter16": {
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "Newsletter17": {
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "PopupNews06": {
+    "delayMs": "tempo de abertura do pop-up (comportamento), sem efeito visível no preview",
+    "dismissDays": "dias até o pop-up voltar depois de fechado (comportamento), sem efeito visível",
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "storageKey": "chave técnica do armazenamento local do pop-up, sem efeito visível"
+  },
+  "PopupNews09": {
+    "delaySeconds": "tempo de abertura do pop-up (comportamento), sem efeito visível no preview",
+    "dismissDays": "dias até o pop-up voltar depois de fechado (comportamento), sem efeito visível",
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "PopupNews10": {
+    "delaySeconds": "tempo de abertura do pop-up (comportamento), sem efeito visível no preview",
+    "dismissDays": "dias até o pop-up voltar depois de fechado (comportamento), sem efeito visível",
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "PopupNews11": {
+    "delaySeconds": "tempo de abertura do pop-up (comportamento), sem efeito visível no preview",
+    "dismissDays": "dias até o pop-up voltar depois de fechado (comportamento), sem efeito visível",
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "PopupNews12": {
+    "delaySeconds": "tempo de abertura do pop-up (comportamento), sem efeito visível no preview",
+    "dismissDays": "dias até o pop-up voltar depois de fechado (comportamento), sem efeito visível",
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "PopupNews13": {
+    "delaySeconds": "tempo de abertura do pop-up (comportamento), sem efeito visível no preview",
+    "dismissDays": "dias até o pop-up voltar depois de fechado (comportamento), sem efeito visível",
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "PopupNews14": {
+    "delaySeconds": "tempo de abertura do pop-up (comportamento), sem efeito visível no preview",
+    "dismissDays": "dias até o pop-up voltar depois de fechado (comportamento), sem efeito visível",
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "PopupNews15": {
+    "delaySeconds": "tempo de abertura do pop-up (comportamento), sem efeito visível no preview",
+    "dismissDays": "dias até o pop-up voltar depois de fechado (comportamento), sem efeito visível",
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "PopupNews16": {
+    "delaySeconds": "tempo de abertura do pop-up (comportamento), sem efeito visível no preview",
+    "dismissDays": "dias até o pop-up voltar depois de fechado (comportamento), sem efeito visível",
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "PopupNews17": {
+    "delaySeconds": "tempo de abertura do pop-up (comportamento), sem efeito visível no preview",
+    "dismissDays": "dias até o pop-up voltar depois de fechado (comportamento), sem efeito visível",
+    "errorMessage": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "ProductDescription11": {
+    "drawingSpecName": "nome de especificação do produto na plataforma",
+    "materialsSpecName": "nome de especificação do produto na plataforma"
+  },
+  "ProductDescription12": {
+    "activesSpecName": "nome de especificação do produto na plataforma",
+    "howToSpecName": "nome de especificação do produto na plataforma",
+    "resultsNoteSpecName": "nome de especificação do produto na plataforma",
+    "resultsSpecName": "nome de especificação do produto na plataforma"
+  },
+  "ProductDescription13": {
+    "featuresSpecName": "nome de especificação do produto na plataforma",
+    "imageSpecName": "nome de especificação do produto na plataforma"
+  },
+  "ProductDescription15": {
+    "featuresSpecName": "nome de especificação do produto na plataforma",
+    "imageSpecName": "nome de especificação do produto na plataforma"
+  },
+  "ProductDescription16": {
+    "featuresSpecName": "nome de especificação do produto na plataforma",
+    "imageSpecName": "nome de especificação do produto na plataforma"
+  },
+  "ProductDescription17": {
+    "featuresSpecName": "nome de especificação do produto na plataforma",
+    "imageSpecName": "nome de especificação do produto na plataforma"
+  },
+  "ProductInfo02": {
+    "favoriteActiveLabel": "rótulo do favorito já marcado, estado que o preview não tem",
+    "noInterestLabel": "rótulo do plano de parcelas sem juros, que o preview mostra com juros",
+    "paymentModalTitle": "título do modal de formas de pagamento, que a réplica não abre",
+    "shippingError": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "unavailableLabel": "rótulo do produto indisponível, estado que o preview não tem"
+  },
+  "ProductInfo06": {
+    "availabilityTitle": "título do avise-me de produto indisponível, estado que o preview não tem",
+    "aviseEmailPlaceholder": "campo do avise-me de produto indisponível, estado que o preview não tem",
+    "aviseNamePlaceholder": "campo do avise-me de produto indisponível, estado que o preview não tem",
+    "aviseSubmitLabel": "botão do avise-me de produto indisponível, estado que o preview não tem",
+    "aviseSubtitle": "texto do avise-me de produto indisponível, estado que o preview não tem",
+    "aviseSuccessMsg": "mensagem de sucesso do avise-me, só aparece depois de um envio",
+    "shareCopyIconUrl": "ícone do popover de compartilhar, que a réplica desenha com SVG próprio",
+    "shareFacebookIconUrl": "ícone do popover de compartilhar, que a réplica desenha com SVG próprio",
+    "shareInstagramIconUrl": "ícone do popover de compartilhar, que a réplica desenha com SVG próprio",
+    "shareWhatsappIconUrl": "ícone do popover de compartilhar, que a réplica desenha com SVG próprio"
+  },
+  "ProductInfo07": {
+    "consultoraMessage": "mensagem pré-preenchida do WhatsApp, sem efeito visível",
+    "consultoraWhatsapp": "destino do botão de WhatsApp, sem efeito visível"
+  },
+  "ProductInfo09": {
+    "colorDisplay": "modo de exibição das cores, e o produto de exemplo tem uma cor só",
+    "installmentInterestLabel": "rótulo de parcelas com juros, que o preview não mostra",
+    "notifyError": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "pixLabel": "rótulo do preço no Pix, que o produto de exemplo não tem",
+    "ratingCountLabel": "rótulo da contagem de avaliações, que o produto de exemplo não tem",
+    "ratingCountSingularLabel": "rótulo da contagem de avaliações, que o produto de exemplo não tem",
+    "showQuantity": "liga o seletor de quantidade, que o mock da loja traz desligado e a réplica não desenha",
+    "soldOutButtonLabel": "rótulo do botão do produto esgotado, estado que o preview não tem"
+  },
+  "ProductInfo10": {
+    "notifyError": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "sizeGuideLabel": "botão do guia de medidas, que o produto de exemplo não tem"
+  },
+  "ProductInfo11": {
+    "notifyError": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "sizeGuideLabel": "botão do guia de medidas, que o produto de exemplo não tem"
+  },
+  "ProductInfo12": {
+    "notifyError": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "pixLabel": "rótulo do preço no Pix, que o produto de exemplo não tem",
+    "sizeGuideLabel": "botão do guia de medidas, que o produto de exemplo não tem"
+  },
+  "ProductInfo13": {
+    "notifyError": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "pixLabel": "rótulo do preço no Pix, que o produto de exemplo não tem",
+    "showQuantity": "liga o seletor de quantidade, que o mock da loja traz desligado e a réplica não desenha"
+  },
+  "ProductInfo14": {
+    "installmentInterestLabel": "rótulo de parcelas com juros, que o preview não mostra",
+    "notifyError": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "soldOutButtonLabel": "rótulo do botão do produto esgotado, estado que o preview não tem"
+  },
+  "ProductInfo15": {
+    "notifyError": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "soldOutButtonLabel": "rótulo do botão do produto esgotado, estado que o preview não tem"
+  },
+  "ProductInfo16": {
+    "ageSpecName": "nome de especificação do produto na plataforma",
+    "installmentInterestLabel": "rótulo de parcelas com juros, que o preview não mostra",
+    "notifyError": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "soldOutButtonLabel": "rótulo do botão do produto esgotado, estado que o preview não tem"
+  },
+  "ProductInfo17": {
+    "installmentInterestLabel": "rótulo de parcelas com juros, que o preview não mostra",
+    "notifyError": "mensagem de erro de envio, só aparece depois de um envio que falha",
+    "soldOutButtonLabel": "rótulo do botão do produto esgotado, estado que o preview não tem"
+  },
+  "ProductReviews09": {
+    "formError": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "ProductReviews10": {
+    "formError": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "ProductReviews11": {
+    "formError": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "ProductReviews12": {
+    "formError": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "ProductReviews13": {
+    "formError": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "ProductReviews14": {
+    "formError": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "ProductReviews15": {
+    "formError": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "ProductReviews16": {
+    "formError": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "ProductReviews17": {
+    "formError": "mensagem de erro de envio, só aparece depois de um envio que falha"
+  },
+  "ShelfBanner08": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "tagLabel": "campo do schema que o componente do starter não lê"
+  },
+  "ShelfBanner09": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "ShelfBanner10": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "ShelfBanner11": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "ShelfBanner12": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "ShelfBanner13": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "ShelfBanner14": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "ShelfBanner15": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "ShelfBanner16": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "ShelfBanner17": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "Showcase01": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "emptyLabel": "texto do estado sem produtos, que o preview (sempre com produtos) não mostra"
+  },
+  "Showcase02": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "Showcase03": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "description": "campo do schema que o componente do starter não lê",
+    "emptyLabel": "texto do estado sem produtos, que o preview (sempre com produtos) não mostra"
+  },
+  "Showcase04": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "description": "campo do schema que o componente do starter não lê",
+    "emptyLabel": "texto do estado sem produtos, que o preview (sempre com produtos) não mostra"
+  },
+  "Showcase05": {
+    "badge": "selo do card, que é do Spot escolhido e não da vitrine",
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "description": "campo do schema que o componente do starter não lê",
+    "emptyLabel": "texto do estado sem produtos, que o preview (sempre com produtos) não mostra"
+  },
+  "Showcase06": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "numberOfItems": "quantidade de produtos da consulta da plataforma",
+    "sort": "ordenação da consulta de produtos da plataforma"
+  },
+  "Showcase07": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "Showcase08": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "tagLabel": "campo do schema que o componente do starter não lê"
+  },
+  "Showcase09": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "Showcase10": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "Showcase11": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "Showcase12": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "Showcase13": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "Showcase14": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "Showcase15": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "Showcase16": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  },
+  "Showcase17": {
+    "collectionId": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E",
+    "collectionUrl": "coleção escolhida na plataforma: os produtos do preview vêm do cadastro de produtos do E"
+  }
+}

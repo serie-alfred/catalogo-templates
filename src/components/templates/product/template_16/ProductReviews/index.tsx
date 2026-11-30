@@ -36,6 +36,7 @@ interface ProductReviews16Conteudo {
   starSingular?: string;
   starPlural?: string;
   writeLabel?: string;
+  emptyText?: string;
   prevLabel?: string;
   nextLabel?: string;
   pageSize: number;
@@ -55,6 +56,7 @@ const MOCK: ProductReviews16Conteudo = {
   starSingular: 'estrela',
   starPlural: 'estrelas',
   writeLabel: 'Escrever avaliação',
+  emptyText: 'Este produto ainda não tem avaliações. Conte o que achou!',
   prevLabel: 'Página anterior',
   nextLabel: 'Próxima página',
   pageSize: 3,
@@ -168,6 +170,8 @@ export default function ProductReviews16() {
 
           <div className={styles.body}>
             <aside className={styles.summary} data-role="rv-summary">
+            {total > 0 ? (
+              <>
               <div className={styles.average} data-role="rv-average">
                 <span className={styles.avgValue} aria-hidden="true">
                   {decimal(avg)}
@@ -199,6 +203,10 @@ export default function ProductReviews16() {
                   );
                 })}
               </ul>
+              </>
+            ) : (
+              L.emptyText && <p className={styles.empty}>{L.emptyText}</p>
+            )}
               <button
                 type="button"
                 className={styles.write}

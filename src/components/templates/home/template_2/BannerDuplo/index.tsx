@@ -7,11 +7,13 @@ import styles from './index.module.css';
 /** O conteúdo da seção: os campos do `section.schema` do BannerDuplo02. */
 interface BannerDuplo02Conteudo {
   title?: string;
+  titleUrl?: string;
   banners: { src?: string; alt?: string; href?: string }[];
 }
 
 const MOCK: BannerDuplo02Conteudo = {
   title: 'Títulos dos Banners',
+  titleUrl: '#',
   banners: [
     {
       src: 'https://placehold.co/676x676',
@@ -27,14 +29,28 @@ const MOCK: BannerDuplo02Conteudo = {
 };
 
 export default function BannerSide() {
-  const { title, banners } = useConteudoDaSecao(MOCK);
+  const { title, titleUrl, banners } = useConteudoDaSecao(MOCK);
   const visiveis = banners.filter(b => b?.src).slice(0, 2);
 
   if (!visiveis.length) return null;
 
   return (
     <div className={styles.bannerSide} data-role="banner-duplo">
-      {title && <h2 data-role="banner-duplo-title">{title}</h2>}
+      {title && (
+        <h2 data-role="banner-duplo-title">
+          {titleUrl ? (
+            <a
+              href={titleUrl}
+              onClick={e => e.preventDefault()}
+              style={{ color: 'inherit', textDecoration: 'none' }}
+            >
+              {title}
+            </a>
+          ) : (
+            title
+          )}
+        </h2>
+      )}
 
       <div className={`${styles.bannerContainer} component__container`}>
         <div className={styles.bannerRow}>
