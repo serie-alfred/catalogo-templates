@@ -6142,7 +6142,8 @@
       "Nuvemshop": [
         "desktopSrc",
         "mobileSrc",
-        "alt"
+        "alt",
+        "href"
       ]
     },
     "ProductDescription07": {
@@ -6227,7 +6228,8 @@
       "Nuvemshop": [
         "title",
         "descriptionLabel",
-        "brandLabel"
+        "brandLabel",
+        "referenceLabel"
       ]
     },
     "ProductDescription12": {
@@ -6417,6 +6419,7 @@
         "trocaIconUrl",
         "trocaBold",
         "trocaText",
+        "cashbackText",
         "descriptionTitle",
         "buyLabel",
         "shareInstagramUrl"
@@ -6722,7 +6725,9 @@
         "title"
       ],
       "Wake 2.0": [],
-      "Nuvemshop": []
+      "Nuvemshop": [
+        "title"
+      ]
     },
     "ProductRelated10": {
       "Tray": [
@@ -7368,6 +7373,7 @@
       ],
       "Nuvemshop": [
         "title",
+        "description",
         "link",
         "viewAllLabel"
       ]
@@ -7436,7 +7442,8 @@
       "Nuvemshop": [
         "title",
         "link",
-        "viewAllLabel"
+        "viewAllLabel",
+        "badge"
       ]
     },
     "Showcase06": {
@@ -7471,6 +7478,7 @@
       "Nuvemshop": [
         "eyebrow",
         "title",
+        "titleMobile",
         "viewAllLabel",
         "viewAllUrl"
       ]
