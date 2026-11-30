@@ -30,20 +30,28 @@ interface Countdown08Conteudo {
   titleHighlight?: string;
   endDate?: string;
   note?: string;
+  daysLabel?: string;
+  hoursLabel?: string;
+  minutesLabel?: string;
+  secondsLabel?: string;
 }
 
 const MOCK: Countdown08Conteudo = {
   label: 'Oferta termina',
   titleStart: 'Black',
   titleHighlight: 'Friday',
+  daysLabel: 'Dias',
+  hoursLabel: 'Horas',
+  minutesLabel: 'Minutos',
+  secondsLabel: 'Segundos',
   note: 'Produtos com\ndescontos imperdíveis\npor tempo limitado',
 };
 
 const UNIDADES = [
-  { key: 'd', label: 'Dias' },
-  { key: 'h', label: 'Horas' },
-  { key: 'm', label: 'Minutos' },
-  { key: 's', label: 'Segundos' },
+  { key: 'd', prop: 'daysLabel' },
+  { key: 'h', prop: 'hoursLabel' },
+  { key: 'm', prop: 'minutesLabel' },
+  { key: 's', prop: 'secondsLabel' },
 ] as const;
 
 type Restante = Record<(typeof UNIDADES)[number]['key'], number>;
@@ -61,7 +69,7 @@ function restante(fim: number): Restante {
 const dois = (n: number) => String(n).padStart(2, '0');
 
 export default function Countdown08() {
-  const { label, titleStart, titleHighlight, endDate, note } =
+  const { label, titleStart, titleHighlight, endDate, note, ...rotulos } =
     useConteudoDaSecao(MOCK);
   const [daMontagem] = useState(() => Date.now() + DURACAO);
   const doConteudo = endDate ? Date.parse(endDate) : NaN;
@@ -117,7 +125,7 @@ export default function Countdown08() {
                 >
                   {dois(tempo[u.key])}
                 </span>
-                <span className={styles.countdownUnitLabel}>{u.label}</span>
+                <span className={styles.countdownUnitLabel}>{rotulos[u.prop]}</span>
               </div>
             ))}
           </div>

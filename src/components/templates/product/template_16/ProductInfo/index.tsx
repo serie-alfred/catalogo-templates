@@ -42,6 +42,8 @@ const BRL = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFr
 const money = (n: number) => `R$ ${BRL.format(n)}`;
 
 interface ProductInfo16Conteudo {
+  installmentNoInterestLabel?: string;
+  pixLabel?: string;
   counterOfLabel?: string;
   codeLabel?: string;
   ratingCountLabel?: string;
@@ -64,6 +66,8 @@ interface ProductInfo16Conteudo {
 }
 
 const MOCK: ProductInfo16Conteudo = {
+  installmentNoInterestLabel: 'sem juros',
+  pixLabel: 'no Pix',
   counterOfLabel: 'de',
   codeLabel: 'Cód.',
   ratingCountLabel: 'avaliações',
@@ -433,12 +437,12 @@ export default function ProductInfo16() {
                 </span>
                 {vista.best && (
                   <span className={styles.installment} data-role="pdp-installment">
-                    {vista.best.installmentNumber}x de {money(vista.best.installmentValue)} sem juros
+                    {vista.best.installmentNumber}x de {money(vista.best.installmentValue)} {L.installmentNoInterestLabel}
                   </span>
                 )}
                 {vista.pix > 0 && (
                   <span className={styles.pix} data-role="pdp-pix">
-                    {money(vista.pix)} no Pix
+                    {money(vista.pix)} {L.pixLabel}
                   </span>
                 )}
               </div>

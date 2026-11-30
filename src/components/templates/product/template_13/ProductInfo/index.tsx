@@ -72,6 +72,8 @@ const block = (hex: string, w: number, h = w) =>
 
 /** O conteúdo da seção: os campos do `section.schema` do ProductInfo13. */
 interface ProductInfo13Conteudo {
+  installmentNoInterestLabel?: string;
+  installmentInterestLabel?: string;
   badge?: string;
   codeLabel?: string;
   ratingCountLabel?: string;
@@ -95,6 +97,8 @@ interface ProductInfo13Conteudo {
 }
 
 const MOCK: ProductInfo13Conteudo = {
+  installmentNoInterestLabel: 'sem juros',
+  installmentInterestLabel: 'com juros',
   badge: 'Drop 07',
   codeLabel: 'Cód.',
   ratingCountLabel: 'avaliações',
@@ -580,7 +584,7 @@ export default function ProductInfo13() {
                 {best && best.installmentNumber > 1 && (
                   <span className={styles.installment} data-role="pdp-installment">
                     {best.installmentNumber}x de {money(best.installmentValue)}{' '}
-                    {best.installmentInterest === 0 ? 'sem juros' : 'com juros'}
+                    {best.installmentInterest === 0 ? L.installmentNoInterestLabel : L.installmentInterestLabel}
                   </span>
                 )}
               </div>

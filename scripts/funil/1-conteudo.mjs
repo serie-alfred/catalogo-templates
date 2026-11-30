@@ -31,7 +31,7 @@ import {
   ler,
   relatorio,
 } from './lib/util.mjs';
-import { ARQUIVO_EDITAVEIS, derivarEditaveis } from '../derivar-editaveis.mjs';
+import { ARQUIVO_EDITAVEIS, derivarEditaveis, ERROS_DO_MAPA, LIMITES, PLATAFORMAS } from '../derivar-editaveis.mjs';
 import {
   ARQUIVO_CAMPOS,
   ARQUIVO_SCHEMAS,
@@ -97,6 +97,26 @@ if (fs.existsSync(path.join(process.env.DERIVAR_GLOBAL_TEMPLATES || GLOBAL_TEMPL
     'editaveis.generated.json é o dos portes de agora (yarn derivar:editaveis sem diff)',
     ler(ARQUIVO_EDITAVEIS).replace(/\r\n/g, '\n') === serializar(await derivarEditaveis()),
     'um porte, um mock ou uma réplica mudou: rode yarn derivar:editaveis e revise o diff'
+  );
+  // A auditoria campo a campo: o que a réplica desenha é editável na plataforma OU está nos
+  // `limites` do editaveis.json do porte, com o motivo. O que não for nenhum dos dois é campo
+  // que ninguém decidiu (node scripts/lacunas-editaveis.mjs lista).
+  r.ok('todo editaveis.json dos portes é válido (setting existe e o HTML o lê)', !ERROS_DO_MAPA.length, ERROS_DO_MAPA.join(' | '));
+  const derivado = (await derivarEditaveis()).componentes;
+  const pendentes = [];
+  for (const it of itens()) {
+    for (const p of PLATAFORMAS) {
+      if (!it.platforms.includes(p)) continue;
+      const sim = new Set((derivado[it.component]?.[p] ?? []).map(c => c.split('.')[0]));
+      const limites = LIMITES[it.component]?.[p] ?? {};
+      const falta = (desenhadosNoDisco[it.component] ?? []).filter(c => !sim.has(c) && !(c in limites));
+      if (falta.length) pendentes.push(`${it.component} (${p}): ${falta.join(', ')}`);
+    }
+  }
+  r.ok(
+    'todo campo desenhado é editável na plataforma ou tem limite declarado no porte',
+    !pendentes.length,
+    `${pendentes.length} peças×plataforma — ${pendentes.slice(0, 8).join(' | ')}${pendentes.length > 8 ? ' …' : ''}`
   );
 } else {
   console.log('  ⏳ editáveis não conferidos contra os portes: sem global-templates ao lado');
@@ -209,9 +229,12 @@ r.ok(
     !caso('ProductInfo09', 'Nuvemshop').includes('notifyLabel'),
   caso('ProductInfo09', 'Nuvemshop')
 );
+// O header 01 da Tray ganhou painel do tema na auditoria de editáveis (30/11/2026): os
+// rótulos de entrar, conta e sacola e o link de ajuda vêm dele; o resto, do menu e da loja.
 r.ok(
-  'Tray: header sem painel do tema (família 01) só com o menu e as configurações da loja',
-  caso('Header01', 'Tray').every(c => MENU.test(c)),
+  'Tray: header 01 com painel do tema (rótulos e ajuda), menu e configurações da loja',
+  ['loginLabel', 'accountLabel', 'cartLabel', 'helpLink'].every(c => caso('Header01', 'Tray').includes(c)) &&
+    caso('Header01', 'Tray').filter(c => !['loginLabel', 'accountLabel', 'cartLabel', 'helpLink'].includes(c)).every(c => MENU.test(c)),
   caso('Header01', 'Tray')
 );
 r.ok(

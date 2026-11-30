@@ -274,11 +274,20 @@ Três níveis, como as cores ([src/types/conteudo.ts](src/types/conteudo.ts)):
   entra (o painel é o CMS); **Wake** por pasta (`<selection>.schema.json` ou `global: true` = tudo;
   sem bloco, só o menu de `menu_groups`; PDP e header não são bloco; o **rodapé** é exceção e fica
   inteiro, como na VTEX, porque o cliente pede troca de texto e link depois; os globais — pop-up de
-  newsletter, ajuda flutuante — são Conteúdos da Wake e ficam inteiros); **Tray**
+  newsletter, ajuda flutuante — são Conteúdos da Wake e ficam inteiros; bloco que troca só ALGUNS
+  textos — schema sem lista e o padrão de cada setting num dicionário `<setting>: "texto"` do HTML,
+  como a grade de categoria 09–17, cujo bloco só troca a mensagem sem produtos — decide por campo,
+  `camposDoBloco`); **Tray**
   (`settings-content.html` + `settings.X|default('…')`) e **Nuvemshop** (settings do `.tpl`) por
   campo: o texto do mock é o padrão do setting que o troca; imagem/link/data/menu pelo tipo de
   setting da pasta; logo, nome, redes, pagamento e linha legal por evidência (`POR_EVIDENCIA`).
   Lido por `src/utils/editaveis.ts`; o `ThemeRenderer` recebe `platform` em todas as superfícies.
+  **Mapa explícito por porte (auditoria de 30/11/2026):** cada pasta de porte tem um
+  `editaveis.json` `{ campos: {campo: setting}, limites: {campo: motivo} }` (contrato no README do
+  global-templates); o derivador prova que o setting existe e que o HTML o lê, e o `1-conteudo`
+  exige que TODO campo desenhado seja editável ou tenha limite declarado, em cada plataforma.
+  `node scripts/lacunas-editaveis.mjs [Componente…]` lista o pendente. Campo novo numa réplica
+  (vindo do CMS da VTEX) abre pendência nas outras três plataformas: decida-o no porte.
   Produtos e a categoria da loja (nome, descrição, FAQ) não passam pelo filtro: são cadastro, editáveis
   em toda plataforma. Na PDP, o mesmo vale para o que na loja vem do **cadastro de cada produto**
   (`DO_PRODUTO` no derivador: a tag, os acordeões, os textos descritivos da 07 e da 10), mesmo na

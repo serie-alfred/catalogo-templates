@@ -69,6 +69,7 @@ interface CategoryMain10Conteudo {
   perPageLabel?: string;
   activeLabel?: string;
   clearLabel?: string;
+  sortLabels?: Record<string, string>;
   clearAllLabel?: string;
   /** `{faceta}` vira o nome da faceta. */
   searchPlaceholder?: string;
@@ -97,6 +98,16 @@ const MOCK: CategoryMain10Conteudo = {
   perPageLabel: 'Exibir',
   activeLabel: 'Filtros ativos:',
   clearLabel: 'Limpar',
+  sortLabels: {
+    score_desc: 'Relevância',
+    orders_desc: 'Mais vendidos',
+    release_desc: 'Lançamentos',
+    price_asc: 'Menor preço',
+    price_desc: 'Maior preço',
+    discount_desc: 'Maior desconto',
+    name_asc: 'Nome, A a Z',
+    name_desc: 'Nome, Z a A',
+  },
   clearAllLabel: 'Limpar tudo',
   searchPlaceholder: 'Buscar {faceta}',
   showMoreLabel: 'Ver mais {n} {faceta}',
@@ -543,6 +554,7 @@ function priceSelectedOf(f: Facet10, raw: RawFacet10[]) {
 
 export default function CategoryMain10() {
   const L = useConteudoDaSecao(MOCK);
+  const sortOptions: Array<[string, string]> = SORT_OPTIONS.map(([v, l]) => [v, L.sortLabels?.[v]?.trim() || l]);
   const BASE_PAGE = PAGE_SIZE;
   const perPageOptions = useMemo(
     () =>
@@ -668,7 +680,7 @@ export default function CategoryMain10() {
       onChange={e => onSort(e.target.value)}
       data-role="sort-select"
     >
-      {SORT_OPTIONS.map(([value, label]) => (
+      {sortOptions.map(([value, label]) => (
         <option key={value} value={value}>
           {label}
         </option>

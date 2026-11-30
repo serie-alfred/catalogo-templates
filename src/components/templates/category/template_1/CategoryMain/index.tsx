@@ -5,6 +5,7 @@ import { LAYOUTS } from '@/data/layoutData';
 import { TemplateRegistry } from '@/utils/templateRegistry';
 import Spot from '@/components/templates/common/template_1/Spot';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 
 // Preview do CategoryMain01 — dados fixos, sem VTEX/GraphQL/hooks.
 //
@@ -153,7 +154,21 @@ const CloseGlyph = () => (
   </svg>
 );
 
+/** O conteúdo da seção: os campos do `section.schema` do MainCategory01 (categoria, filtros e produtos são de exemplo). `emptyMessage` fica fora: o preview não desenha a lista vazia. */
+interface CategoryMain01Conteudo {
+  filterLabel?: string;
+  sortButtonLabel?: string;
+  sortLabel?: string;
+}
+
+const MOCK: CategoryMain01Conteudo = {
+  filterLabel: 'Filtrar',
+  sortButtonLabel: 'Ordenar Por',
+  sortLabel: 'Ordenar por',
+};
+
 const CategoryMain = () => {
+  const { filterLabel, sortButtonLabel, sortLabel } = useConteudoDaSecao(MOCK);
   const { selections } = useLayout();
   // Com produtos da loja, a grade mostra todos (um card por produto).
   const daLoja = useProdutosDaLoja();
@@ -337,7 +352,7 @@ const CategoryMain = () => {
                         strokeWidth="1.5"
                       />
                     </svg>
-                    Filtrar
+                    {filterLabel}
                     <svg
                       fill="none"
                       height="24"
@@ -409,7 +424,7 @@ const CategoryMain = () => {
                         strokeWidth="1.5"
                       />
                     </svg>
-                    Ordenar Por
+                    {sortButtonLabel}
                     <svg
                       fill="none"
                       height="24"
@@ -438,7 +453,7 @@ const CategoryMain = () => {
                 {/* Sidebar desktop — FilterSidebar01 */}
                 <aside className={styles.listFilter}>
                   <div className={styles.filter}>
-                    <span className={styles.filterTitleForm}>Filtrar</span>
+                    <span className={styles.filterTitleForm}>{filterLabel}</span>
 
                     <div className={styles.filterTotal}>
                       <span>
@@ -531,7 +546,7 @@ const CategoryMain = () => {
                       </div>
 
                       <div className={styles.listFields}>
-                        <strong>Ordenar por:</strong>
+                        <strong>{sortLabel}:</strong>
                         <div className={styles.brandFilter}>
                           <select
                             className={styles.brandSelect}
@@ -784,5 +799,7 @@ const CategoryMain = () => {
     </div>
   );
 };
+
+CategoryMain.conteudoPadrao = MOCK;
 
 export default CategoryMain;

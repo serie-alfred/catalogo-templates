@@ -67,6 +67,7 @@ interface CategoryMain16Conteudo {
   sortLabel?: string;
   sortMobileLabel?: string;
   clearLabel?: string;
+  sortLabels?: Record<string, string>;
   clearAllLabel?: string;
   showMoreLabel?: string;
   showLessLabel?: string;
@@ -93,6 +94,16 @@ const MOCK: CategoryMain16Conteudo = {
   sortLabel: 'Ordenar:',
   sortMobileLabel: 'Ordenar',
   clearLabel: 'Limpar',
+  sortLabels: {
+    score_desc: 'Relevância',
+    orders_desc: 'Mais vendidos',
+    release_desc: 'Lançamentos',
+    price_asc: 'Menor preço',
+    price_desc: 'Maior preço',
+    discount_desc: 'Maior desconto',
+    name_asc: 'Nome, A a Z',
+    name_desc: 'Nome, Z a A',
+  },
   clearAllLabel: 'Limpar tudo',
   showMoreLabel: 'Ver todas as {faceta}',
   showLessLabel: 'Ver menos',
@@ -463,7 +474,9 @@ export default function CategoryMain16() {
     emptyPrimaryUrl,
     emptySecondaryLabel,
     emptySecondaryUrl,
+    sortLabels,
   } = useConteudoDaSecao(MOCK);
+  const sortOptions: Array<[string, string]> = SORT_OPTIONS.map(([v, l]) => [v, sortLabels?.[v]?.trim() || l]);
   const stageEmptyTerm = TERMO_VAZIO;
 
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
@@ -583,7 +596,7 @@ export default function CategoryMain16() {
   const listName = 'Listagem de produtos';
 
   const isEmpty = !loading && products.length === 0;
-  const sortName = SORT_OPTIONS.find(([k]) => k === sort)?.[1] ?? 'Relevância';
+  const sortName = sortOptions.find(([k]) => k === sort)?.[1] ?? 'Relevância';
   const userCount = userFacets.length;
   const temBarra = !isEmpty || userCount > 0;
   const total = totalCount.toLocaleString('pt-BR');
@@ -608,7 +621,7 @@ export default function CategoryMain16() {
       onChange={e => onSort(e.target.value)}
       data-role="sort-select"
     >
-      {SORT_OPTIONS.map(([value, label]) => (
+      {sortOptions.map(([value, label]) => (
         <option key={value} value={value}>
           {label}
         </option>

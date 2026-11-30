@@ -21,6 +21,8 @@ import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 
 /** O conteúdo da seção: os campos do `section.schema` do Header04 que a réplica desenha. */
 interface Header04Conteudo {
+  loginLabel?: string;
+  accountLabel?: string;
   announcementMessages: string[];
   brandName?: string;
   navItems: { label?: string; url?: string; hasMega?: boolean }[];
@@ -46,6 +48,8 @@ interface Header04Conteudo {
 }
 
 const MOCK: Header04Conteudo = {
+  loginLabel: 'Entre ou Cadastre-se',
+  accountLabel: 'Minha conta',
   announcementMessages: [
     'Frete grátis para todo o Brasil · Pedidos acima de R$ 349',
     'Entrega em até 3 dias úteis · Embalagem exclusiva de presente',
@@ -586,7 +590,7 @@ export default function Header04() {
         </nav>
         <div className={styles.mobileFooter}>
           <a href="#" onClick={preventNav}>
-            Minha conta
+            {data.accountLabel}
           </a>{' '}
           | Pedidos | Favoritos
           <div className={styles.socialLinks}>

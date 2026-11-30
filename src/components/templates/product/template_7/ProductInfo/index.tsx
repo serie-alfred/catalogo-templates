@@ -39,6 +39,8 @@ interface ProductInfo07Conteudo {
   consultoraLabel?: string;
   addToCartLabel?: string;
   otherPaymentLabel?: string;
+  zoomLabel?: string;
+  sizeLabel?: string;
 }
 
 const COR_HEX: Record<string, string> = {
@@ -84,6 +86,8 @@ const MOCK: ProductInfo07Conteudo = {
   consultoraLabel: 'Comprar com uma consultora',
   addToCartLabel: 'Adicionar à Sacola',
   otherPaymentLabel: 'Outras formas de pagamento →',
+  zoomLabel: 'Ampliar',
+  sizeLabel: 'Tamanho',
 };
 
 const fmt = (n: number) => n.toFixed(2).replace('.', ',');
@@ -134,6 +138,8 @@ export default function ProductInfo() {
     consultoraLabel: CONSULTORA,
     addToCartLabel,
     otherPaymentLabel,
+    zoomLabel,
+    sizeLabel,
   } = useConteudoDaSecao(MOCK);
   const [qty, setQty] = useState(1);
   const [activeImg, setActiveImg] = useState(0);
@@ -269,7 +275,7 @@ export default function ProductInfo() {
                     <circle cx="11" cy="11" r="8" />
                     <path d="m21 21-4.35-4.35" />
                   </svg>
-                  <span>Ampliar</span>
+                  <span>{zoomLabel}</span>
                 </div>
                 <span className={styles.galleryHeart} aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -350,7 +356,7 @@ export default function ProductInfo() {
 
               {!pLoja && (
               <div className={styles.size} data-role="size" data-variacao="texto">
-                <p className={styles.optLabel}>Tamanho</p>
+                <p className={styles.optLabel}>{sizeLabel}</p>
                 <div className={styles.sizeRow}>
                   {TAMANHOS.map(t => (
                     <a
@@ -537,7 +543,7 @@ export default function ProductInfo() {
 
             {!pLoja && (
             <div className={styles.mSize} data-role="m-size" data-variacao="texto">
-              <p className={styles.mOptLabel}>Tamanho</p>
+              <p className={styles.mOptLabel}>{sizeLabel}</p>
               <div className={styles.mSizeRow}>
                 {TAMANHOS.map(t => (
                   <a

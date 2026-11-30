@@ -36,6 +36,8 @@ import type { ProdutoNormal } from '@/utils/produtos';
  */
 
 interface ProductInfo14Conteudo {
+  installmentNoInterestLabel?: string;
+  pixLabel?: string;
   showBrandLine?: boolean;
   codeLabel?: string;
   ratingCountLabel?: string;
@@ -86,6 +88,8 @@ const formatPostalCode = (v: string) => {
 
 /* ── o mock.ts de lá ── */
 const MOCK: ProductInfo14Conteudo = {
+  installmentNoInterestLabel: 'sem juros',
+  pixLabel: 'no Pix',
   showBrandLine: true,
   codeLabel: 'Cód.',
   ratingCountLabel: 'avaliações',
@@ -476,12 +480,12 @@ export default function ProductInfo14() {
                 </span>
                 {inStock && vista.best && (
                   <span className={styles.installment} data-role="pdp-installment">
-                    {vista.best.installmentNumber}x de {money(vista.best.installmentValue)} sem juros
+                    {vista.best.installmentNumber}x de {money(vista.best.installmentValue)} {L.installmentNoInterestLabel}
                   </span>
                 )}
                 {inStock && vista.pix > 0 && (
                   <span className={styles.pix} data-role="pdp-pix">
-                    {money(vista.pix)} no Pix
+                    {money(vista.pix)} {L.pixLabel}
                   </span>
                 )}
               </div>

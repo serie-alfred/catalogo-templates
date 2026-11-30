@@ -39,6 +39,9 @@ const block = (hex: string, w: number, h: number) =>
   )}`;
 
 interface ProductInfo15Conteudo {
+  installmentNoInterestLabel?: string;
+  installmentInterestLabel?: string;
+  pixLabel?: string;
   codeLabel?: string;
   ratingCountLabel?: string;
   sizeGuideLabel?: string;
@@ -63,6 +66,9 @@ interface ProductInfo15Conteudo {
 }
 
 const MOCK: ProductInfo15Conteudo = {
+  installmentNoInterestLabel: 'sem juros',
+  installmentInterestLabel: 'com juros',
+  pixLabel: 'no Pix',
   codeLabel: 'Ref.',
   ratingCountLabel: 'avaliações',
   sizeGuideLabel: 'Guia de medidas',
@@ -282,6 +288,9 @@ export default function ProductInfo15() {
     cepButtonLabel,
     shippingNote,
     accordions,
+    installmentNoInterestLabel,
+    installmentInterestLabel,
+    pixLabel,
   } = useConteudoDaSecao(MOCK);
   const uid = useId();
   /** A opção escolhida de cada variação (índice), quando o cliente clicou. */
@@ -505,7 +514,7 @@ export default function ProductInfo15() {
                   <span className={styles.payLine}>
                     {best && (
                       <span data-role="pdp-installment">
-                        {best.installmentNumber}x de {money(best.installmentValue)} {best.installmentInterest === 0 ? 'sem juros' : 'com juros'}
+                        {best.installmentNumber}x de {money(best.installmentValue)} {best.installmentInterest === 0 ? installmentNoInterestLabel : installmentInterestLabel}
                       </span>
                     )}
                     {best && pixValue !== null && (
@@ -513,7 +522,7 @@ export default function ProductInfo15() {
                         {' · '}
                       </span>
                     )}
-                    {pixValue !== null && <span data-role="pdp-pix">ou {money(pixValue)} no Pix</span>}
+                    {pixValue !== null && <span data-role="pdp-pix">ou {money(pixValue)} {pixLabel}</span>}
                   </span>
                 ) : null}
               </div>

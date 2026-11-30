@@ -50,6 +50,8 @@ interface Header03Conteudo {
   topbar: { messages: { text?: string }[] };
   search: { trendingLinks: { label?: string; link?: string }[] };
   menu: { links: Header03Item[] };
+  loginLabel?: string;
+  accountLabel?: string;
 }
 
 // Sem campo no schema: o placeholder da busca e as buscas populares seguem fixos.
@@ -63,6 +65,8 @@ const TOP_SEARCHES = [
 ];
 
 const MOCK: Header03Conteudo = {
+  loginLabel: 'Entrar',
+  accountLabel: 'Minha conta',
   topbar: {
     messages: [
       { text: 'Frete grátis acima de R$ 350' },
@@ -267,7 +271,7 @@ const BagGlyph = ({ className }: { className?: string }) => (
 
 const HeaderNovo = () => {
   const { logo: logoDaLoja } = useLayout();
-  const { logo: logoDaSecao, topbar, search, menu } = useConteudoDaSecao(MOCK);
+  const { logo: logoDaSecao, topbar, search, menu, loginLabel, accountLabel } = useConteudoDaSecao(MOCK);
   const topbarItems = (topbar?.messages ?? [])
     .map(m => m.text)
     .filter((t): t is string => Boolean(t));
@@ -497,7 +501,7 @@ const HeaderNovo = () => {
           <div className={styles.headerActions}>
             <a href="#" className={styles.action} onClick={preventNav} aria-label="Minha conta">
               <AccountGlyph className={styles.actionIcon} />
-              <span className={styles.actionLabel}>Entrar</span>
+              <span className={styles.actionLabel}>{loginLabel}</span>
             </a>
 
             <a href="#" className={styles.action} onClick={preventNav} aria-label="Wishlist">
@@ -793,7 +797,7 @@ const HeaderNovo = () => {
           <footer className={styles.ndFoot}>
             <a href="#" className={styles.ndFootLink} onClick={preventNav}>
               <AccountGlyph />
-              Entrar · Minha conta
+              {loginLabel} · {accountLabel}
             </a>
             <a href="#" className={styles.ndFootLink} onClick={preventNav}>
               <HeartGlyph />

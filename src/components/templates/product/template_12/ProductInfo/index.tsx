@@ -85,6 +85,8 @@ const block = (hex: string, size: number) =>
 type PerkIcon = 'truck' | 'gift' | 'exchange' | 'shield' | 'card';
 
 interface ProductInfo12Conteudo {
+  installmentNoInterestLabel?: string;
+  installmentInterestLabel?: string;
   codeLabel?: string;
   ratingCountLabel?: string;
   soldOutText?: string;
@@ -109,6 +111,8 @@ interface ProductInfo12Conteudo {
 }
 
 const MOCK: ProductInfo12Conteudo = {
+  installmentNoInterestLabel: 'sem juros',
+  installmentInterestLabel: 'com juros',
   codeLabel: 'Cód.',
   ratingCountLabel: 'avaliações',
   soldOutText: 'esgotado.',
@@ -596,7 +600,7 @@ export default function ProductInfo12() {
                   >
                     ou {best.installmentNumber}x de{' '}
                     {money(best.installmentValue)}{' '}
-                    {best.installmentInterest === 0 ? 'sem juros' : 'com juros'}
+                    {best.installmentInterest === 0 ? L.installmentNoInterestLabel : L.installmentInterestLabel}
                   </span>
                 )}
               </div>

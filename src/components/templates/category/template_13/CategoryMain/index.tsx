@@ -62,6 +62,7 @@ interface CategoryMain13Conteudo {
   filterTitle: string;
   sortLabel: string;
   clearLabel: string;
+  sortLabels?: Record<string, string>;
   clearAllLabel: string;
   /** `{valor}` vira o tamanho. */
   sizeChipLabel: string;
@@ -98,6 +99,16 @@ const MOCK: CategoryMain13Conteudo = {
   filterTitle: 'Filtrar',
   sortLabel: 'Ordenar:',
   clearLabel: 'Limpar',
+  sortLabels: {
+    score_desc: 'Relevância',
+    orders_desc: 'Mais vendidos',
+    release_desc: 'Lançamentos',
+    price_asc: 'Menor preço',
+    price_desc: 'Maior preço',
+    discount_desc: 'Maior desconto',
+    name_asc: 'Nome, A a Z',
+    name_desc: 'Nome, Z a A',
+  },
   clearAllLabel: 'Limpar tudo',
   sizeChipLabel: 'Tam. {valor}',
   showMoreLabel: 'Ver mais {n} {faceta}',
@@ -334,6 +345,7 @@ function FacetBody13({
 
 export default function CategoryMain13() {
   const L = useConteudoDaSecao(MOCK);
+  const sortOptions: Array<[string, string]> = SORT_OPTIONS.map(([v, l]) => [v, L.sortLabels?.[v]?.trim() || l]);
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
 
   const term = TERMO_VAZIO;
@@ -413,7 +425,7 @@ export default function CategoryMain13() {
   const shown = products.length;
   const hasMore = shown > 0 && shown < totalCount;
   const isEmpty = products.length === 0;
-  const sortName = SORT_OPTIONS.find(([k]) => k === sort)?.[1] ?? 'Relevância';
+  const sortName = sortOptions.find(([k]) => k === sort)?.[1] ?? 'Relevância';
   const sortAria = L.sortLabel.replace(/:\s*$/, '') || 'Ordenar';
   const userCount = userFacets.length;
   const total = totalCount.toLocaleString('pt-BR');
@@ -431,7 +443,7 @@ export default function CategoryMain13() {
 
   const sortSelect = (
     <select className={styles.sortSelect} value={sort} aria-label={sortAria} onChange={e => setSort(e.target.value)} data-role="sort-select">
-      {SORT_OPTIONS.map(([value, label]) => (
+      {sortOptions.map(([value, label]) => (
         <option key={value} value={value}>
           {label}
         </option>

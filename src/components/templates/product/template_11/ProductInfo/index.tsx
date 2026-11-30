@@ -83,6 +83,9 @@ type TrustIcon = 'truck' | 'exchange' | 'shield' | 'card' | 'invoice';
 
 /** O conteúdo da seção: os campos do `section.schema` do ProductInfo11. */
 interface ProductInfo11Conteudo {
+  installmentNoInterestLabel?: string;
+  installmentInterestLabel?: string;
+  pixLabel?: string;
   refLabel?: string;
   /** Especificações da coluna de compra, pelo nome e na ordem ("Dimensões, Material"). */
   highlightSpecs?: string;
@@ -109,6 +112,9 @@ interface ProductInfo11Conteudo {
 
 /* ── rótulos (o mock.ts de lá; o CS muda pelo useConteudoDaSecao) ── */
 const MOCK: ProductInfo11Conteudo = {
+  installmentNoInterestLabel: 'sem juros',
+  installmentInterestLabel: 'com juros',
+  pixLabel: 'no Pix',
   refLabel: 'Ref.',
   highlightSpecs: 'Dimensões, Material, Potência, Garantia',
   showSummary: true,
@@ -581,15 +587,13 @@ export default function ProductInfo11() {
                     >
                       ou {best.installmentNumber}x de{' '}
                       {money(best.installmentValue)}{' '}
-                      {best.installmentInterest === 0
-                        ? 'sem juros'
-                        : 'com juros'}
+                      {best.installmentInterest === 0 ? L.installmentNoInterestLabel : L.installmentInterestLabel}
                     </span>
                   )}
                 </div>
                 {pixValue !== null && (
                   <span className={styles.pix} data-role="pdp-pix">
-                    {money(pixValue)} no Pix
+                    {money(pixValue)} {L.pixLabel}
                   </span>
                 )}
                 {showSummary && vista.summary && (

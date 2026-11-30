@@ -57,6 +57,7 @@ interface CategoryMain15Conteudo {
   filterLabel?: string;
   sortLabel?: string;
   clearLabel?: string;
+  sortLabels?: Record<string, string>;
   clearAllLabel?: string;
   /** `{total}` vira a contagem. */
   resultsLabel?: string;
@@ -82,6 +83,16 @@ const MOCK: CategoryMain15Conteudo = {
   filterLabel: 'Filtrar',
   sortLabel: 'Ordenar',
   clearLabel: 'Limpar',
+  sortLabels: {
+    score_desc: 'Mais relevantes',
+    orders_desc: 'Mais vendidos',
+    release_desc: 'Lançamentos',
+    price_asc: 'Menor preço',
+    price_desc: 'Maior preço',
+    discount_desc: 'Maior desconto',
+    name_asc: 'Nome, A a Z',
+    name_desc: 'Nome, Z a A',
+  },
   clearAllLabel: 'Limpar tudo',
   resultsLabel: 'Ver {total} peças',
   sizeTitle: 'Tamanho do aro',
@@ -281,6 +292,7 @@ export default function CategoryMain15() {
   const daLoja = useProdutosDaLoja();
   // O `L` de antes, para o markup abaixo continuar igual ao de lá.
   const L = useConteudoDaSecao(MOCK);
+  const sortOptions: Array<[string, string]> = SORT_OPTIONS.map(([v, l]) => [v, L.sortLabels?.[v]?.trim() || l]);
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const term = TERMO_VAZIO;
   const stageEmpty = !!term;
@@ -389,7 +401,7 @@ export default function CategoryMain15() {
   const shown = products.length;
   const hasMore = shown > 0 && shown < totalCount;
   const isEmpty = products.length === 0;
-  const sortName = SORT_OPTIONS.find(([k]) => k === sort)?.[1] ?? SORT_OPTIONS[0][1];
+  const sortName = sortOptions.find(([k]) => k === sort)?.[1] ?? sortOptions[0][1];
   const userCount = userFacets.length;
   const openFacetObj = openKey ? facetOf(openKey) : undefined;
   const temBarra = !isEmpty || userCount > 0;
@@ -398,7 +410,7 @@ export default function CategoryMain15() {
 
   const sortMenu = sortOpen && (
     <div className={styles.sortMenu} role="listbox" aria-label={L.sortLabel} data-role="sort-menu">
-      {SORT_OPTIONS.map(([value, label]) => (
+      {sortOptions.map(([value, label]) => (
         <button
           key={value}
           type="button"

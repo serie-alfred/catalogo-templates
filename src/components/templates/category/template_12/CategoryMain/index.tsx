@@ -66,6 +66,7 @@ interface CategoryMain12Conteudo {
   filterTitle: string;
   sortLabel: string;
   clearLabel: string;
+  sortLabels?: Record<string, string>;
   clearAllLabel: string;
   /** `{faceta}` vira o nome da faceta. */
   searchPlaceholder: string;
@@ -99,6 +100,16 @@ const MOCK: CategoryMain12Conteudo = {
   filterTitle: 'Filtrar',
   sortLabel: 'Ordenar:',
   clearLabel: 'Limpar',
+  sortLabels: {
+    score_desc: 'Relevância',
+    orders_desc: 'Mais vendidos',
+    release_desc: 'Lançamentos',
+    price_asc: 'Menor preço',
+    price_desc: 'Maior preço',
+    discount_desc: 'Maior desconto',
+    name_asc: 'Nome, A a Z',
+    name_desc: 'Nome, Z a A',
+  },
   clearAllLabel: 'Limpar tudo',
   searchPlaceholder: 'Buscar {faceta}',
   showMoreLabel: 'Ver todas as {faceta}',
@@ -464,6 +475,7 @@ function FacetBody12({
 export default function CategoryMain12() {
   // Os rótulos mantêm o nome antigo (`L`) dentro da função: o resto do arquivo os lê assim.
   const { specFacetKey, priceSteps, ...L } = useConteudoDaSecao(MOCK);
+  const sortOptions: Array<[string, string]> = SORT_OPTIONS.map(([v, l]) => [v, L.sortLabels?.[v]?.trim() || l]);
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
 
   const term = TERMO_VAZIO;
@@ -564,7 +576,7 @@ export default function CategoryMain12() {
   const shown = products.length;
   const hasMore = shown > 0 && shown < totalCount;
   const isEmpty = products.length === 0;
-  const sortName = SORT_OPTIONS.find(([k]) => k === sort)?.[1] ?? 'Relevância';
+  const sortName = sortOptions.find(([k]) => k === sort)?.[1] ?? 'Relevância';
   const userCount = userFacets.length;
   const temBarra = !isEmpty || userCount > 0;
   const total = totalCount.toLocaleString('pt-BR');
@@ -592,7 +604,7 @@ export default function CategoryMain12() {
       onChange={e => setSort(e.target.value)}
       data-role="sort-select"
     >
-      {SORT_OPTIONS.map(([value, label]) => (
+      {sortOptions.map(([value, label]) => (
         <option key={value} value={value}>
           {label}
         </option>

@@ -4330,6 +4330,36 @@
         "required": []
       }
     },
+    "CategoryMain01": {
+      "path": "organisms/MainCategory01",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Filtros e Produtos da Categoria 01",
+        "description": "Filtros e produtos da página de categoria",
+        "properties": {
+          "filterLabel": {
+            "type": "string",
+            "title": "Rótulo do botão de filtros",
+            "default": "Filtrar"
+          },
+          "sortButtonLabel": {
+            "type": "string",
+            "title": "Rótulo do botão de ordenar",
+            "default": "Ordenar Por"
+          },
+          "sortLabel": {
+            "type": "string",
+            "title": "Rótulo da ordenação",
+            "default": "Ordenar por"
+          },
+          "emptyMessage": {
+            "type": "string",
+            "title": "Mensagem de lista vazia",
+            "default": "Nenhum produto encontrado"
+          }
+        }
+      }
+    },
     "CategoryMain02": {
       "path": "organisms/MainCategory02",
       "schema": {
@@ -4344,6 +4374,26 @@
             "default": 12,
             "minimum": 1,
             "maximum": 50
+          },
+          "filterLabel": {
+            "type": "string",
+            "title": "Rótulo do botão de filtros",
+            "default": "Filtrar"
+          },
+          "sortButtonLabel": {
+            "type": "string",
+            "title": "Rótulo do botão de ordenar",
+            "default": "Ordenar Por"
+          },
+          "sortLabel": {
+            "type": "string",
+            "title": "Rótulo da ordenação",
+            "default": "Ordenar por"
+          },
+          "emptyMessage": {
+            "type": "string",
+            "title": "Mensagem de lista vazia",
+            "default": "Nenhum produto encontrado"
           }
         },
         "required": []
@@ -4528,6 +4578,26 @@
             "type": "string",
             "title": "Texto do botão Comprar do card",
             "default": "Comprar"
+          },
+          "filtersTitle": {
+            "type": "string",
+            "title": "Título dos filtros",
+            "default": "Filtros"
+          },
+          "clearAllLabel": {
+            "type": "string",
+            "title": "Rótulo de limpar filtros",
+            "default": "Limpar tudo"
+          },
+          "sortLabel": {
+            "type": "string",
+            "title": "Rótulo da ordenação",
+            "default": "Ordenar por"
+          },
+          "emptyMessage": {
+            "type": "string",
+            "title": "Mensagem de lista vazia",
+            "default": "Nenhum produto encontrado. Tente remover alguns filtros."
           }
         },
         "required": []
@@ -4569,6 +4639,52 @@
             "type": "string",
             "title": "Prefixo da ordenação no desktop (ex.: Ordenar:)"
           },
+          "sortLabels": {
+            "type": "object",
+            "title": "Ordenação — nome de cada opção",
+            "properties": {
+              "score_desc": {
+                "type": "string",
+                "title": "Relevância",
+                "default": "Relevância"
+              },
+              "orders_desc": {
+                "type": "string",
+                "title": "Mais vendidos",
+                "default": "Mais vendidos"
+              },
+              "release_desc": {
+                "type": "string",
+                "title": "Lançamentos",
+                "default": "Lançamentos"
+              },
+              "price_asc": {
+                "type": "string",
+                "title": "Menor preço",
+                "default": "Menor preço"
+              },
+              "price_desc": {
+                "type": "string",
+                "title": "Maior preço",
+                "default": "Maior preço"
+              },
+              "discount_desc": {
+                "type": "string",
+                "title": "Maior desconto",
+                "default": "Maior desconto"
+              },
+              "name_asc": {
+                "type": "string",
+                "title": "Nome, A a Z",
+                "default": "Nome, A a Z"
+              },
+              "name_desc": {
+                "type": "string",
+                "title": "Nome, Z a A",
+                "default": "Nome, Z a A"
+              }
+            }
+          },
           "clearLabel": {
             "type": "string",
             "title": "Limpar (painel de filtro)"
@@ -4594,6 +4710,16 @@
           "loadMoreLabel": {
             "type": "string",
             "title": "Botão 'Carregar mais'"
+          },
+          "sizeLettersLabel": {
+            "type": "string",
+            "title": "Filtro de tamanho — grupo das letras (ex.: Letras)",
+            "default": "Letras"
+          },
+          "sizeNumbersLabel": {
+            "type": "string",
+            "title": "Filtro de tamanho — grupo dos números (ex.: Números)",
+            "default": "Números"
           },
           "emptyEyebrow": {
             "type": "string",
@@ -4666,6 +4792,52 @@
           "sortPrefix": {
             "type": "string",
             "title": "Rótulo da ordenação no desktop (ex.: Ordenar por)"
+          },
+          "sortLabels": {
+            "type": "object",
+            "title": "Ordenação — nome de cada opção",
+            "properties": {
+              "score_desc": {
+                "type": "string",
+                "title": "Relevância",
+                "default": "Relevância"
+              },
+              "orders_desc": {
+                "type": "string",
+                "title": "Mais vendidos",
+                "default": "Mais vendidos"
+              },
+              "release_desc": {
+                "type": "string",
+                "title": "Lançamentos",
+                "default": "Lançamentos"
+              },
+              "price_asc": {
+                "type": "string",
+                "title": "Menor preço",
+                "default": "Menor preço"
+              },
+              "price_desc": {
+                "type": "string",
+                "title": "Maior preço",
+                "default": "Maior preço"
+              },
+              "discount_desc": {
+                "type": "string",
+                "title": "Maior desconto",
+                "default": "Maior desconto"
+              },
+              "name_asc": {
+                "type": "string",
+                "title": "Nome, A a Z",
+                "default": "Nome, A a Z"
+              },
+              "name_desc": {
+                "type": "string",
+                "title": "Nome, Z a A",
+                "default": "Nome, Z a A"
+              }
+            }
           },
           "perPageLabel": {
             "type": "string",
@@ -4778,6 +4950,52 @@
           "sortLabel": {
             "type": "string",
             "title": "Ordenar (rótulo da ordenação)"
+          },
+          "sortLabels": {
+            "type": "object",
+            "title": "Ordenação — nome de cada opção",
+            "properties": {
+              "score_desc": {
+                "type": "string",
+                "title": "Relevância",
+                "default": "Relevância"
+              },
+              "release_desc": {
+                "type": "string",
+                "title": "Lançamentos",
+                "default": "Mais recentes"
+              },
+              "orders_desc": {
+                "type": "string",
+                "title": "Mais vendidos",
+                "default": "Mais vendidos"
+              },
+              "price_asc": {
+                "type": "string",
+                "title": "Menor preço",
+                "default": "Menor preço"
+              },
+              "price_desc": {
+                "type": "string",
+                "title": "Maior preço",
+                "default": "Maior preço"
+              },
+              "discount_desc": {
+                "type": "string",
+                "title": "Maior desconto",
+                "default": "Maior desconto"
+              },
+              "name_asc": {
+                "type": "string",
+                "title": "Nome, A a Z",
+                "default": "Nome, A a Z"
+              },
+              "name_desc": {
+                "type": "string",
+                "title": "Nome, Z a A",
+                "default": "Nome, Z a A"
+              }
+            }
           },
           "columnsLabel": {
             "type": "string",
@@ -4894,6 +5112,52 @@
           "sortLabel": {
             "type": "string",
             "title": "Rótulo da ordenação (ex.: Ordenar:)"
+          },
+          "sortLabels": {
+            "type": "object",
+            "title": "Ordenação — nome de cada opção",
+            "properties": {
+              "score_desc": {
+                "type": "string",
+                "title": "Relevância",
+                "default": "Relevância"
+              },
+              "orders_desc": {
+                "type": "string",
+                "title": "Mais vendidos",
+                "default": "Mais vendidos"
+              },
+              "release_desc": {
+                "type": "string",
+                "title": "Lançamentos",
+                "default": "Lançamentos"
+              },
+              "price_asc": {
+                "type": "string",
+                "title": "Menor preço",
+                "default": "Menor preço"
+              },
+              "price_desc": {
+                "type": "string",
+                "title": "Maior preço",
+                "default": "Maior preço"
+              },
+              "discount_desc": {
+                "type": "string",
+                "title": "Maior desconto",
+                "default": "Maior desconto"
+              },
+              "name_asc": {
+                "type": "string",
+                "title": "Nome, A a Z",
+                "default": "Nome, A a Z"
+              },
+              "name_desc": {
+                "type": "string",
+                "title": "Nome, Z a A",
+                "default": "Nome, Z a A"
+              }
+            }
           },
           "clearLabel": {
             "type": "string",
@@ -5043,6 +5307,52 @@
             "title": "Rótulo da ordenação (ex.: Ordenar:)",
             "description": "No mobile aparece sem os dois-pontos."
           },
+          "sortLabels": {
+            "type": "object",
+            "title": "Ordenação — nome de cada opção",
+            "properties": {
+              "score_desc": {
+                "type": "string",
+                "title": "Relevância",
+                "default": "Relevância"
+              },
+              "release_desc": {
+                "type": "string",
+                "title": "Lançamentos",
+                "default": "Lançamentos"
+              },
+              "orders_desc": {
+                "type": "string",
+                "title": "Mais vendidos",
+                "default": "Mais vendidos"
+              },
+              "price_asc": {
+                "type": "string",
+                "title": "Menor preço",
+                "default": "Menor preço"
+              },
+              "price_desc": {
+                "type": "string",
+                "title": "Maior preço",
+                "default": "Maior preço"
+              },
+              "discount_desc": {
+                "type": "string",
+                "title": "Maior desconto",
+                "default": "Maior desconto"
+              },
+              "name_asc": {
+                "type": "string",
+                "title": "Nome, A a Z",
+                "default": "Nome, A a Z"
+              },
+              "name_desc": {
+                "type": "string",
+                "title": "Nome, Z a A",
+                "default": "Nome, Z a A"
+              }
+            }
+          },
           "clearLabel": {
             "type": "string",
             "title": "Limpar (mobile e painel de filtros)"
@@ -5172,6 +5482,52 @@
             "type": "string",
             "title": "Rótulo da ordenação (ex.: Ordenar por)"
           },
+          "sortLabels": {
+            "type": "object",
+            "title": "Ordenação — nome de cada opção",
+            "properties": {
+              "score_desc": {
+                "type": "string",
+                "title": "Relevância",
+                "default": "Relevância"
+              },
+              "orders_desc": {
+                "type": "string",
+                "title": "Mais vendidos",
+                "default": "Mais vendidos"
+              },
+              "price_asc": {
+                "type": "string",
+                "title": "Menor preço",
+                "default": "Menor preço"
+              },
+              "price_desc": {
+                "type": "string",
+                "title": "Maior preço",
+                "default": "Maior preço"
+              },
+              "discount_desc": {
+                "type": "string",
+                "title": "Maior desconto",
+                "default": "Maiores descontos"
+              },
+              "release_desc": {
+                "type": "string",
+                "title": "Lançamentos",
+                "default": "Lançamentos"
+              },
+              "name_asc": {
+                "type": "string",
+                "title": "Nome, A a Z",
+                "default": "Nome, A a Z"
+              },
+              "name_desc": {
+                "type": "string",
+                "title": "Nome, Z a A",
+                "default": "Nome, Z a A"
+              }
+            }
+          },
           "clearLabel": {
             "type": "string",
             "title": "Limpar (rodapé do painel de filtros)"
@@ -5299,6 +5655,52 @@
             "type": "string",
             "title": "Rótulo da ordenação (ex.: Ordenar)"
           },
+          "sortLabels": {
+            "type": "object",
+            "title": "Ordenação — nome de cada opção",
+            "properties": {
+              "score_desc": {
+                "type": "string",
+                "title": "Relevância",
+                "default": "Mais relevantes"
+              },
+              "orders_desc": {
+                "type": "string",
+                "title": "Mais vendidos",
+                "default": "Mais vendidos"
+              },
+              "release_desc": {
+                "type": "string",
+                "title": "Lançamentos",
+                "default": "Lançamentos"
+              },
+              "price_asc": {
+                "type": "string",
+                "title": "Menor preço",
+                "default": "Menor preço"
+              },
+              "price_desc": {
+                "type": "string",
+                "title": "Maior preço",
+                "default": "Maior preço"
+              },
+              "discount_desc": {
+                "type": "string",
+                "title": "Maior desconto",
+                "default": "Maior desconto"
+              },
+              "name_asc": {
+                "type": "string",
+                "title": "Nome, A a Z",
+                "default": "Nome, A a Z"
+              },
+              "name_desc": {
+                "type": "string",
+                "title": "Nome, Z a A",
+                "default": "Nome, Z a A"
+              }
+            }
+          },
           "clearLabel": {
             "type": "string",
             "title": "Limpar (painel de filtro e chips do mobile)"
@@ -5418,6 +5820,52 @@
             "type": "string",
             "title": "Antes da ordenação no desktop (ex.: Ordenar:)"
           },
+          "sortLabels": {
+            "type": "object",
+            "title": "Ordenação — nome de cada opção",
+            "properties": {
+              "score_desc": {
+                "type": "string",
+                "title": "Relevância",
+                "default": "Relevância"
+              },
+              "orders_desc": {
+                "type": "string",
+                "title": "Mais vendidos",
+                "default": "Mais vendidos"
+              },
+              "release_desc": {
+                "type": "string",
+                "title": "Lançamentos",
+                "default": "Lançamentos"
+              },
+              "price_asc": {
+                "type": "string",
+                "title": "Menor preço",
+                "default": "Menor preço"
+              },
+              "price_desc": {
+                "type": "string",
+                "title": "Maior preço",
+                "default": "Maior preço"
+              },
+              "discount_desc": {
+                "type": "string",
+                "title": "Maior desconto",
+                "default": "Maior desconto"
+              },
+              "name_asc": {
+                "type": "string",
+                "title": "Nome, A a Z",
+                "default": "Nome, A a Z"
+              },
+              "name_desc": {
+                "type": "string",
+                "title": "Nome, Z a A",
+                "default": "Nome, Z a A"
+              }
+            }
+          },
           "sortMobileLabel": {
             "type": "string",
             "title": "Botão de ordenação no mobile (ex.: Ordenar)"
@@ -5535,6 +5983,52 @@
           "sortLabel": {
             "type": "string",
             "title": "Antes da ordenação (ex.: Ordenar por)"
+          },
+          "sortLabels": {
+            "type": "object",
+            "title": "Ordenação — nome de cada opção",
+            "properties": {
+              "orders_desc": {
+                "type": "string",
+                "title": "Mais vendidos",
+                "default": "Mais vendidos"
+              },
+              "price_asc": {
+                "type": "string",
+                "title": "Menor preço",
+                "default": "Menor preço"
+              },
+              "price_desc": {
+                "type": "string",
+                "title": "Maior preço",
+                "default": "Maior preço"
+              },
+              "discount_desc": {
+                "type": "string",
+                "title": "Maior desconto",
+                "default": "Maiores descontos"
+              },
+              "release_desc": {
+                "type": "string",
+                "title": "Lançamentos",
+                "default": "Lançamentos"
+              },
+              "score_desc": {
+                "type": "string",
+                "title": "Relevância",
+                "default": "Relevância"
+              },
+              "name_asc": {
+                "type": "string",
+                "title": "Nome, A a Z",
+                "default": "Nome, A a Z"
+              },
+              "name_desc": {
+                "type": "string",
+                "title": "Nome, Z a A",
+                "default": "Nome, Z a A"
+              }
+            }
           },
           "clearLabel": {
             "type": "string",
@@ -6564,6 +7058,26 @@
           "endDate": {
             "type": "string",
             "title": "Fim da oferta (ISO, ex.: 2026-11-28T23:59:59-03:00)"
+          },
+          "daysLabel": {
+            "type": "string",
+            "title": "Rótulo: dias",
+            "default": "Dias"
+          },
+          "hoursLabel": {
+            "type": "string",
+            "title": "Rótulo: horas",
+            "default": "Horas"
+          },
+          "minutesLabel": {
+            "type": "string",
+            "title": "Rótulo: minutos",
+            "default": "Minutos"
+          },
+          "secondsLabel": {
+            "type": "string",
+            "title": "Rótulo: segundos",
+            "default": "Segundos"
           },
           "note": {
             "type": "string",
@@ -8384,6 +8898,11 @@
             "widget": {
               "ui:widget": "textarea"
             }
+          },
+          "errorMessage": {
+            "type": "string",
+            "title": "Mensagem de erro da inscrição",
+            "default": "Não foi possível concluir a inscrição. Tente novamente."
           }
         },
         "required": []
@@ -8396,6 +8915,16 @@
         "title": "[SerieA] Footer 03",
         "description": "Footer premium com barra de benefícios, brand, accordion de navegação, newsletter integrada e barra de pagamentos",
         "properties": {
+          "errorTitle": {
+            "type": "string",
+            "title": "Newsletter: título do erro de inscrição",
+            "default": "Ocorreu um erro ao se inscrever."
+          },
+          "errorMessage": {
+            "type": "string",
+            "title": "Newsletter: mensagem do erro de inscrição",
+            "default": "Verifique seus dados ou tente novamente mais tarde."
+          },
           "brandName": {
             "type": "string",
             "title": "Nome da marca"
@@ -8646,6 +9175,16 @@
         "title": "[SerieA] Footer 04",
         "description": "Footer escuro premium (estilo MANU) com brand, endereço, redes sociais, 3 colunas em accordion no mobile, newsletter mobile e barra inferior com links legais e pagamentos",
         "properties": {
+          "errorTitle": {
+            "type": "string",
+            "title": "Newsletter: título do erro de inscrição",
+            "default": "Ocorreu um erro ao se inscrever."
+          },
+          "errorMessage": {
+            "type": "string",
+            "title": "Newsletter: mensagem do erro de inscrição",
+            "default": "Verifique seus dados ou tente novamente mais tarde."
+          },
           "brandName": {
             "type": "string",
             "title": "Nome da marca",
@@ -8794,6 +9333,16 @@
         "title": "[SerieA] Footer 05",
         "description": "Rodapé com newsletter integrada, marca, colunas de navegação em acordeão (mobile), contato com redes sociais e barra inferior com pagamentos",
         "properties": {
+          "errorTitle": {
+            "type": "string",
+            "title": "Newsletter: título do erro de inscrição",
+            "default": "Ocorreu um erro ao se inscrever."
+          },
+          "errorMessage": {
+            "type": "string",
+            "title": "Newsletter: mensagem do erro de inscrição",
+            "default": "Verifique seus dados ou tente novamente mais tarde."
+          },
           "newsletterEyebrow": {
             "type": "string",
             "title": "Newsletter — Sobretítulo"
@@ -8939,6 +9488,16 @@
         "title": "[SerieA] Footer 06",
         "description": "Footer: newsletter (nome + e-mail) com inscrição funcional, redes sociais, 3 colunas de links (accordion no mobile) e barra inferior com selos e copyright",
         "properties": {
+          "errorTitle": {
+            "type": "string",
+            "title": "Newsletter: título do erro de inscrição",
+            "default": "Ocorreu um erro ao se inscrever."
+          },
+          "errorMessage": {
+            "type": "string",
+            "title": "Newsletter: mensagem do erro de inscrição",
+            "default": "Verifique seus dados ou tente novamente mais tarde."
+          },
           "newsletterSubtitle": {
             "type": "string",
             "title": "Newsletter — Subtítulo",
@@ -9095,6 +9654,16 @@
         "title": "[SerieA] Footer 07",
         "description": "Footer institucional escuro com newsletter (Brasilusa) — artes distintas desktop/mobile. Newsletter é stub (dispara generate_lead).",
         "properties": {
+          "errorTitle": {
+            "type": "string",
+            "title": "Newsletter: título do erro de inscrição",
+            "default": "Erro ao se inscrever"
+          },
+          "errorMessage": {
+            "type": "string",
+            "title": "Newsletter: mensagem do erro de inscrição",
+            "default": "Verifique o e-mail ou tente novamente mais tarde."
+          },
           "logoSrc": {
             "type": "string",
             "title": "Logo (imagem)",
@@ -11285,6 +11854,21 @@
                 "maxItems": 10
               }
             }
+          },
+          "loginLabel": {
+            "type": "string",
+            "title": "Texto do link de login",
+            "default": "Entre ou Cadastre-se"
+          },
+          "accountLabel": {
+            "type": "string",
+            "title": "Texto do link da conta",
+            "default": "Minha Conta"
+          },
+          "cartLabel": {
+            "type": "string",
+            "title": "Texto do carrinho",
+            "default": "Carrinho"
           }
         },
         "required": [
@@ -11636,6 +12220,16 @@
                 "maxItems": 12
               }
             }
+          },
+          "loginLabel": {
+            "type": "string",
+            "title": "Texto do link de login",
+            "default": "Entrar"
+          },
+          "accountLabel": {
+            "type": "string",
+            "title": "Texto do link da conta",
+            "default": "Minha conta"
           }
         },
         "required": [
@@ -11827,6 +12421,16 @@
               "type": "string",
               "title": "Benefício"
             }
+          },
+          "loginLabel": {
+            "type": "string",
+            "title": "Texto do link de login",
+            "default": "Entre ou Cadastre-se"
+          },
+          "accountLabel": {
+            "type": "string",
+            "title": "Texto do link da conta",
+            "default": "Minha conta"
           }
         }
       }
@@ -12035,6 +12639,21 @@
                 }
               }
             }
+          },
+          "mobileSearchLabel": {
+            "type": "string",
+            "title": "Texto do botão de busca (mobile)",
+            "default": "O que você procura?"
+          },
+          "searchOverlayPlaceholder": {
+            "type": "string",
+            "title": "Placeholder da busca (tela de busca)",
+            "default": "Busque por produto, categoria ou marca"
+          },
+          "mobileSearchPlaceholder": {
+            "type": "string",
+            "title": "Placeholder da busca (menu mobile)",
+            "default": "Buscar produtos"
           }
         }
       }
@@ -12329,6 +12948,21 @@
                 }
               }
             }
+          },
+          "quickSearchTitle": {
+            "type": "string",
+            "title": "Título das buscas rápidas",
+            "default": "Mais buscados"
+          },
+          "mobileLoginLabel": {
+            "type": "string",
+            "title": "Menu mobile: link de entrar",
+            "default": "Entrar"
+          },
+          "mobileAccountLabel": {
+            "type": "string",
+            "title": "Menu mobile: link da conta (logado)",
+            "default": "Minha conta"
           }
         }
       }
@@ -12501,6 +13135,46 @@
             "type": "string",
             "title": "Texto do link de atendimento WhatsApp",
             "default": "Atendimento WhatsApp"
+          },
+          "accountLabel": {
+            "type": "string",
+            "title": "Menu mobile: texto de Minha conta",
+            "default": "Minha conta"
+          },
+          "favoritesLabel": {
+            "type": "string",
+            "title": "Menu mobile: texto de Favoritos",
+            "default": "Favoritos"
+          },
+          "seeAllLabel": {
+            "type": "string",
+            "title": "Menu mobile: texto de Ver todos",
+            "default": "Ver todos"
+          },
+          "suggestionsTitle": {
+            "type": "string",
+            "title": "Busca: título das sugestões",
+            "default": "Sugestões"
+          },
+          "popularTitle": {
+            "type": "string",
+            "title": "Busca: título dos mais procurados",
+            "default": "Mais procurados"
+          },
+          "productsTitle": {
+            "type": "string",
+            "title": "Busca: título dos produtos sugeridos",
+            "default": "Produtos sugeridos"
+          },
+          "recentTitle": {
+            "type": "string",
+            "title": "Busca: título das buscas recentes",
+            "default": "Buscas recentes"
+          },
+          "clearLabel": {
+            "type": "string",
+            "title": "Busca: texto do botão Limpar",
+            "default": "Limpar"
           }
         },
         "required": []
@@ -14692,6 +15366,11 @@
           "successMessage": {
             "type": "string",
             "title": "Mensagem de sucesso"
+          },
+          "errorMessage": {
+            "type": "string",
+            "title": "Mensagem de erro da inscrição",
+            "default": "Não foi possível concluir a inscrição. Tente novamente."
           }
         },
         "required": []
@@ -15319,6 +15998,11 @@
         "title": "[SerieA] Popup Newsletter 06",
         "description": "Modal de newsletter (desktop) com título, imagem, formulário e cupom — migração. O envio grava na entidade PN do Master Data (a mesma do popup do site VTEX IO), com nome, e-mail, nascimento e celular.",
         "properties": {
+          "errorMessage": {
+            "type": "string",
+            "title": "Mensagem de erro do cadastro",
+            "default": "Não foi possível cadastrar. Tente novamente."
+          },
           "title": {
             "type": "string",
             "title": "Título",
@@ -15453,6 +16137,11 @@
             "type": "string",
             "title": "Mensagem de sucesso"
           },
+          "errorMessage": {
+            "type": "string",
+            "title": "Mensagem de erro (envio falhou)",
+            "default": "Não foi possível concluir o cadastro. Tente novamente."
+          },
           "dismissLabel": {
             "type": "string",
             "title": "Texto do 'Agora não'"
@@ -15558,6 +16247,11 @@
             "type": "string",
             "title": "Mensagem de sucesso"
           },
+          "errorMessage": {
+            "type": "string",
+            "title": "Mensagem de erro (envio falhou)",
+            "default": "Não foi possível concluir o cadastro. Tente novamente."
+          },
           "privacyPrefix": {
             "type": "string",
             "title": "Texto antes do link da política"
@@ -15651,6 +16345,11 @@
           "successMessage": {
             "type": "string",
             "title": "Mensagem de sucesso"
+          },
+          "errorMessage": {
+            "type": "string",
+            "title": "Mensagem de erro (envio falhou)",
+            "default": "Não foi possível concluir a inscrição. Tente novamente."
           },
           "privacyPrefix": {
             "type": "string",
@@ -15746,6 +16445,11 @@
             "type": "string",
             "title": "Mensagem de sucesso"
           },
+          "errorMessage": {
+            "type": "string",
+            "title": "Mensagem de erro (envio falhou)",
+            "default": "Não foi possível concluir a inscrição. Tente novamente."
+          },
           "privacyPrefix": {
             "type": "string",
             "title": "Texto antes do link da política (ex.: Veja a)"
@@ -15839,6 +16543,11 @@
           "successMessage": {
             "type": "string",
             "title": "Mensagem de sucesso"
+          },
+          "errorMessage": {
+            "type": "string",
+            "title": "Mensagem de erro (envio falhou)",
+            "default": "Não foi possível concluir a inscrição. Tente novamente."
           },
           "privacyPrefix": {
             "type": "string",
@@ -15937,6 +16646,11 @@
           "successMessage": {
             "type": "string",
             "title": "Mensagem de sucesso"
+          },
+          "errorMessage": {
+            "type": "string",
+            "title": "Mensagem de erro (envio falhou)",
+            "default": "Não foi possível concluir a inscrição. Tente novamente."
           },
           "privacyPrefix": {
             "type": "string",
@@ -16040,6 +16754,11 @@
             "type": "string",
             "title": "Mensagem de sucesso"
           },
+          "errorMessage": {
+            "type": "string",
+            "title": "Mensagem de erro (envio falhou)",
+            "default": "Não foi possível concluir o cadastro. Tente novamente."
+          },
           "dismissLabel": {
             "type": "string",
             "title": "Texto do 'Agora não'"
@@ -16136,6 +16855,11 @@
             "type": "string",
             "title": "Mensagem de sucesso"
           },
+          "errorMessage": {
+            "type": "string",
+            "title": "Mensagem de erro (envio falhou)",
+            "default": "Não foi possível concluir a inscrição. Tente novamente."
+          },
           "privacyPrefix": {
             "type": "string",
             "title": "Texto antes do link da política (ex.: Ao se cadastrar, você concorda com a)"
@@ -16229,6 +16953,11 @@
           "successMessage": {
             "type": "string",
             "title": "Mensagem de sucesso"
+          },
+          "errorMessage": {
+            "type": "string",
+            "title": "Mensagem de erro (envio falhou)",
+            "default": "Não foi possível concluir a inscrição. Tente novamente."
           },
           "privacyPrefix": {
             "type": "string",
@@ -17026,6 +17755,36 @@
             "type": "string",
             "title": "Texto do aviso Avise-me quando chegar",
             "default": "Avise-me quando chegar"
+          },
+          "availabilityTitle": {
+            "type": "string",
+            "title": "Título do bloco de indisponível",
+            "default": "Produto Indisponível"
+          },
+          "aviseNamePlaceholder": {
+            "type": "string",
+            "title": "Avise-me — placeholder do nome",
+            "default": "Nome"
+          },
+          "aviseEmailPlaceholder": {
+            "type": "string",
+            "title": "Avise-me — placeholder do e-mail",
+            "default": "Email"
+          },
+          "aviseSubmitLabel": {
+            "type": "string",
+            "title": "Avise-me — rótulo do botão",
+            "default": "Enviar"
+          },
+          "descriptionTitle": {
+            "type": "string",
+            "title": "Título da descrição",
+            "default": "Descrição"
+          },
+          "specsTitle": {
+            "type": "string",
+            "title": "Título das características",
+            "default": "Características"
           }
         },
         "required": []
@@ -17075,6 +17834,16 @@
             "type": "string",
             "title": "Texto do link Outras formas de pagamento",
             "default": "Outras formas de pagamento →"
+          },
+          "zoomLabel": {
+            "type": "string",
+            "title": "Rótulo de ampliar a imagem",
+            "default": "Ampliar"
+          },
+          "sizeLabel": {
+            "type": "string",
+            "title": "Rótulo do seletor de tamanho",
+            "default": "Tamanho"
           }
         },
         "required": []
@@ -17145,6 +17914,36 @@
           "notifySuccess": {
             "type": "string",
             "title": "Avise-me — mensagem de sucesso"
+          },
+          "notifyError": {
+            "type": "string",
+            "title": "Avise-me — mensagem de erro",
+            "default": "Não foi possível registrar. Tente novamente."
+          },
+          "installmentNoInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto sem juros (ex.: sem juros)",
+            "default": "sem juros"
+          },
+          "installmentInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto com juros (ex.: com juros)",
+            "default": "com juros"
+          },
+          "pixLabel": {
+            "type": "string",
+            "title": "Texto do Pix (ex.: no Pix)",
+            "default": "no Pix"
+          },
+          "ratingCountLabel": {
+            "type": "string",
+            "title": "Texto depois da contagem de avaliações (ex.: avaliações)",
+            "default": "avaliações"
+          },
+          "ratingCountSingularLabel": {
+            "type": "string",
+            "title": "Texto quando há 1 avaliação (ex.: avaliação)",
+            "default": "avaliação"
           },
           "buyLabel": {
             "type": "string",
@@ -17260,6 +18059,26 @@
           "notifySuccess": {
             "type": "string",
             "title": "Avise-me — mensagem de sucesso"
+          },
+          "notifyError": {
+            "type": "string",
+            "title": "Avise-me — mensagem de erro",
+            "default": "Não foi possível registrar. Tente novamente."
+          },
+          "installmentNoInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto sem juros (ex.: sem juros)",
+            "default": "sem juros"
+          },
+          "installmentInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto com juros (ex.: com juros)",
+            "default": "com juros"
+          },
+          "pixLabel": {
+            "type": "string",
+            "title": "Texto do Pix (ex.: no Pix)",
+            "default": "no Pix"
           },
           "buyLabel": {
             "type": "string",
@@ -17383,6 +18202,26 @@
           "notifySuccess": {
             "type": "string",
             "title": "Avise-me — mensagem de sucesso"
+          },
+          "notifyError": {
+            "type": "string",
+            "title": "Avise-me — mensagem de erro",
+            "default": "Não foi possível registrar. Tente novamente."
+          },
+          "installmentNoInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto sem juros (ex.: sem juros)",
+            "default": "sem juros"
+          },
+          "installmentInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto com juros (ex.: com juros)",
+            "default": "com juros"
+          },
+          "pixLabel": {
+            "type": "string",
+            "title": "Texto do Pix (ex.: no Pix)",
+            "default": "no Pix"
           },
           "buyLabel": {
             "type": "string",
@@ -17513,6 +18352,26 @@
           "notifySuccess": {
             "type": "string",
             "title": "Avise-me — mensagem de sucesso"
+          },
+          "notifyError": {
+            "type": "string",
+            "title": "Avise-me — mensagem de erro",
+            "default": "Não foi possível registrar. Tente novamente."
+          },
+          "installmentNoInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto sem juros (ex.: sem juros)",
+            "default": "sem juros"
+          },
+          "installmentInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto com juros (ex.: com juros)",
+            "default": "com juros"
+          },
+          "pixLabel": {
+            "type": "string",
+            "title": "Texto do Pix (ex.: no Pix)",
+            "default": "no Pix"
           },
           "buyLabel": {
             "type": "string",
@@ -17668,6 +18527,26 @@
             "type": "string",
             "title": "Avise-me — mensagem de sucesso"
           },
+          "notifyError": {
+            "type": "string",
+            "title": "Avise-me — mensagem de erro",
+            "default": "Não foi possível registrar. Tente novamente."
+          },
+          "installmentNoInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto sem juros (ex.: sem juros)",
+            "default": "sem juros"
+          },
+          "installmentInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto com juros (ex.: com juros)",
+            "default": "com juros"
+          },
+          "pixLabel": {
+            "type": "string",
+            "title": "Texto do Pix (ex.: no Pix)",
+            "default": "no Pix"
+          },
           "buyLabel": {
             "type": "string",
             "title": "Botão de compra (ex.: Adicionar à bag)"
@@ -17796,6 +18675,26 @@
             "type": "string",
             "title": "Avise-me — mensagem de sucesso"
           },
+          "notifyError": {
+            "type": "string",
+            "title": "Avise-me — mensagem de erro",
+            "default": "Não foi possível registrar. Tente novamente."
+          },
+          "installmentNoInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto sem juros (ex.: sem juros)",
+            "default": "sem juros"
+          },
+          "installmentInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto com juros (ex.: com juros)",
+            "default": "com juros"
+          },
+          "pixLabel": {
+            "type": "string",
+            "title": "Texto do Pix (ex.: no Pix)",
+            "default": "no Pix"
+          },
           "buyLabel": {
             "type": "string",
             "title": "Botão de compra (ex.: Adicionar ao carrinho)"
@@ -17906,6 +18805,26 @@
           "notifySuccess": {
             "type": "string",
             "title": "Avise-me — mensagem de sucesso"
+          },
+          "notifyError": {
+            "type": "string",
+            "title": "Avise-me — mensagem de erro",
+            "default": "Não foi possível registrar. Tente novamente."
+          },
+          "installmentNoInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto sem juros (ex.: sem juros)",
+            "default": "sem juros"
+          },
+          "installmentInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto com juros (ex.: com juros)",
+            "default": "com juros"
+          },
+          "pixLabel": {
+            "type": "string",
+            "title": "Texto do Pix (ex.: no Pix)",
+            "default": "no Pix"
           },
           "buyLabel": {
             "type": "string",
@@ -18031,6 +18950,26 @@
             "type": "string",
             "title": "Avise-me — mensagem de sucesso"
           },
+          "notifyError": {
+            "type": "string",
+            "title": "Avise-me — mensagem de erro",
+            "default": "Não foi possível registrar. Tente novamente."
+          },
+          "installmentNoInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto sem juros (ex.: sem juros)",
+            "default": "sem juros"
+          },
+          "installmentInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto com juros (ex.: com juros)",
+            "default": "com juros"
+          },
+          "pixLabel": {
+            "type": "string",
+            "title": "Texto do Pix (ex.: no Pix)",
+            "default": "no Pix"
+          },
           "buyLabel": {
             "type": "string",
             "title": "Botão de compra (ex.: Adicionar à sacola)"
@@ -18131,6 +19070,26 @@
           "notifySuccess": {
             "type": "string",
             "title": "Avise-me — mensagem de sucesso"
+          },
+          "notifyError": {
+            "type": "string",
+            "title": "Avise-me — mensagem de erro",
+            "default": "Não foi possível registrar. Tente novamente."
+          },
+          "installmentNoInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto sem juros (ex.: sem juros)",
+            "default": "sem juros"
+          },
+          "installmentInterestLabel": {
+            "type": "string",
+            "title": "Parcelas — texto com juros (ex.: com juros)",
+            "default": "com juros"
+          },
+          "pixLabel": {
+            "type": "string",
+            "title": "Texto do Pix (ex.: no Pix)",
+            "default": "no Pix"
           },
           "buyLabel": {
             "type": "string",
@@ -20537,6 +21496,11 @@
             "type": "string",
             "title": "Texto do link Ver todos",
             "default": "Ver todos"
+          },
+          "emptyLabel": {
+            "type": "string",
+            "title": "Mensagem de vitrine sem produtos",
+            "default": "Nenhum produto encontrado"
           }
         }
       }
@@ -20608,6 +21572,11 @@
             "type": "string",
             "title": "Texto do link Ver Todos",
             "default": "Ver Todos"
+          },
+          "emptyLabel": {
+            "type": "string",
+            "title": "Mensagem de vitrine sem produtos",
+            "default": "Nenhum produto encontrado"
           }
         }
       }
@@ -20648,6 +21617,11 @@
             "type": "string",
             "title": "Texto do link Ver Todos",
             "default": "Ver Todos"
+          },
+          "emptyLabel": {
+            "type": "string",
+            "title": "Mensagem de vitrine sem produtos",
+            "default": "Nenhum produto encontrado"
           }
         }
       }
@@ -20693,6 +21667,11 @@
             "type": "string",
             "title": "Texto do link Ver Todos",
             "default": "Ver Todos"
+          },
+          "emptyLabel": {
+            "type": "string",
+            "title": "Mensagem de vitrine sem produtos",
+            "default": "Nenhum produto encontrado"
           }
         }
       }
@@ -21286,7 +22265,6 @@
     "Breadcrumb16",
     "Breadcrumb17",
     "CategoryDescription01",
-    "CategoryMain01",
     "ProductBanner01",
     "ProductDescription01",
     "ProductInfo04",

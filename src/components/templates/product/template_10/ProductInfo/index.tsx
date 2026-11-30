@@ -250,6 +250,9 @@ type TrustIcon = 'shield' | 'exchange' | 'invoice' | 'truck' | 'card';
 
 /** O conteúdo da seção: os campos do `section.schema` do ProductDetails10. */
 interface ProductInfo10Conteudo {
+  installmentNoInterestLabel?: string;
+  installmentInterestLabel?: string;
+  pixLabel?: string;
   codeLabel?: string;
   ratingCountLabel?: string;
   /** Nomes das especificações em destaque, separados por vírgula, na ordem. */
@@ -275,6 +278,9 @@ interface ProductInfo10Conteudo {
 }
 
 const MOCK: ProductInfo10Conteudo = {
+  installmentNoInterestLabel: 'sem juros',
+  installmentInterestLabel: 'com juros',
+  pixLabel: 'no Pix',
   codeLabel: 'Cód.',
   ratingCountLabel: 'avaliações',
   highlightSpecs: 'Tela, Armazenamento, Conexão, Bateria',
@@ -388,6 +394,9 @@ export default function ProductInfo10() {
     cepHelpLabel,
     cepHelpUrl,
     trustItems,
+    installmentNoInterestLabel,
+    installmentInterestLabel,
+    pixLabel,
   } = useConteudoDaSecao(MOCK);
   const uid = useId();
   /** A opção escolhida de cada variação (índice), quando o cliente clicou. */
@@ -697,7 +706,7 @@ export default function ProductInfo10() {
                   <strong>
                     {best.installmentNumber}x de {money(best.installmentValue)}
                   </strong>{' '}
-                  {best.installmentInterest === 0 ? 'sem juros' : 'com juros'}
+                  {best.installmentInterest === 0 ? installmentNoInterestLabel : installmentInterestLabel}
                   <span className={styles.onlyDesktop}>
                     {' · '}
                     <button
@@ -725,9 +734,7 @@ export default function ProductInfo10() {
                         {p.installmentNumber}x de {money(p.installmentValue)}
                       </span>
                       <span className={styles.plansMeta}>
-                        {p.installmentInterest === 0
-                          ? 'sem juros'
-                          : 'com juros'}
+                        {p.installmentInterest === 0 ? installmentNoInterestLabel : installmentInterestLabel}
                       </span>
                     </li>
                   ))}
@@ -744,7 +751,7 @@ export default function ProductInfo10() {
                   )}
                   <span className={styles.pixCopy}>
                     <strong className={styles.pixValue}>
-                      {money(pixValue)} no Pix
+                      {money(pixValue)} {pixLabel}
                     </strong>
                     <span className={styles.pixText}>{pixText}</span>
                   </span>
@@ -1040,7 +1047,7 @@ export default function ProductInfo10() {
           <span className={styles.mobilePrice}>
             <strong className={styles.mobilePriceValue}>{money(vista.price)}</strong>
             {pixValue !== null && (
-              <span className={styles.mobilePix}>{money(pixValue)} no Pix</span>
+              <span className={styles.mobilePix}>{money(pixValue)} {pixLabel}</span>
             )}
           </span>
           {buyButton(styles.buyMobile, mobileBuyLabel)}

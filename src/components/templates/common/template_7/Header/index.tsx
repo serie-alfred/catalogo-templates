@@ -79,6 +79,11 @@ interface NavItem {
 }
 
 interface Header07Conteudo {
+  accountLabel?: string;
+  favoritesLabel?: string;
+  seeAllLabel?: string;
+  suggestionsTitle?: string;
+  popularTitle?: string;
   logoSrc?: string;
   logoAlt?: string;
   topbarNotices: { text?: string }[];
@@ -93,6 +98,11 @@ interface Header07Conteudo {
 }
 
 const MOCK: Header07Conteudo = {
+  accountLabel: 'Minha conta',
+  favoritesLabel: 'Favoritos',
+  seeAllLabel: 'Ver todos',
+  suggestionsTitle: 'Sugestões',
+  popularTitle: 'Mais procurados',
   topbarNotices: [
     { text: '✦ Mais de 100 mil ambientes transformados com conforto e estilo' },
     { text: '✦ Frete grátis Sul e Sudeste acima de R$699' },
@@ -269,6 +279,11 @@ export default function Header() {
     navItems,
     drawerBenefits,
     whatsappLabel,
+    accountLabel,
+    favoritesLabel,
+    seeAllLabel,
+    suggestionsTitle,
+    popularTitle,
   } = useConteudoDaSecao(MOCK);
   const logo = logoSrc || logoDaLoja;
   const topbarMessages = topbarNotices
@@ -609,7 +624,7 @@ export default function Header() {
             >
               <div className={styles.suggestGroup}>
                 <p className={styles.suggestTitle}>
-                  {term.trim() ? 'Sugestões' : 'Mais procurados'}
+                  {term.trim() ? suggestionsTitle : popularTitle}
                 </p>
                 {sugestoes.map((t, i) => (
                   <button
@@ -721,7 +736,7 @@ export default function Header() {
                               className={styles.drawerSeeAll}
                               onClick={() => setDrawerOpen(false)}
                             >
-                              Ver todos
+                              {seeAllLabel}
                             </a>
                           )}
                         </div>
@@ -745,7 +760,7 @@ export default function Header() {
                       className={styles.drawerSeeAll}
                       onClick={() => setDrawerOpen(false)}
                     >
-                      Ver todos
+                      {seeAllLabel}
                     </a>
                   )}
                 </div>
@@ -775,7 +790,7 @@ export default function Header() {
               onClick={() => setDrawerOpen(false)}
             >
               <AccountIcon s={15} />
-              <span>Minha conta</span>
+              <span>{accountLabel}</span>
             </a>
             <a
               href={wishlistUrl || '#'}
@@ -783,7 +798,7 @@ export default function Header() {
               onClick={() => setDrawerOpen(false)}
             >
               <HeartIcon s={15} />
-              <span>Favoritos</span>
+              <span>{favoritesLabel}</span>
             </a>
             <a
               href={whatsappUrl || '#'}

@@ -46,10 +46,16 @@ interface Header01Conteudo {
   };
   helpLink?: { text?: string; link?: string };
   menu?: { links: ItemDeMenu[] };
+  loginLabel?: string;
+  accountLabel?: string;
+  cartLabel?: string;
 }
 
 // O menu desktop e o drawer mobile leem a mesma arvore de 3 niveis.
 const MOCK: Header01Conteudo = {
+  loginLabel: 'Entre ou Cadastre-se',
+  accountLabel: 'Minha Conta',
+  cartLabel: 'Carrinho',
   logo: { width: 184, height: 56, alt: 'Logo' },
   topbar: {
     loginGreeting: 'Olá, seja bem-vindo(a)!',
@@ -153,7 +159,7 @@ const SearchGlyph = () => (
 export default function Header() {
   const { logo: logoDaLoja } = useLayout();
   const nomeDaLoja = useNomeDaLoja();
-  const { logo: logoDoCs, topbar, helpLink, menu } = useConteudoDaSecao(MOCK);
+  const { logo: logoDoCs, topbar, helpLink, menu, loginLabel, accountLabel, cartLabel } = useConteudoDaSecao(MOCK);
   // O logo do CS vale mais; sem ele, o que o usuário enviou no /gerador.
   const logo = logoDoCs?.src || logoDaLoja;
   const menuLinks = menu?.links ?? [];
@@ -624,7 +630,7 @@ export default function Header() {
                         strokeWidth="1.5"
                       />
                     </svg>
-                    Minha Conta
+                    {accountLabel}
                     <svg
                       fill="none"
                       height="24"
@@ -642,7 +648,7 @@ export default function Header() {
                     </svg>
                   </a>
                 ) : (
-                  <a href="/minha-conta" aria-label="Entre ou Cadastre-se">
+                  <a href="/minha-conta" aria-label={loginLabel}>
                     <svg
                       fill="none"
                       height="24"
@@ -672,7 +678,7 @@ export default function Header() {
                         strokeWidth="1.5"
                       />
                     </svg>
-                    Entre ou Cadastre-se
+                    {loginLabel}
                     <svg
                       fill="none"
                       height="24"
@@ -723,7 +729,7 @@ export default function Header() {
                       strokeLinecap="round"
                     />
                   </svg>
-                  <span className={styles.cart__title}>Carrinho</span>
+                  <span className={styles.cart__title}>{cartLabel}</span>
                   <span className={styles.cart__number}>{cartAmount}</span>
                 </button>
               </div>
@@ -738,9 +744,9 @@ export default function Header() {
           <div className={`${styles.bottom__row} component__row`}>
             <div className={styles.bottom__login}>
               {isLogged ? (
-                <a href="#">Minha Conta</a>
+                <a href="#">{accountLabel}</a>
               ) : (
-                <a href="#">Entre ou Cadastre-se</a>
+                <a href="#">{loginLabel}</a>
               )}
             </div>
 
@@ -913,7 +919,7 @@ export default function Header() {
           <div className={styles.mobileMenuTopLinks}>
             <a href="#" className={styles.mobileTopLink} onClick={preventNav}>
               <AccountGlyph />
-              {isLogged ? 'Minha Conta' : 'Entre ou Cadastre-se'}
+              {isLogged ? accountLabel : loginLabel}
             </a>
             <a href="#" className={styles.mobileTopLink} onClick={preventNav}>
               <SupportGlyph />

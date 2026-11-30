@@ -10,14 +10,23 @@ import Spot from '@/components/templates/common/template_2/Spot';
 /** O conteúdo da seção: os campos do `section.schema` do MainCategory02 (categoria, filtros e produtos são de exemplo). */
 interface CategoryMain02Conteudo {
   pageSize?: number;
+  filterLabel?: string;
+  sortButtonLabel?: string;
+  sortLabel?: string;
+  emptyMessage?: string;
 }
 
 const MOCK: CategoryMain02Conteudo = {
   pageSize: 12,
+  filterLabel: 'Filtrar',
+  sortButtonLabel: 'Ordenar Por',
+  sortLabel: 'Ordenar por',
+  emptyMessage: 'Nenhum produto encontrado',
 };
 
 const CategoryMain = () => {
-  const { pageSize } = useConteudoDaSecao(MOCK);
+  const { pageSize, filterLabel, sortButtonLabel, sortLabel, emptyMessage } =
+    useConteudoDaSecao(MOCK);
   const [showFilters, setShowFilters] = useState(false);
   const [showSort, setShowSort] = useState(false);
   const { selections } = useLayout();
@@ -133,7 +142,7 @@ const CategoryMain = () => {
         </div>
       </div>
 
-      <span className={styles.filterTitleForm} data-role="filter-title">Filtrar</span>
+      <span className={styles.filterTitleForm} data-role="filter-title">{filterLabel}</span>
 
       <form className={styles.filterForm} method="get">
         <input type="hidden" name="loja" value="1" />
@@ -439,7 +448,7 @@ const CategoryMain = () => {
                       strokeWidth="1.5"
                     />
                   </svg>
-                  Filtrar
+                  {filterLabel}
                   <svg
                     fill="none"
                     height="24"
@@ -512,7 +521,7 @@ const CategoryMain = () => {
                       strokeWidth="1.5"
                     />
                   </svg>
-                  Ordenar Por
+                  {sortButtonLabel}
                   <svg
                     fill="none"
                     height="24"
@@ -549,7 +558,7 @@ const CategoryMain = () => {
               >
                 <div className={styles.orderWrapper}>
                   <div className={styles.orderTitle} data-role="order-title">
-                    Ordenar por
+                    {sortLabel}
                     <div
                       className={styles.orderClose}
                       onClick={() => setShowSort(false)}
@@ -622,7 +631,7 @@ const CategoryMain = () => {
 
                     <div className={styles.listFields} data-role="sort">
                       {/* Filtro de marcas */}
-                      <strong data-role="sort-label">Ordenar por:</strong>
+                      <strong data-role="sort-label">{sortLabel}:</strong>
                       <div className={styles.brandFilter}>
                         <select className={styles.brandSelect} data-role="sort-select">
                           <option value="">Lançamentos</option>
@@ -663,7 +672,7 @@ const CategoryMain = () => {
                       </div>
                     ) : (
                       <p className={styles.productNotFound} data-role="empty">
-                        Nenhum produto encontrado
+                        {emptyMessage}
                       </p>
                     )}
                   </div>

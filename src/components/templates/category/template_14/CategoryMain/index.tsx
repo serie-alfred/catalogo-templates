@@ -56,6 +56,7 @@ interface CategoryMain14Conteudo {
   filterLabel?: string;
   sortLabel?: string;
   clearLabel?: string;
+  sortLabels?: Record<string, string>;
   clearAllLabel?: string;
   /** `{valor}` vira o tamanho. */
   sizeChipLabel?: string;
@@ -92,6 +93,16 @@ const MOCK: CategoryMain14Conteudo = {
   filterLabel: 'Filtrar',
   sortLabel: 'Ordenar por',
   clearLabel: 'Limpar',
+  sortLabels: {
+    score_desc: 'Relevância',
+    orders_desc: 'Mais vendidos',
+    release_desc: 'Lançamentos',
+    price_asc: 'Menor preço',
+    price_desc: 'Maior preço',
+    discount_desc: 'Maiores descontos',
+    name_asc: 'Nome, A a Z',
+    name_desc: 'Nome, Z a A',
+  },
   clearAllLabel: 'Limpar tudo',
   sizeChipLabel: 'Tam. {valor}',
   showMoreLabel: 'Ver mais {n} {faceta}',
@@ -349,6 +360,7 @@ function FacetBody14({
 export default function CategoryMain14() {
   const daLoja = useProdutosDaLoja();
   const L = useConteudoDaSecao(MOCK);
+  const sortOptions: Array<[string, string]> = SORT_OPTIONS.map(([v, l]) => [v, L.sortLabels?.[v]?.trim() || l]);
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const term = TERMO_VAZIO;
   const stageEmpty = !!term;
@@ -457,7 +469,7 @@ export default function CategoryMain14() {
 
   const sortSelect = (id: string, aria?: string) => (
     <select id={id} className={styles.sortSelect} value={sort} aria-label={aria} onChange={e => onSort(e.target.value)} data-role="sort-select">
-      {SORT_OPTIONS.map(([value, label]) => (
+      {sortOptions.map(([value, label]) => (
         <option key={value} value={value}>
           {label}
         </option>

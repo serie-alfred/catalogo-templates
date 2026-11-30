@@ -44,6 +44,9 @@ import { ProductCard07, deProduto07, type ProdutoCard07 } from '@/components/tem
 interface CategoryMain07Conteudo {
   subtitle?: string;
   resultsNoun?: string;
+  filtersTitle?: string;
+  clearAllLabel?: string;
+  sortLabel?: string;
 }
 
 interface Produto {
@@ -80,6 +83,9 @@ const MOCK: CategoryMain07Conteudo = {
   subtitle:
     'Escolha tapetes para sala, quarto, banheiro, cozinha, corredores e entrada com curadoria de materiais, formatos e medidas.',
   resultsNoun: 'produtos',
+  filtersTitle: 'Filtros',
+  clearAllLabel: 'Limpar tudo',
+  sortLabel: 'Ordenar por',
 };
 
 const SUBCATEGORIAS: ValorFacet[] = [
@@ -215,8 +221,13 @@ function PriceRange({ min, max }: { min: number; max: number }) {
 export default function CategoryMain() {
   // O título é o nome da categoria da loja; sem ele, o de exemplo.
   const titulo = useCategoriaDaLoja()?.name || TITULO;
-  const { subtitle: SUBTITULO, resultsNoun: SUBSTANTIVO } =
-    useConteudoDaSecao(MOCK);
+  const {
+    subtitle: SUBTITULO,
+    resultsNoun: SUBSTANTIVO,
+    filtersTitle: TITULO_FILTROS,
+    clearAllLabel: LIMPAR_TUDO,
+    sortLabel: ROTULO_ORDEM,
+  } = useConteudoDaSecao(MOCK);
   // Com produtos da loja, a grade mostra todos e a contagem é a deles.
   const daLoja = useProdutosDaLoja();
   const itens = daLoja
@@ -301,7 +312,7 @@ export default function CategoryMain() {
             <aside className={styles.sidebar} data-role="sidebar">
               <div className={styles.sidebarHead} data-role="sidebar-head">
                 <p className={styles.sidebarTitle} data-role="sidebar-title">
-                  Filtros
+                  {TITULO_FILTROS}
                 </p>
                 <button
                   className={styles.clearAll}
@@ -311,7 +322,7 @@ export default function CategoryMain() {
                     setChips([]);
                   }}
                 >
-                  Limpar tudo
+                  {LIMPAR_TUDO}
                 </button>
               </div>
               {FACETS.map(facet => {
@@ -395,7 +406,7 @@ export default function CategoryMain() {
                   </div>
                 </div>
                 <div className={styles.sortRight}>
-                  <span className={styles.sortLabel}>Ordenar por</span>
+                  <span className={styles.sortLabel}>{ROTULO_ORDEM}</span>
                   <select
                     className={styles.sortSelect}
                     value={ordem}
@@ -523,7 +534,7 @@ export default function CategoryMain() {
               >
                 <div className={styles.mDrawerHandle} />
                 <div className={styles.mDrawerHead}>
-                  <p className={styles.mDrawerTitle}>Filtros</p>
+                  <p className={styles.mDrawerTitle}>{TITULO_FILTROS}</p>
                   <button
                     className={styles.mClearAll}
                     onClick={() => {
@@ -531,7 +542,7 @@ export default function CategoryMain() {
                       setChips([]);
                     }}
                   >
-                    Limpar tudo
+                    {LIMPAR_TUDO}
                   </button>
                 </div>
                 {FACETS.filter(f => f.tipo !== 'range').map(facet => (

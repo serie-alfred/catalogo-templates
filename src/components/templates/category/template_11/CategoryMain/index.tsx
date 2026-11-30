@@ -69,6 +69,7 @@ interface CategoryMain11Conteudo {
   sortLabel?: string;
   columnsLabel?: string;
   clearLabel?: string;
+  sortLabels?: Record<string, string>;
   clearAllLabel?: string;
   minLabel?: string;
   maxLabel?: string;
@@ -94,6 +95,16 @@ const MOCK: CategoryMain11Conteudo = {
   sortLabel: 'Ordenar',
   columnsLabel: 'colunas',
   clearLabel: 'Limpar',
+  sortLabels: {
+    score_desc: 'Relevância',
+    orders_desc: 'Mais vendidos',
+    release_desc: 'Mais recentes',
+    price_asc: 'Menor preço',
+    price_desc: 'Maior preço',
+    discount_desc: 'Maior desconto',
+    name_asc: 'Nome, A a Z',
+    name_desc: 'Nome, Z a A',
+  },
   clearAllLabel: 'Limpar tudo',
   minLabel: 'Mínimo',
   maxLabel: 'Máximo',
@@ -422,6 +433,7 @@ function priceSelectedOf(f: Facet11, raw: RawFacet11[]) {
 export default function CategoryMain11() {
   // `L`, o nome de antes, para o markup abaixo continuar igual ao de lá.
   const L = useConteudoDaSecao(MOCK);
+  const sortOptions: Array<[string, string]> = SORT_OPTIONS.map(([v, l]) => [v, L.sortLabels?.[v]?.trim() || l]);
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
 
   const term = TERMO_VAZIO;
@@ -504,7 +516,7 @@ export default function CategoryMain11() {
   const shown = products.length;
   const hasMore = shown > 0 && shown < totalCount;
   const isEmpty = products.length === 0;
-  const sortName = SORT_OPTIONS.find(([k]) => k === sort)?.[1] ?? 'Relevância';
+  const sortName = sortOptions.find(([k]) => k === sort)?.[1] ?? 'Relevância';
   const userCount = userFacets.length;
   const temBarra = !isEmpty || userCount > 0;
   const total = totalCount.toLocaleString('pt-BR');
@@ -556,7 +568,7 @@ export default function CategoryMain11() {
                   onChange={e => setSort(e.target.value)}
                   data-role="sort-select"
                 >
-                  {SORT_OPTIONS.map(([value, label]) => (
+                  {sortOptions.map(([value, label]) => (
                     <option key={value} value={value}>
                       {label}
                     </option>

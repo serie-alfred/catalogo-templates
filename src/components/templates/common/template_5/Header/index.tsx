@@ -18,6 +18,9 @@ import { useAbrirNoCanvas } from '@/hooks/useAbrirNoCanvas';
 
 /** O conteúdo da seção: os campos do `section.schema` do Header05 que a réplica desenha. */
 interface Header05Conteudo {
+  mobileSearchLabel?: string;
+  searchOverlayPlaceholder?: string;
+  mobileSearchPlaceholder?: string;
   servicePromo?: string;
   serviceLinks: { name?: string; url?: string }[];
   brandName?: string;
@@ -48,6 +51,9 @@ interface Header05Conteudo {
 }
 
 const MOCK: Header05Conteudo = {
+  mobileSearchLabel: 'O que você procura?',
+  searchOverlayPlaceholder: 'Busque por produto, categoria ou marca',
+  mobileSearchPlaceholder: 'Buscar produtos',
   servicePromo: 'FRETE GRÁTIS ACIMA DE R$ 299',
   serviceLinks: [
     { name: 'Nossas lojas', url: '#' },
@@ -515,7 +521,7 @@ export default function Header05() {
                 onClick={openSearch}
               >
                 <Icon name="search" className={styles.icon} />
-                <span>O que você procura?</span>
+                <span>{data.mobileSearchLabel}</span>
               </button>
             </div>
           </div>
@@ -540,7 +546,7 @@ export default function Header05() {
                 ref={searchInputRef}
                 className={styles.searchField}
                 type="search"
-                placeholder="Busque por produto, categoria ou marca"
+                placeholder={data.searchOverlayPlaceholder}
                 aria-label="Busca"
                 value={term}
                 onChange={e => setTerm(e.target.value)}
@@ -603,7 +609,7 @@ export default function Header05() {
                   <Icon name="search" className={styles.icon} />
                   <input
                     type="search"
-                    placeholder="Buscar produtos"
+                    placeholder={data.mobileSearchPlaceholder}
                     aria-label="Buscar produtos"
                     value={term}
                     onChange={e => setTerm(e.target.value)}

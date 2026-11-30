@@ -14,7 +14,10 @@
  *   Studio, home e categoria), `global: true` (vira um Conteúdo da Wake) ou o
  *   rodapé (exceção do produto: o cliente pede troca de texto e link depois) =
  *   todos os campos; sem bloco, só o que vem do Gestor de Menu (`menu_groups`
- *   no HTML). PDP e header não são bloco.
+ *   no HTML). PDP e header não são bloco. Exceção: bloco que troca só alguns
+ *   textos da seção (schema sem lista, e o HTML guarda o padrão de cada setting
+ *   num dicionário `<setting>: "texto"`, como a grade de categoria 09–17, que só
+ *   troca a mensagem sem produtos) decide por campo, como a Tray (`camposDoBloco`).
  * - **Tray** (painel do tema: `settings-content.html` + `settings.X|default('…')`)
  *   e **Nuvemshop** (settings do `{% schema %}` do `.tpl`) decidem por CAMPO: o
  *   texto do mock da réplica é o padrão do setting que o substitui, então campo
@@ -144,12 +147,12 @@ function tipoDoCampo(chave, schema) {
  */
 const SOCIAL_DA_LOJA = /settings\.social_(facebook|instagram|twitter|linkedin|youtube|tiktok|pinterest)/;
 const POR_EVIDENCIA = [
-  { campo: /^logo(Alt)?$/, Nuvemshop: /store\.logo|has_logo/, Tray: /name="\w*logo|settings\.logo\b/ },
+  { campo: /^logo(Src|Alt)?$/, Nuvemshop: /store\.logo|has_logo/, Tray: /name="\w*logo|settings\.logo\b/ },
   { campo: /^brand(Name|Mark)$/, Nuvemshop: /store\.name/, Tray: /name="\w*_marca/ },
   {
     // As redes da loja: lista (`socials`) ou um link por rede (`instagramUrl`).
     // Na Wake e na Tray antigas vêm das configurações da loja (`settings.social_*`).
-    campo: /^socials?$|^(youtube|instagram|twitter|linkedin|facebook|tiktok|pinterest)Url$/,
+    campo: /^socials?$|^(youtube|instagram|twitter|linkedin|facebook|tiktok|pinterest)Url$|^social(Youtube|Instagram|Twitter|Linkedin|Facebook|Tiktok|Pinterest)$/,
     Nuvemshop: /store\.(instagram|facebook)|rede_/,
     Tray: /name="\w*(instagram|redes|social)|settings\.social_(facebook|instagram|twitter|linkedin|youtube|tiktok|pinterest)/,
     'Wake 2.0': SOCIAL_DA_LOJA,
@@ -165,7 +168,9 @@ const POR_EVIDENCIA = [
   { campo: /^whatsappLabel$/, 'Wake 2.0': /class="[^"]*\bapi-content\b[^"]*"[^>]*>[^]{0,600}?(api\.whatsapp\.com|wa\.me)/ },
   { campo: /^(payments|paymentMethods)$/, Nuvemshop: /pagamento|"visa"/, Tray: /name="\w*pagamento/ },
   // A linha legal tem marcadores ([RAZÃO SOCIAL]…) que o tema troca pelos dados da loja.
-  { campo: /^(legal|copyright)$/, Nuvemshop: /"id": "(legal|copyright)"/, Tray: /name="\w*_(legal|copyright)/ },
+  { campo: /^(legal|copyright)$/, Nuvemshop: /"id": "(legal|copyright)"/, Tray: /name="\w*_(legal|copyright)|settings\.text_footer/ },
+  // Telefone e e-mail do rodapé da Tray: vêm de Minha Loja (`telephone_number`, `email_contact`).
+  { campo: /^(phone|email)$/, Tray: /settings\.(telephone_number|email_contact)\b/ },
 ];
 
 /**
@@ -210,10 +215,142 @@ function blocosApiContent(html) {
 /* ── O lado da plataforma: o que a pasta deixa o lojista trocar ───────── */
 
 /**
+ * Um bloco do Design Studio que troca só alguns textos da seção: `{ textos, link }`, os
+ * padrões que o HTML guarda para cada setting (`<setting>: "texto"`, o dicionário de rótulos
+ * que o `block_data` sobrescreve). `null` = o bloco é a seção inteira (o caso da home: tem
+ * lista, imagem ou setting sem padrão no HTML), e a pasta toda fica editável.
+ */
+function camposDoBloco(esquemas, html) {
+  const settings = esquemas.flatMap(f => JSON.parse(ler(f)).settings ?? []);
+  const TEXTO = new Set(['text', 'textarea']);
+  if (!settings.length || settings.some(s => s.settings || !(TEXTO.has(s.type) || s.type === 'url'))) return null;
+  const textos = [];
+  for (const s of settings.filter(x => TEXTO.has(x.type))) {
+    const m = new RegExp(String.raw`(?:^|[\s{,])${s.name}\s*:\s*"((?:[^"\\]|\\.)*)"`, 'm').exec(html);
+    if (!m) return null;
+    textos.push(norm(decodificar(m[1])));
+  }
+  return { textos, link: settings.some(s => s.type === 'url') };
+}
+
+/* ── O mapa explícito do porte: `<pasta>/editaveis.json` ──────────────── */
+
+/**
+ * Problemas dos `editaveis.json` (setting que não existe, que o HTML não lê, campo que a
+ * réplica não desenha), por pasta. O derivador grava mesmo assim; o `1-conteudo` reprova.
+ */
+export const ERROS_DO_MAPA = [];
+
+/** Os settings que o porte define, e o texto em que o HTML os lê. */
+function settingsDoPorte(plataforma, arquivos) {
+  const html = arquivos.filter(f => /\.(html|tpl)$/.test(f)).map(ler).join('\n');
+  const nomes = new Set();
+  if (plataforma === 'Tray') {
+    for (const f of arquivos.filter(a => a.endsWith('settings-content.html')))
+      for (const m of ler(f).matchAll(/name="([^"]+)"/g)) nomes.add(m[1].replace(/^settings\[|\]$/g, ''));
+  } else if (plataforma === 'Wake 2.0') {
+    const coletar = no => {
+      if (Array.isArray(no)) no.forEach(coletar);
+      else if (no && typeof no === 'object') {
+        if (typeof no.name === 'string' && no.type) nomes.add(no.name);
+        Object.values(no).forEach(coletar);
+      }
+    };
+    for (const f of arquivos.filter(a => a.endsWith('.schema.json'))) coletar(JSON.parse(ler(f)).settings);
+  } else {
+    for (const f of arquivos.filter(a => a.endsWith('.tpl'))) {
+      const schema = /\{%\s*schema\s*%\}([\s\S]*?)\{%\s*endschema\s*%\}/.exec(ler(f))?.[1];
+      const coletar = no => {
+        if (Array.isArray(no)) no.forEach(coletar);
+        else if (no && typeof no === 'object') {
+          if (no.type === 'setting' && no.id) nomes.add(no.id);
+          Object.values(no).forEach(coletar);
+        }
+      };
+      if (schema) coletar(JSON.parse(schema));
+    }
+  }
+  return { nomes, html: html.replace(/\{%\s*schema\s*%\}[\s\S]*?\{%\s*endschema\s*%\}/g, '') };
+}
+
+/**
+ * `editaveis.json` = `{ campos: { <campo do catálogo>: <setting> | [<setting>…] }, limites:
+ * { <campo>: <motivo> } }`. O campo do catálogo é o nome da réplica (`campo.sub` para um
+ * subcampo); o setting é o `name` do painel do tema (Tray), do bloco do Design Studio (Wake)
+ * ou o `id` do schema da seção (Nuvemshop). Prova: o setting existe E o HTML o lê. `limites`
+ * é o que aquela plataforma não deixa o lojista trocar, com o motivo — o funil exige que todo
+ * campo desenhado seja editável ou esteja aqui.
+ */
+function mapaDoPorte(plataforma, pasta, arquivos, item, desenhados) {
+  const arquivo = path.join(pasta, 'editaveis.json');
+  if (!fs.existsSync(arquivo)) return null;
+  const rel = path.relative(path.dirname(path.dirname(path.dirname(path.dirname(pasta)))), arquivo).split(path.sep).join('/');
+  let mapa;
+  try {
+    mapa = JSON.parse(ler(arquivo));
+  } catch (e) {
+    ERROS_DO_MAPA.push(`${rel}: JSON inválido (${e.message})`);
+    return null;
+  }
+  const { nomes, html } = settingsDoPorte(plataforma, arquivos);
+  const campos = new Set();
+  const conhecido = c => desenhados.includes(c.split('.')[0]);
+  for (const [campo, settings] of Object.entries(mapa.campos ?? {})) {
+    if (!conhecido(campo)) {
+      ERROS_DO_MAPA.push(`${rel}: "${campo}" não é campo que a réplica ${item.component} desenha`);
+      continue;
+    }
+    const lista = [].concat(settings);
+    // `nativo:<expressão>` (Tray): o dado vem de um módulo que o lojista edita no admin da
+    // plataforma (Banners, Categorias…); a prova é o HTML ler a expressão.
+    const ruins = lista.filter(s =>
+      s.startsWith('nativo:') ? !html.includes(s.slice(7)) : false
+    ).concat(lista.filter(
+      s => !s.startsWith('nativo:') && !lidoPorIndice(s, html) && (!nomes.has(s) || !new RegExp(String.raw`(?:settings|_cms|cms|block_data|data)\??\.${escaparRe(s)}(?!\w)|\.${escaparRe(s)}(?!\w)|\["${escaparRe(s)}"\]`).test(html))
+    ));
+    if (ruins.length)
+      ERROS_DO_MAPA.push(
+        `${rel}: ${campo} → ${ruins.join(', ')}: setting ${ruins.some(s => !nomes.has(s)) ? 'não definido no painel/schema' : 'definido, mas o HTML não o lê'}`
+      );
+    else campos.add(campo);
+  }
+  for (const campo of Object.keys(mapa.limites ?? {}))
+    if (!conhecido(campo)) ERROS_DO_MAPA.push(`${rel}: limite de "${campo}", que a réplica ${item.component} não desenha`);
+  return { campos, limites: mapa.limites ?? {} };
+}
+
+/**
+ * Setting de lista da Tray que o HTML monta por indice (`attribute(settings, 'ct07_' ~ i ~ '_' ~ 'img_${}')`):
+ * o nome inteiro nao aparece no HTML, so o prefixo (ate o numero) e o sufixo.
+ */
+function lidoPorIndice(nome, html) {
+  for (const m of nome.matchAll(/(?<=\D)\d+_/g)) {
+    const prefixo = nome.slice(0, m.index);
+    const sufixo = nome.slice(m.index + m[0].length);
+    if (prefixo && sufixo && html.includes(`'${prefixo}' ~`) && html.includes(`'${sufixo}'`)) return true;
+  }
+  return false;
+}
+
+/** Escapa um nome de setting (a Tray usa `${}` no nome) para entrar numa RegExp. */
+const escaparRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** O que cada porte declara como limite, por peça e plataforma (para o funil). */
+export const LIMITES = {};
+
+/**
  * `{ textos, imagem, link, data, menu, tudo, menuDoHtml }` da pasta, ou null se a
  * pasta não existe. `tudo` = a pasta inteira é editável (bloco Wake, global).
  */
-function capacidades(plataforma, pasta, item) {
+function capacidades(plataforma, pasta, item, desenhados = []) {
+  const cap = capacidadesDaPasta(plataforma, pasta, item);
+  if (!cap) return null;
+  const arquivos = fs.readdirSync(pasta, { recursive: true }).map(f => path.join(pasta, String(f)));
+  cap.mapa = mapaDoPorte(plataforma, pasta, arquivos, item, desenhados);
+  return cap;
+}
+
+function capacidadesDaPasta(plataforma, pasta, item) {
   if (!fs.existsSync(pasta)) return null;
   const arquivos = fs.readdirSync(pasta, { recursive: true }).map(f => path.join(pasta, String(f)));
   const cap = { textos: new Set(), imagem: false, link: false, data: false, menu: false, tudo: false, fonte: '' };
@@ -221,13 +358,21 @@ function capacidades(plataforma, pasta, item) {
   if (plataforma === 'Wake 2.0') {
     // O rodapé não é bloco, mas é exceção do produto: o cliente pede para trocar
     // textos e links depois, e o time os troca no tema — então fica editável como na VTEX.
+    // O que o HTML lê das configurações da loja (redes, WhatsApp): `POR_EVIDENCIA`.
+    cap.fonte = arquivos.filter(f => f.endsWith('.html')).map(ler).join('\n');
+    const esquemas = arquivos.filter(f => f.endsWith('.schema.json'));
+    // Bloco que só troca ALGUNS textos (a grade de categoria 09–17: só a mensagem sem
+    // produtos) decide por campo, como a Tray; o resto da seção fica fixo no tema.
+    const parcial = esquemas.length ? camposDoBloco(esquemas, cap.fonte) : null;
+    if (parcial) {
+      for (const t of parcial.textos) cap.textos.add(t);
+      cap.link = parcial.link;
+    }
     cap.tudo =
       item.global === true ||
       item.selection === 'footer' ||
-      arquivos.some(f => f.endsWith('.schema.json'));
+      (esquemas.length > 0 && !parcial);
     cap.menu = arquivos.some(f => f.endsWith('.html') && ler(f).includes('menu_groups'));
-    // O que o HTML lê das configurações da loja (redes, WhatsApp): `POR_EVIDENCIA`.
-    cap.fonte = arquivos.filter(f => f.endsWith('.html')).map(ler).join('\n');
     // O que está num `api-content` (a barra do topo do header) vira um conteúdo da Wake que o
     // lojista edita em Conteúdos: os textos dele casam com o mock como os da Tray.
     for (const bloco of blocosApiContent(cap.fonte)) {
@@ -375,6 +520,8 @@ export async function derivarEditaveis(globalTemplates = process.env.DERIVAR_GLO
   const schemas = JSON.parse(ler(path.join(RAIZ, 'src/data/conteudo/schemas.generated.json'))).componentes;
   const replicas = arquivosDasReplicas();
   const menus = await camposDeMenu();
+  ERROS_DO_MAPA.length = 0;
+  for (const k of Object.keys(LIMITES)) delete LIMITES[k];
 
   const componentes = {};
   const doProduto = {};
@@ -402,8 +549,12 @@ export async function derivarEditaveis(globalTemplates = process.env.DERIVAR_GLO
         `template_${item.template}`,
         item.selection
       );
-      const cap = capacidades(plataforma, pasta, item);
+      const cap = capacidades(plataforma, pasta, item, campos);
       const editaveis = new Set();
+      if (cap?.mapa) {
+        (LIMITES[item.component] ??= {})[plataforma] = cap.mapa.limites;
+        cap.mapa.campos.forEach(c => editaveis.add(c));
+      }
       if (cap?.tudo) campos.forEach(c => editaveis.add(c));
       else if (cap) {
         decidir(campos, folhas, props, cap, plataforma, deMenu).forEach(c => editaveis.add(c));
@@ -471,6 +622,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   }
   const dados = await derivarEditaveis(gt);
   fs.writeFileSync(ARQUIVO_EDITAVEIS, serializar(dados));
+  for (const e of ERROS_DO_MAPA) console.error(`❌ ${e}`);
   const total = {};
   const sim = {};
   const desenhados = JSON.parse(ler(path.join(RAIZ, 'src/data/conteudo/campos.generated.json'))).componentes;

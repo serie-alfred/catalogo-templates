@@ -44,6 +44,8 @@ const BRL = new Intl.NumberFormat('pt-BR', {
 const money = (n: number) => `R$ ${BRL.format(n)}`;
 
 interface ProductInfo17Conteudo {
+  installmentNoInterestLabel?: string;
+  pixLabel?: string;
   codeLabel?: string;
   ratingCountLabel?: string;
   /** Aceita `{valor}`: os pesos esgotados. */
@@ -65,6 +67,8 @@ interface ProductInfo17Conteudo {
 }
 
 const MOCK: ProductInfo17Conteudo = {
+  installmentNoInterestLabel: 'sem juros',
+  pixLabel: 'no Pix',
   codeLabel: 'Cód.',
   ratingCountLabel: 'avaliações',
   soldOutText: 'O pacote de {valor} esgotou?',
@@ -553,14 +557,14 @@ export default function ProductInfo17() {
                     data-role="pdp-installment"
                   >
                     ou {best.installmentNumber}x de{' '}
-                    {money(best.installmentValue)} sem juros
+                    {money(best.installmentValue)} {L.installmentNoInterestLabel}
                   </span>
                 )}
                 {pixValue !== null && (
                   <span className={styles.pix} data-role="pdp-pix">
                     <span className={styles.pixIcon}>{svg(16, PIX_ICON)}</span>
                     <strong>{money(pixValue)}</strong>
-                    <span>no Pix</span>
+                    <span>{L.pixLabel}</span>
                   </span>
                 )}
               </div>

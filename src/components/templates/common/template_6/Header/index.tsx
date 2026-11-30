@@ -88,6 +88,8 @@ interface MobileLink {
 }
 
 interface Header06Conteudo {
+  quickSearchTitle?: string;
+  mobileLoginLabel?: string;
   topbarMessages: TopbarMessage[];
   logoSrc?: string;
   navItems: NavItem[];
@@ -115,6 +117,8 @@ function textoDaBarra(texto: string): React.ReactNode[] {
 }
 
 const MOCK: Header06Conteudo = {
+  quickSearchTitle: 'Mais buscados',
+  mobileLoginLabel: 'Entrar',
   topbarMessages: [
     { text: 'PIX Parcelado em 4x sem juros' },
     {
@@ -373,6 +377,8 @@ export default function Header06() {
     mobileLinks,
     searchPlaceholder,
     quickSearch,
+    quickSearchTitle,
+    mobileLoginLabel,
     storesUrl,
     wishlistUrl,
   } = useConteudoDaSecao(MOCK);
@@ -518,7 +524,7 @@ export default function Header06() {
     </div>
   ) : (
     <div className={styles.searchSuggestions}>
-      <span className={styles.searchSuggestionsLabel}>Mais buscados</span>
+      <span className={styles.searchSuggestionsLabel}>{quickSearchTitle}</span>
       {quickSuggestions.map((q, i) => (
         <button
           key={i}
@@ -930,7 +936,7 @@ export default function Header06() {
 
           {/* o ícone da conta vem do ::before do .mobileLoginBtn (14×14, ver o CSS) */}
           <a href="#" className={styles.mobileLoginBtn} onClick={preventNav}>
-            Entrar
+            {mobileLoginLabel}
           </a>
 
           <div className={styles.mobileLinks}>

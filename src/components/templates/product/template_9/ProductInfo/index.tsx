@@ -42,6 +42,7 @@ const GUIDE = `data:image/svg+xml;utf8,${encodeURIComponent(
 
 /** Os campos do `section.schema` do ProductDetails09 que a réplica desenha. */
 interface ProductInfo09Conteudo {
+  installmentNoInterestLabel?: string;
   newLabel?: string;
   refLabel?: string;
   colorLabel?: string;
@@ -63,6 +64,7 @@ interface ProductInfo09Conteudo {
 }
 
 const MOCK: ProductInfo09Conteudo = {
+  installmentNoInterestLabel: 'sem juros',
   newLabel: 'Novidade',
   refLabel: 'Ref.',
   colorLabel: 'Cor',
@@ -347,7 +349,7 @@ export default function ProductInfo09() {
                 </span>
                 {vista.best && (
                   <span className={styles.installment} data-role="pdp-installment">
-                    ou {vista.best.n}x de {money(vista.best.v)} sem juros
+                    ou {vista.best.n}x de {money(vista.best.v)} {m.installmentNoInterestLabel}
                   </span>
                 )}
               </div>

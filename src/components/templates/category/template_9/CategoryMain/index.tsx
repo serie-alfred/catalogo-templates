@@ -66,6 +66,7 @@ interface CategoryMain09Conteudo {
   sortLabel: string;
   sortPrefix: string;
   clearLabel: string;
+  sortLabels?: Record<string, string>;
   clearAllLabel: string;
   applyLabel: string;
   /** `{total}` vira a contagem. */
@@ -73,6 +74,8 @@ interface CategoryMain09Conteudo {
   /** `{shown}` e `{total}` viram as contagens. */
   progressLabel: string;
   loadMoreLabel: string;
+  sizeLettersLabel: string;
+  sizeNumbersLabel: string;
   emptyEyebrow: string;
   emptyTitle: string;
   emptyText: string;
@@ -88,11 +91,23 @@ const MOCK: CategoryMain09Conteudo = {
   sortLabel: 'Ordenar',
   sortPrefix: 'Ordenar:',
   clearLabel: 'Limpar',
+  sortLabels: {
+    score_desc: 'Relevância',
+    orders_desc: 'Mais vendidos',
+    release_desc: 'Lançamentos',
+    price_asc: 'Menor preço',
+    price_desc: 'Maior preço',
+    discount_desc: 'Maior desconto',
+    name_asc: 'Nome, A a Z',
+    name_desc: 'Nome, Z a A',
+  },
   clearAllLabel: 'Limpar tudo',
   applyLabel: 'Aplicar',
   resultsLabel: 'Ver {total} resultados',
   progressLabel: 'Você viu {shown} de {total} produtos',
   loadMoreLabel: 'Carregar mais',
+  sizeLettersLabel: 'Letras',
+  sizeNumbersLabel: 'Números',
   emptyEyebrow: 'Busca',
   emptyTitle: 'Nenhum resultado para',
   emptyText: 'Confira a grafia das palavras ou tente um termo mais geral, como “vestido verde”.',
@@ -267,23 +282,27 @@ function FacetOptions09({
   onToggle,
   groupLabels,
   idBase,
+  lettersLabel,
+  numbersLabel,
 }: {
   facet: Facet;
   isOn: (value: string) => boolean;
   onToggle: (value: string) => void;
   groupLabels: boolean;
   idBase: string;
+  lettersLabel: string;
+  numbersLabel: string;
 }) {
   if (facet.kind === 'size') {
     const { letras, numeros } = sizeGroups(facet.values);
     const grupos = [
-      { nome: 'Letras', itens: letras },
-      { nome: 'Números', itens: numeros },
+      { nome: lettersLabel, itens: letras },
+      { nome: numbersLabel, itens: numeros },
     ].filter(g => g.itens.length);
     return (
       <div className={styles.sizeGroups}>
-        {grupos.map(g => (
-          <div key={g.nome} className={styles.sizeGroup} role="group" aria-label={`${facet.label}: ${g.nome}`}>
+        {grupos.map((g, gi) => (
+          <div key={gi} className={styles.sizeGroup} role="group" aria-label={`${facet.label}: ${g.nome}`}>
             {groupLabels && grupos.length > 1 && <span className={styles.groupLabel}>{g.nome}</span>}
             <div className={styles.sizeGrid}>
               {g.itens.map(v => (
@@ -334,6 +353,8 @@ export default function CategoryMain09() {
     resultsLabel: RESULTS_LABEL,
     progressLabel: PROGRESS_LABEL,
     loadMoreLabel: LOAD_MORE_LABEL,
+    sizeLettersLabel: SIZE_LETTERS_LABEL,
+    sizeNumbersLabel: SIZE_NUMBERS_LABEL,
     emptyEyebrow: EMPTY_EYEBROW,
     emptyTitle: EMPTY_TITLE,
     emptyText: EMPTY_TEXT,
@@ -341,7 +362,9 @@ export default function CategoryMain09() {
     emptyPrimaryUrl: EMPTY_PRIMARY_URL,
     emptySecondaryLabel: EMPTY_SECONDARY_LABEL,
     emptySecondaryUrl: EMPTY_SECONDARY_URL,
+    sortLabels,
   } = useConteudoDaSecao(MOCK);
+  const sortOptions: Array<[string, string]> = SORT_OPTIONS.map(([v, l]) => [v, sortLabels?.[v]?.trim() || l]);
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const facets = FACETS;
 
@@ -465,14 +488,14 @@ export default function CategoryMain09() {
   const shown = products.length;
   const hasMore = shown > 0 && shown < totalCount;
   const isEmpty = products.length === 0;
-  const sortName = SORT_OPTIONS.find(([k]) => k === sort)?.[1] ?? 'Relevância';
+  const sortName = sortOptions.find(([k]) => k === sort)?.[1] ?? 'Relevância';
   const userCount = userFacets.length;
   const openFacetObj = openKey ? facetOf(openKey) : undefined;
   const temBarra = !isEmpty || userCount > 0;
 
   const sortMenu = sortOpen && (
     <div className={styles.sortMenu} role="listbox" aria-label={SORT_LABEL} data-role="sort-menu">
-      {SORT_OPTIONS.map(([value, label]) => (
+      {sortOptions.map(([value, label]) => (
         <button
           key={value}
           type="button"
@@ -580,6 +603,8 @@ export default function CategoryMain09() {
                     facet={openFacetObj}
                     idBase={`${uid}-d`}
                     groupLabels
+                    lettersLabel={SIZE_LETTERS_LABEL}
+                    numbersLabel={SIZE_NUMBERS_LABEL}
                     isOn={v => draft.some(f => f.value === v)}
                     onToggle={v => setDraft(d => toggleIn(d, openFacetObj.key, v))}
                   />
@@ -725,6 +750,8 @@ export default function CategoryMain09() {
                           facet={f}
                           idBase={`${uid}-m-${f.key}`}
                           groupLabels={false}
+                          lettersLabel={SIZE_LETTERS_LABEL}
+                          numbersLabel={SIZE_NUMBERS_LABEL}
                           isOn={v => isSelected(f.key, v)}
                           onToggle={v => commit(toggleIn(userFacets, f.key, v))}
                         />
