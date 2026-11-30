@@ -526,7 +526,25 @@ try {
   const campoDaFicha = '[data-campo-ficha="description"] textarea';
   const temFicha = await wake.page.waitForSelector(campoDaFicha, { timeout: 15000 }).then(() => true).catch(() => false);
   r.ok('Wake: a seção de descrição oferece a descrição do produto no painel', temFicha);
-  if (temFicha) {
+  // Regra de 30/11/2026: com o 1º produto da loja tendo descrição, o campo da seção trava (o
+  // texto é o do produto) e diz de onde vem; sem ela, edita-se a descrição da própria seção.
+  const travado = temFicha && (await wake.page.$('[data-campo-ficha="description"][data-travado]')) !== null;
+  if (travado) {
+    const doProduto = await wake.page.evaluate(
+      () => (JSON.parse(sessionStorage.getItem('conteudoLoja') ?? '{}').produtos?.[0]?.description ?? '').trim().slice(0, 30)
+    );
+    const aviso = (await wake.page.$('[data-campo-ficha="description"] + [data-ficha-do-produto="do-produto"], [data-ficha-do-produto="do-produto"]')) !== null;
+    const naTela = await wake.page.evaluate(
+      (u, t) => !!t && !!document.querySelector('iframe')?.contentDocument?.querySelector(`[data-section-uid="${u}"]`)?.innerText.includes(t),
+      descWake.uid,
+      doProduto
+    );
+    r.ok(
+      'Wake: com o produto tendo descrição, o campo da seção trava, diz "Puxando do produto" e a tela mostra a do produto',
+      aviso && naTela,
+      `aviso ${aviso} · na tela ${naTela} · "${doProduto}"`
+    );
+  } else if (temFicha) {
     await wake.page.click(campoDaFicha, { clickCount: 3 });
     await wake.page.type(campoDaFicha, 'MARCADOR-WAKE-DESCRICAO');
     const naTela = await wake.page
