@@ -29,7 +29,9 @@ const CK = checkoutVendorizado
  * o literal do generator são espelhos chave a chave); o generator as escreve no
  * `:root` pelo `VAR_MAP_LOJA`.
  */
-const DERIVADAS_DA_LOJA = ['colorSecondaryBackgroundSafe', 'colorTertiaryBackgroundSafe'];
+// fontItalic (26/11/2026): não é papel do checkout — o generator o escreve como --font-italic
+// no :root da loja (VariablesGenerator), fora do nível 2 do checkout.
+const DERIVADAS_DA_LOJA = ['colorSecondaryBackgroundSafe', 'colorTertiaryBackgroundSafe', 'fontItalic'];
 
 /** A base do modelo (dist com slots) que o compose do generator lê. */
 const baseDoCheckout = () =>
@@ -289,7 +291,7 @@ export function conferirTrayWake(config, plataforma, r) {
    * `colorTertiaryBackgroundSafe`, a mesma regra (`colorSafeOnWhite`, limiar 220)
    * sobre a cor secundária e a terciária (`DERIVADAS_DA_LOJA`).
    */
-  const GLOBAIS_ESPERADAS = 16;
+  const GLOBAIS_ESPERADAS = 17; // as 16 de sempre + fontItalic (itálico liga/desliga, 26/11/2026)
   r.ok(
     `${plataforma}: ${GLOBAIS_ESPERADAS} variáveis globais`,
     Object.keys(raiz.variables ?? {}).length === GLOBAIS_ESPERADAS,

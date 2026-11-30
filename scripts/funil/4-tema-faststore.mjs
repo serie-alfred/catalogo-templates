@@ -307,15 +307,18 @@ fs.writeFileSync(
 // yarn resolve `node` do PATH; garantir que é o mesmo Node que roda o funil.
 const env = {
   ...process.env,
-  PATH: `${path.dirname(process.execPath)}:${process.env.PATH}`,
+  PATH: `${path.dirname(process.execPath)}${path.delimiter}${process.env.PATH}`,
   ...(repoCheckout ? { CHECKOUT_VTEX_REPO: repoCheckout } : {}),
 };
-const rodar = (cmd, args, cwd) =>
+// No Windows o yarn é yarn.cmd: sem shell o spawnSync não o acha (ENOENT, exit null).
+const NO_WINDOWS = process.platform === 'win32';
+const rodar = (cmd, args, cwd, extra = {}) =>
   spawnSync(cmd, args, {
     cwd,
-    env,
+    env: { ...env, ...extra },
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
+    shell: NO_WINDOWS,
   });
 const existe = p => fs.existsSync(path.join(TEMA, p));
 
@@ -384,12 +387,7 @@ fs.writeFileSync(CONFIG_VIVO, JSON.stringify(config, null, 2));
 console.log(
   `  ⏳ caso gate0 #25: config COM faststore.checkout e CHECKOUT_VTEX_REPO=${urlInexistenteCk}`
 );
-const semClone = spawnSync('yarn', ['start:test'], {
-  cwd: GENERATOR,
-  env: { ...env, CHECKOUT_VTEX_REPO: urlInexistenteCk },
-  encoding: 'utf8',
-  maxBuffer: 64 * 1024 * 1024,
-});
+const semClone = rodar('yarn', ['start:test'], GENERATOR, { CHECKOUT_VTEX_REPO: urlInexistenteCk });
 const saidaSemClone = `${semClone.stdout ?? ''}${semClone.stderr ?? ''}`;
 fs.writeFileSync(`${SAIDA}/generator-sem-clone.log`, saidaSemClone);
 r.ok(
@@ -637,7 +635,9 @@ r.ok(
 );
 const tokensSemMapa = [...blocoVars.matchAll(/(--[\w-]+):/g)]
   .map(m => m[1])
-  .filter(t => !Object.values(GLOBAIS_SENTINELA).some(g => g.token === t));
+  .filter(t => !Object.values(GLOBAIS_SENTINELA).some(g => g.token === t))
+  // --font-italic (itálico liga/desliga, 26/11/2026) sai do fontItalic, fora do mapa de cores/fontes.
+  .filter(t => t !== '--font-italic');
 r.ok(
   'o :root gerado não tem token fora do mapa de globais (VAR_MAP mudou?)',
   tokensSemMapa.length === 0,
@@ -705,7 +705,7 @@ const mockData = path.join(TEMA, 'src/utils/mockData/index.ts');
 const linhaMock = fs.existsSync(mockData)
   ? fs
       .readFileSync(mockData, 'utf8')
-      .split('\n')
+      .split(/\r?\n/)
       .find(l => /^export (const|let) MOCK_ENABLED\b/.test(l))
   : undefined;
 r.ok(
