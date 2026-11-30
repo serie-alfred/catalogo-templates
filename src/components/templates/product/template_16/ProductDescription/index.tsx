@@ -2,6 +2,7 @@ import React from 'react';
 
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 
 import styles from './index.module.css';
 
@@ -74,11 +75,12 @@ export default function ProductDescription16() {
   );
   // O 1º produto da loja (o mesmo da PDP), quando o CS cadastrou; senão o produto de exemplo.
   const produto = useProdutosDaLoja()?.[0];
+  const ficha = useFichaDoProduto(produto);
   // Texto do CS, nunca HTML: o /p é público. Linha em branco separa parágrafos.
-  const paragrafos = produto?.description.split(/\n\s*\n/).filter(p => p.trim()) ?? [];
+  const paragrafos = ficha.description?.split(/\n\s*\n/).filter(p => p.trim()) ?? [];
   // Os destaques do exemplo não são do cliente: com produto, só a descrição, a ficha e a foto.
   const features = produto ? [] : FEATURES;
-  const specs = (produto ? produto.specs : SPECS).filter(s => !escondidas.has(norm(s.name)));
+  const specs = (ficha.specs ?? SPECS).filter(s => !escondidas.has(norm(s.name)));
   // Marca e referência do produto da loja, na frente da ficha, com o rótulo do CS (o exemplo não tem).
   const cadastro = [
     { name: brandLabel, value: produto?.brand ?? '' },
@@ -97,7 +99,7 @@ export default function ProductDescription16() {
           <div className={styles.head} data-role="pd-head">
             {TITLE && <h2 className={styles.title}>{TITLE}</h2>}
             <div className={styles.intro} data-role="pd-description">
-              {produto
+              {ficha.description
                 ? paragrafos.map((p, i) => (
                     <p key={i} style={{ whiteSpace: 'pre-line' }}>
                       {p.trim()}

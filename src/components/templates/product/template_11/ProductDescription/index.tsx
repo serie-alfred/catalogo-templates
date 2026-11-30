@@ -7,6 +7,7 @@ import {
 } from '@/components/templates/common/template_11/Spot';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 
 /**
  * Espelha `molecules/ProductDescription11` do faststore.starter (família 11, Grade; desenho
@@ -92,8 +93,9 @@ export default function ProductDescription11() {
   const { title, descriptionLabel, drawingLabel, materialsLabel, hiddenSpecs, brandLabel, referenceLabel } =
     useConteudoDaSecao(MOCK);
   const daLoja = useProdutosDaLoja()?.[0];
+  const ficha = useFichaDoProduto(daLoja);
   // Texto do CS, nunca HTML: o /p é público. Linha em branco separa parágrafos.
-  const paragrafos = daLoja?.description.split(/\n\s*\n/).filter(p => p.trim()) ?? [];
+  const paragrafos = ficha.description?.split(/\n\s*\n/).filter(p => p.trim()) ?? [];
   const ref = referencia11(daLoja ? daLoja.id.replace(/\D/g, '') : SKU);
   const escondidas = new Set(
     String(hiddenSpecs ?? '')
@@ -101,7 +103,7 @@ export default function ProductDescription11() {
       .map(norm)
       .filter(Boolean)
   );
-  const specs = (daLoja ? daLoja.specs : SPECS).filter(s => !escondidas.has(norm(s.name)));
+  const specs = (ficha.specs ?? SPECS).filter(s => !escondidas.has(norm(s.name)));
   // Marca e referência do produto da loja, na frente da ficha, com o rótulo do CS (o exemplo não tem).
   const cadastro = [
     { name: brandLabel, value: daLoja?.brand ?? '' },
@@ -135,7 +137,7 @@ export default function ProductDescription11() {
                 {descriptionLabel && (
                   <span className={styles.label}>{descriptionLabel}</span>
                 )}
-                {daLoja ? (
+                {ficha.description ? (
                   <div className={styles.html}>
                     {paragrafos.map((p, i) => (
                       <p key={i} style={{ whiteSpace: 'pre-line' }}>

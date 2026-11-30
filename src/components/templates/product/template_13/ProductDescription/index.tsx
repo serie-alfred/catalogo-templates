@@ -4,6 +4,7 @@ import styles from './index.module.css';
 import { FONTES_13 } from '@/components/templates/common/template_13/Spot';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 
 /**
  * Espelha `molecules/ProductDescription13` do faststore.starter (família 13, Noturno; desenho
@@ -80,8 +81,9 @@ const split = (line: string) => {
 export default function ProductDescription13() {
   const { title: TITLE = '', hiddenSpecs, brandLabel, referenceLabel } = useConteudoDaSecao(MOCK);
   const daLoja = useProdutosDaLoja()?.[0];
+  const ficha = useFichaDoProduto(daLoja);
   // Texto do CS, nunca HTML: o /p é público. Linha em branco separa parágrafos.
-  const paragrafos = daLoja?.description.split(/\n\s*\n/).filter(p => p.trim()) ?? [];
+  const paragrafos = ficha.description?.split(/\n\s*\n/).filter(p => p.trim()) ?? [];
   // Na loja não há "tecnologias" no cadastro: os cartões saem e a ficha vem das especificações.
   const features = daLoja ? [] : FEATURES.map(split);
   const nome = daLoja ? daLoja.name : PRODUCT_NAME;
@@ -92,7 +94,7 @@ export default function ProductDescription13() {
       .map(norm)
       .filter(Boolean)
   );
-  const specs = (daLoja ? daLoja.specs : SPECS).filter(s => !escondidas.has(norm(s.name)));
+  const specs = (ficha.specs ?? SPECS).filter(s => !escondidas.has(norm(s.name)));
   // Marca e referência do produto da loja, na frente da ficha, com o rótulo do CS (o exemplo não tem).
   const cadastro = [
     { name: brandLabel, value: daLoja?.brand ?? '' },
@@ -110,7 +112,7 @@ export default function ProductDescription13() {
         <div className={styles.inner}>
           <div className={styles.head} data-role="pd-head">
             {TITLE && <h2 className={styles.title}>{TITLE}</h2>}
-            {daLoja ? (
+            {ficha.description ? (
               <div className={styles.intro} data-role="pd-description">
                 {paragrafos.map((p, i) => (
                   <p key={i} style={{ whiteSpace: 'pre-line' }}>

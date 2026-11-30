@@ -3,6 +3,7 @@ import React from 'react';
 import { FONTES_09 } from '@/components/templates/common/template_9/Spot';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 
 import styles from './index.module.css';
 
@@ -70,9 +71,10 @@ export default function ProductDescription09() {
       .filter(Boolean)
   );
   const produto = useProdutosDaLoja()?.[0];
-  const specs = (produto ? produto.specs : SPECS).filter(s => !escondidas.has(norm(s.name)));
+  const ficha = useFichaDoProduto(produto);
+  const specs = (ficha.specs ?? SPECS).filter(s => !escondidas.has(norm(s.name)));
   // Texto do CS, nunca HTML: o /p é público. Linha em branco separa parágrafos.
-  const paragrafos = produto?.description.split(/\n\s*\n/).filter(p => p.trim()) ?? [];
+  const paragrafos = ficha.description?.split(/\n\s*\n/).filter(p => p.trim()) ?? [];
 
   return (
     <div className={styles.productDescription09Box}>
@@ -86,7 +88,7 @@ export default function ProductDescription09() {
                 {title} {titleEmphasis && <em>{titleEmphasis}</em>}
               </h2>
             )}
-            {produto ? (
+            {ficha.description ? (
               paragrafos.length > 0 && (
                 <div className={styles.html}>
                   {paragrafos.map((p, i) => (
