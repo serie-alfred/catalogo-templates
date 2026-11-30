@@ -9,6 +9,7 @@ import {
 } from '@/components/templates/common/template_11/Spot';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 import type { ProdutoNormal } from '@/utils/produtos';
 
 /**
@@ -360,10 +361,16 @@ export default function ProductInfo11() {
   const railRef = useRef<HTMLDivElement>(null);
 
   const daLojaLista = useProdutosDaLoja();
-  const vista = useMemo(
-    () => (daLojaLista ? daLoja(daLojaLista[0]) : EXEMPLO),
-    [daLojaLista]
-  );
+  const ficha = useFichaDoProduto(daLojaLista?.[0]);
+  // Ficha: o produto da loja → o que o CS escreveu na seção → o exemplo.
+  const vista = useMemo(() => {
+    const base = daLojaLista ? daLoja(daLojaLista[0]) : EXEMPLO;
+    return {
+      ...base,
+      ...(ficha.description ? { summary: ficha.description.split(/\n+/)[0]?.trim() ?? '' } : {}),
+      ...(ficha.specs ? { specs: ficha.specs } : {}),
+    };
+  }, [daLojaLista, ficha]);
   // Outro produto: as escolhas e o slide do anterior não valem mais.
   useEffect(() => {
     setEscolhas({});

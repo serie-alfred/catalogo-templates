@@ -5,6 +5,7 @@ import React, { useId, useState } from 'react';
 import { FONTES_10 } from '@/components/templates/common/template_10/Spot';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 
 import styles from './index.module.css';
 
@@ -118,18 +119,22 @@ export default function ProductDescription10() {
   } = useConteudoDaSecao(MOCK);
   const uid = useId();
   const daLoja = useProdutosDaLoja()?.[0];
+  const ficha = useFichaDoProduto(daLoja);
   // O 1º produto da loja (o da PDP) ou o de exemplo; a ficha é a lista de especificações.
-  const dados = daLoja
-    ? {
-        brand: daLoja.brand,
-        description: '',
-        properties: daLoja.specs.map(s => ({ name: s.name, values: [s.value] })),
-      }
-    : PRODUTO;
+  const dados =
+    daLoja || ficha.specs
+      ? {
+          brand: daLoja ? daLoja.brand : PRODUTO.brand,
+          description: '',
+          properties: ficha.specs
+            ? ficha.specs.map(s => ({ name: s.name, values: [s.value] }))
+            : PRODUTO.properties,
+        }
+      : PRODUTO;
   // Texto do CS, nunca HTML: o /p é público. Linha em branco separa parágrafos.
-  const paragrafos = daLoja?.description.split(/\n\s*\n/).filter(p => p.trim()) ?? [];
+  const paragrafos = ficha.description?.split(/\n\s*\n/).filter(p => p.trim()) ?? [];
 
-  const descriptionHtml = daLoja
+  const descriptionHtml = ficha.description
     ? paragrafos.join('\n')
     : PRODUTO.description.trim();
   const hidden = new Set(
@@ -235,7 +240,7 @@ export default function ProductDescription10() {
                 data-role="pd-panel"
               >
                 {current === 'description' &&
-                  (daLoja ? (
+                  (ficha.description ? (
                     <div className={styles.html}>
                       {paragrafos.map((p, i) => (
                         <p key={i} style={{ whiteSpace: 'pre-line' }}>

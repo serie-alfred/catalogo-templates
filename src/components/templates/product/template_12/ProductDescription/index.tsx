@@ -4,6 +4,7 @@ import styles from './index.module.css';
 import { FONTES_12 } from '@/components/templates/common/template_12/Spot';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 
 /**
  * Espelha `molecules/ProductDescription12` do faststore.starter (família 12, Suave; desenho
@@ -70,12 +71,13 @@ export default function ProductDescription12() {
   const { title, activesTitle, howToTitle, resultsTitle } =
     useConteudoDaSecao(MOCK);
   const daLoja = useProdutosDaLoja()?.[0];
+  const ficha = useFichaDoProduto(daLoja);
   // Texto do CS, nunca HTML: o /p é público. Linha em branco separa parágrafos.
-  const paragrafos = daLoja?.description.split(/\n\s*\n/).filter(p => p.trim()) ?? [];
+  const paragrafos = ficha.description?.split(/\n\s*\n/).filter(p => p.trim()) ?? [];
   // Na loja, a ficha de especificações ocupa os cartões; o passo a passo e os resultados
   // não têm dado no cadastro e saem.
-  const actives = daLoja
-    ? daLoja.specs.map(s => ({ title: s.name, text: s.value }))
+  const actives = ficha.specs
+    ? ficha.specs.map(s => ({ title: s.name, text: s.value }))
     : ACTIVES.map(split);
   const results = RESULTS.map(split);
 
@@ -90,7 +92,7 @@ export default function ProductDescription12() {
         <div className={styles.inner}>
           <div className={styles.intro} data-role="pd-intro">
             {title && <h2 className={styles.title}>{title}</h2>}
-            {daLoja ? (
+            {ficha.description ? (
               <div className={styles.html}>
                 {paragrafos.map((p, i) => (
                   <p key={i} style={{ whiteSpace: 'pre-line' }}>

@@ -8,6 +8,7 @@ import 'swiper/css/pagination';
 
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 import type { ProdutoNormal } from '@/utils/produtos';
 
 import styles from './index.module.css';
@@ -191,7 +192,19 @@ export default function ProductInfo() {
   const { trustBadges: selos } = useConteudoDaSecao(MOCK);
   // O produto é o 1º da loja quando o CS cadastrou; senão o de exemplo.
   const pLoja = useProdutosDaLoja()?.[0];
-  const PRODUTO = pLoja ? daLoja(pLoja) : EXEMPLO;
+  const ficha = useFichaDoProduto(pLoja);
+  const base = pLoja ? daLoja(pLoja) : EXEMPLO;
+  // Descrição e ficha: o produto da loja → o que o CS escreveu na seção → o de antes.
+  const PRODUTO = {
+    ...base,
+    descricao: ficha.description ?? base.descricao,
+    specs: ficha.specs
+      ? [
+          ...(pLoja?.brand ? [{ name: 'Marca', value: pLoja.brand }] : []),
+          ...ficha.specs,
+        ]
+      : base.specs,
+  };
   const desconto =
     PRODUTO.precoDe > PRODUTO.preco
       ? Math.round(((PRODUTO.precoDe - PRODUTO.preco) / PRODUTO.precoDe) * 100)

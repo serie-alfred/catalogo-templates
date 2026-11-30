@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 
 import styles from './index.module.css';
 
@@ -91,11 +92,12 @@ export default function ProductDescription07() {
   // em texto puro (o /p é público); senão as do produto de exemplo. O texto de cuidados é do
   // exemplo: o cadastro não o tem, e some junto.
   const produto = useProdutosDaLoja()?.[0];
-  const paragrafos = produto
-    ? produto.description.split(/\n\s*\n/).filter(p => p.trim())
+  const ficha = useFichaDoProduto(produto);
+  const paragrafos = ficha.description
+    ? ficha.description.split(/\n\s*\n/).filter(p => p.trim())
     : DESCRICAO.paragrafos;
-  const cards = produto
-    ? produto.specs.map(s => ({ label: s.name, value: s.value }))
+  const cards = ficha.specs
+    ? ficha.specs.map(s => ({ label: s.name, value: s.value }))
     : ESPECIFICACOES.cards;
 
   // a descrição vai como PARÁGRAFOS (na origem, o HTML da API num <div>); os outros dois

@@ -4,6 +4,7 @@ import styles from './index.module.css';
 import { FONTES_14 } from '@/components/templates/common/template_14/Spot';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 
 /**
  * Espelha `molecules/ProductDescription14` do faststore.starter (família 14, Esportiva; desenho
@@ -94,10 +95,11 @@ export default function ProductDescription14() {
   const { title, featuresSpecName, specsTitle, imageSpecName, hiddenSpecs, brandLabel, referenceLabel } = useConteudoDaSecao(MOCK);
   // O 1º produto da loja (o mesmo da PDP), quando o CS cadastrou; senão o produto de exemplo.
   const produto = useProdutosDaLoja()?.[0];
-  const properties = produto ? produto.specs.map(s => ({ name: s.name, values: [s.value] })) : PROPERTIES;
+  const ficha = useFichaDoProduto(produto);
+  const properties = ficha.specs ? ficha.specs.map(s => ({ name: s.name, values: [s.value] })) : PROPERTIES;
   const nome = produto ? produto.name : PRODUCT_NAME;
   // Texto do CS, nunca HTML: o /p é público. Linha em branco separa parágrafos.
-  const paragrafos = produto?.description.split(/\n\s*\n/).filter(p => p.trim()) ?? [];
+  const paragrafos = ficha.description?.split(/\n\s*\n/).filter(p => p.trim()) ?? [];
 
   const heading = String(title ?? '')
     .replace(/\{produto\}/gi, nome)
@@ -144,7 +146,7 @@ export default function ProductDescription14() {
         <div className={styles.inner}>
           <div className={styles.head} data-role="pd-head">
             {heading && <h2 className={styles.title}>{heading}</h2>}
-            {produto ? (
+            {ficha.description ? (
               paragrafos.length > 0 && (
                 <div className={styles.intro} data-role="pd-description">
                   {paragrafos.map((p, i) => (

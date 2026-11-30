@@ -6,6 +6,7 @@ import styles from './index.module.css';
 import { FONTES_14 } from '@/components/templates/common/template_14/Spot';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 import type { ProdutoNormal } from '@/utils/produtos';
 
 /**
@@ -337,7 +338,15 @@ export default function ProductInfo14() {
   const notifyRef = useRef<HTMLFormElement>(null);
 
   const daLojaLista = useProdutosDaLoja();
-  const vista = useMemo(() => (daLojaLista ? daLoja(daLojaLista[0]) : EXEMPLO), [daLojaLista]);
+  const ficha = useFichaDoProduto(daLojaLista?.[0]);
+  // Ficha: o produto da loja → o que o CS escreveu na seção → o exemplo.
+  const vista = useMemo(() => {
+    const base = daLojaLista ? daLoja(daLojaLista[0]) : EXEMPLO;
+    return {
+      ...base,
+      ...(ficha.specs ? { properties: ficha.specs.map(s => ({ name: s.name, values: [s.value] })) } : {}),
+    };
+  }, [daLojaLista, ficha]);
   // O guia de medidas do produto da loja (imagem); o de exemplo é a tabela abaixo.
   const guiaDaLoja = daLojaLista?.[0]?.sizeGuide ?? '';
   // Outro produto: as escolhas e o slide do anterior não valem mais.

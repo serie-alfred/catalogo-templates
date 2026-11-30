@@ -7,6 +7,7 @@ import 'swiper/css';
 
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 
 import styles from './index.module.css';
 
@@ -287,6 +288,7 @@ export default function ProductInfo() {
   // O produto é o 1º da loja quando o CS cadastrou; senão o de exemplo. Cada variação dele
   // vira um bloco no estilo do tipo (texto = chips de tamanho; cor e imagem = miniaturas).
   const pLoja = useProdutosDaLoja()?.[0];
+  const ficha = useFichaDoProduto(pLoja);
   const [escolhas, setEscolhas] = useState<Record<number, number>>({});
   const IMAGENS = pLoja
     ? pLoja.images.length
@@ -310,7 +312,7 @@ export default function ProductInfo() {
     : EXEMPLO;
   // Descrição em texto puro (o /p é público): um parágrafo por bloco.
   const paragrafos =
-    pLoja?.description.split(/\n\s*\n/).filter(p => p.trim()) ?? [];
+    ficha.description?.split(/\n\s*\n/).filter(p => p.trim()) ?? [];
   const [activeIdx, setActiveIdx] = useState(0);
   const [selSize, setSelSize] = useState<string | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
@@ -773,7 +775,7 @@ export default function ProductInfo() {
             {(!pLoja || paragrafos.length > 0) && (
               <section className={styles.descBlock}>
                 <h2 className={styles.descTitle} data-role="desc-title">{descriptionTitle}</h2>
-                {pLoja ? (
+                {ficha.description ? (
                   <div className={styles.descContent}>
                     {paragrafos.map((p, i) => (
                       <p key={i} style={{ whiteSpace: 'pre-line' }}>
@@ -790,11 +792,11 @@ export default function ProductInfo() {
               </section>
             )}
 
-            {(!pLoja || pLoja.specs.length > 0) && (
+            {(!pLoja || ficha.specs) && (
               <section className={styles.specs}>
                 <h3 className={styles.specTitle} data-role="spec-title">{specsTitle}</h3>
                 <div className={styles.specRow} data-role="spec-row">
-                  {(pLoja ? pLoja.specs.map(s => ({ ...s, icon: '' })) : ESPECIFICACOES).map((p, i) => (
+                  {(ficha.specs ? ficha.specs.map(s => ({ ...s, icon: '' })) : ESPECIFICACOES).map((p, i) => (
                     <div key={i} className={styles.specContent} data-role="spec-content">
                       {p.icon && <img className={styles.specIcon} src={p.icon} alt={p.name} />}
                       <span className={styles.specName} data-role="spec-name">{p.name}</span>

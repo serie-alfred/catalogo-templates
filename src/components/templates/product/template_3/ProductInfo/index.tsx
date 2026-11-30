@@ -6,6 +6,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 import { emReais, type ProdutoNormal } from '@/utils/produtos';
 import styles from './index.module.css';
 
@@ -222,7 +223,19 @@ const ProductInfo = () => {
   // O produto é o 1º da loja quando o CS cadastrou; senão o de exemplo. O título da
   // descrição e os blocos extras são do CMS.
   const pLoja = useProdutosDaLoja()?.[0];
-  const product = pLoja ? daLoja(pLoja) : EXEMPLO;
+  const ficha = useFichaDoProduto(pLoja);
+  const base = pLoja ? daLoja(pLoja) : EXEMPLO;
+  // Descrição e ficha: o produto da loja → o que o CS escreveu na seção → o de antes.
+  const product = {
+    ...base,
+    description: ficha.description ?? base.description,
+    specs: ficha.specs
+      ? [
+          ...(pLoja?.brand ? [{ name: 'Marca', values: [pLoja.brand] }] : []),
+          ...ficha.specs.map(s => ({ name: s.name, values: [s.value] })),
+        ]
+      : base.specs,
+  };
   const [escolhas, setEscolhas] = useState<Record<number, number>>({});
   const accordion = [
     ...(product.description
