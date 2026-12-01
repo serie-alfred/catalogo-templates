@@ -45,6 +45,9 @@ function padraoDoSetting(nome, fonte) {
   const n = escapar(nome);
   const re = [
     new RegExp(String.raw`settings\.${n}\s*\|\s*default\((['"])((?:(?!\1).)*)\1`),
+    // Nuvemshop: `s.X|default('…')` no .tpl e `"id": "X", … "default": "…"` no schema.
+    new RegExp(String.raw`\bs\.${n}\s*\|\s*default\((['"])((?:(?!\1).)*)\1`),
+    new RegExp(String.raw`"id":\s*"${n}"[^}]*?"default":\s*"()((?:[^"\\]|\\.)*)"`),
     new RegExp(String.raw`name="(?:settings\[)?${n}\]?"[^>]*?(?:value|placeholder)="()([^"]*)"`),
     new RegExp(String.raw`(?:value|placeholder)="()([^"]*)"[^>]*?name="(?:settings\[)?${n}\]?"`),
     new RegExp(String.raw`(?:^|[\s{,])${n}\s*:\s*"()((?:[^"\\]|\\.)*)"`, 'm'),
@@ -77,7 +80,7 @@ const DE_ESTILO = /(^|_)(cor|cores|color|bg|fundo|fonte|font|borda|border)(_|$|\
 const args = process.argv.slice(2);
 const pedidos = args.filter(a => !a.startsWith('--'));
 const so = process.env.SOBRAS_PLATAFORMA;
-const plataformas = so ? [so] : ['Tray', 'Wake 2.0', 'VTEX'];
+const plataformas = so ? [so] : ['Tray', 'Wake 2.0', 'Nuvemshop', 'VTEX'];
 
 const saida = [];
 const vistos = new Set();
@@ -124,7 +127,13 @@ for (const it of itens()) {
         const tipo = TIPO_DO_NOME.find(([r]) => r.test(s))?.[1];
         return !!tipo && tipos.has(tipo);
       };
-      sobras = [...nomes].filter(s => !DE_ESTILO.test(s) && !cobertos.has(s) && !(s in declarados) && !casado(s));
+      // Nuvemshop: o tipo do setting diz se é estilo (cor/fonte), sem depender do nome.
+      const deEstiloNoSchema = s =>
+        p === 'Nuvemshop' &&
+        new RegExp(String.raw`\{[^{}]*"id":\s*"${escapar(s)}"[^{}]*\}`).exec(fonte)?.[0].match(/"setting_type":\s*"(color|font|font_family|range)"/) != null;
+      sobras = [...nomes].filter(
+        s => !DE_ESTILO.test(s) && !deEstiloNoSchema(s) && !cobertos.has(s) && !(s in declarados) && !casado(s)
+      );
       onde = path.relative(GLOBAL_TEMPLATES, pasta).split(path.sep).join('/');
     }
     if (sobras.length) saida.push({ comp: it.component, p, onde, sobras });
