@@ -556,7 +556,8 @@
         "description",
         "image.desktop",
         "image.mobile",
-        "image.alt"
+        "image.alt",
+        "image.url"
       ]
     },
     "BannerMain09": {
@@ -6626,6 +6627,7 @@
         "codeLabel",
         "sizeGuideLabel",
         "sizeTableCaption",
+        "soldOutText",
         "buyLabel",
         "showQuantity",
         "shippingLabel",
@@ -6652,6 +6654,7 @@
         "installmentInterestLabel",
         "codeLabel",
         "sizeGuideLabel",
+        "soldOutText",
         "buyLabel",
         "hideQuantity",
         "shippingLabel",
@@ -6680,6 +6683,7 @@
         "counterOfLabel",
         "codeLabel",
         "sizeGuideLabel",
+        "soldOutText",
         "buyLabel",
         "hideQuantity",
         "shippingLabel",
@@ -6703,6 +6707,7 @@
       "Nuvemshop": [
         "installmentNoInterestLabel",
         "codeLabel",
+        "soldOutText",
         "buyLabel",
         "shippingLabel",
         "cepPlaceholder",
@@ -7155,7 +7160,8 @@
         "viewAllUrl",
         "banner.desktop",
         "banner.mobile",
-        "banner.alt"
+        "banner.alt",
+        "banner.url"
       ]
     },
     "ShelfBanner09": {
