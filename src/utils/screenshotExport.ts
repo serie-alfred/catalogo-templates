@@ -22,13 +22,25 @@ export async function captureAndDownloadScreenshot(
   // Loja muito comprida (o mobile empilha tudo) passa do lado máximo do canvas
   // (~16 mil px no Safari, 32 mil no Chrome) e o `toDataURL` volta "data:,": o
   // PNG baixava com 0 kB, sem aviso. A escala encolhe só o que não cabe.
+  // A largura é a da loja (offsetWidth), não o scrollWidth: trilhos de carrossel e
+  // marquee vazam para o lado e o scrollWidth chegava a ~20 mil px. E a altura vai
+  // explícita ao html2canvas: sem ela ele media a página por conta própria (~400 mil
+  // px numa loja de 93 mil), o canvas passava do limite e o PNG saía vazio.
+  // O html2canvas recusa largura/altura acima de 32.767 px (antes da escala). Loja real
+  // fica muito abaixo; uma maior que isso sai cortada no fim, em vez de não sair.
+  const MAXIMO = 32767;
+  const largura = Math.min(element.offsetWidth || element.scrollWidth, MAXIMO);
+  const altura = Math.min(element.scrollHeight, MAXIMO);
   const scale = Math.min(
     window.devicePixelRatio || 1,
-    16000 / Math.max(element.scrollHeight, element.scrollWidth, 1)
+    16000 / Math.max(altura, largura, 1)
   );
   const canvas = await html2canvas(element, {
     backgroundColor: null,
     scale,
+    width: largura,
+    height: altura,
+    windowWidth: largura,
     // Imagem de outro domínio (o Vercel Blob do conteúdo do cliente) só entra no
     // PNG se for pedida com CORS; sem isto o html2canvas a deixa de fora.
     useCORS: true,
@@ -37,7 +49,11 @@ export async function captureAndDownloadScreenshot(
       !element.contains(node),
   });
   const dataUrl = canvas.toDataURL('image/png');
-  if (dataUrl.length < 100) throw new Error(`screenshot vazio (${filename})`);
+  if (dataUrl.length < 100)
+    throw new Error(
+      `screenshot vazio (${filename}: elemento ${element.scrollWidth}×${element.scrollHeight}, ` +
+        `canvas ${canvas.width}×${canvas.height}, escala ${scale.toFixed(3)})`
+    );
   const link = document.createElement('a');
   link.href = dataUrl;
   link.download = filename;

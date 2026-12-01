@@ -245,6 +245,16 @@ const b = await puppeteer.launch({
   args: ['--force-device-scale-factor=1', '--hide-scrollbars'],
   defaultViewport: { width: 1920, height: 1080, deviceScaleFactor: 1 },
 });
+// Para onde vão os downloads. O Chrome novo ignora o `Page.setDownloadBehavior` (o
+// config passava porque é lido de window.__cfg, mas os PNGs sumiam); o do navegador
+// vale. Mantém o de página também, para o Chrome antigo.
+const baixarEm = async (cdp, dir) => {
+  await (await b.target().createCDPSession()).send('Browser.setDownloadBehavior', {
+    behavior: 'allow',
+    downloadPath: dir,
+  });
+  await cdp.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: dir }).catch(() => {});
+};
 
 // Duas seleções, com propósitos diferentes:
 //  - "máxima" põe TODO modelo compatível ao mesmo tempo. Não é alcançável pela
@@ -281,10 +291,7 @@ for (const plat of PLATAFORMAS) {
   const p = await b.newPage();
   // sem interceptação: as imagens externas dos mocks carregam de verdade
   const cdp = await p.createCDPSession();
-  await cdp.send('Page.setDownloadBehavior', {
-    behavior: 'allow',
-    downloadPath: plataforma === 'Nuvemshop' ? DL_NUVEMSHOP : DL,
-  });
+  await baixarEm(cdp, plataforma === 'Nuvemshop' ? DL_NUVEMSHOP : DL);
   p.on('dialog', async d => {
     log(`   [dialog ${plat}] ${d.message().slice(0, 90)}`);
     await d.dismiss();
@@ -292,6 +299,15 @@ for (const plat of PLATAFORMAS) {
   p.on('pageerror', e =>
     log(`   [pageerror ${plat}] ${e.message.slice(0, 90)}`)
   );
+  // A falha da captura (html2canvas) só aparece no console do editor: sem isto o
+  // estágio dizia "PNG ausente" sem a causa.
+  p.on('console', async m => {
+    if (m.type() !== 'error' || !/imagens do tema|html2canvas|captur/i.test(m.text())) return;
+    const detalhe = await Promise.all(
+      m.args().map(a => a.evaluate(v => (v instanceof Error ? `${v.name}: ${v.message}` : String(v))).catch(() => ''))
+    );
+    log(`   [console ${plat}] ${detalhe.join(' ').slice(0, 300)}`);
+  });
 
   const seed = coerente ? coerenteFor(plataforma) : seedFor(plataforma);
   if (!seed.length)
@@ -502,7 +518,7 @@ if (NUVEMSHOP_LIGADA) {
   const esperado = miolo.map(m => `${m.it.template}/${m.it.selection}`);
   const p = await b.newPage();
   const cdp = await p.createCDPSession();
-  await cdp.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: DL_NUVEMSHOP });
+  await baixarEm(cdp, DL_NUVEMSHOP);
   p.on('dialog', async d => {
     log(`   [dialog Nuvemshop-lp] ${d.message().slice(0, 90)}`);
     await d.dismiss();
@@ -624,7 +640,7 @@ for (const plat of ['VTEX', 'Wake 2.0']) {
   });
   const p = await b.newPage();
   const cdp = await p.createCDPSession();
-  await cdp.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: DL });
+  await baixarEm(cdp, DL);
   p.on('dialog', async d => {
     log(`   [dialog ${plat}-lp] ${d.message().slice(0, 90)}`);
     await d.dismiss();
