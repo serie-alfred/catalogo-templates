@@ -574,8 +574,25 @@ const MOCK: Header15Conteudo = {
   helpLabel: 'Atendimento',
   helpUrl: '/atendimento',
   menu: [
-    { label: 'Joias', url: '/joias', marker: true },
-    { label: 'Relógios', url: '/relogios' },
+    {
+      label: 'Joias',
+      url: '/joias',
+      marker: true,
+      children: [
+        { label: 'Anéis', url: '/joias/aneis' },
+        { label: 'Brincos', url: '/joias/brincos' },
+        { label: 'Colares', url: '/joias/colares' },
+        { label: 'Pulseiras', url: '/joias/pulseiras' },
+      ],
+    },
+    {
+      label: 'Relógios',
+      url: '/relogios',
+      children: [
+        { label: 'Automáticos', url: '/relogios/automaticos' },
+        { label: 'Clássicos', url: '/relogios/classicos' },
+      ],
+    },
     { label: 'Perfumes', url: '/perfumes' },
     { label: 'Beleza', url: '/beleza' },
     { label: 'Presentes', url: '/presentes' },
