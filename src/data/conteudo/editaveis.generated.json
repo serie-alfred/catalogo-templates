@@ -5467,6 +5467,7 @@
         "emailLabel",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl"
@@ -5973,6 +5974,7 @@
         "emailLabel",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "dismissLabel",
         "privacyPrefix",
         "privacyLabel",

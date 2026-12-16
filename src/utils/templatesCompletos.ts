@@ -968,6 +968,45 @@ export const TOKENS_DA_COR_GLOBAL = {
   colorFooterText: ['--text-color-footer'],
 } as const;
 
+/**
+ * Os pinos de uma seção que entra pelo picker numa loja que NÃO está com o tema
+ * da família dela. Cada pino de cor foi calculado contra `TEMA_DAS_FAMILIAS` da
+ * família; onde a cor global da loja é outra, o pino solta e a var volta a seguir
+ * o token da loja. Sem isso, metade de um par vinha fixa: o card 12 num tema com
+ * fundo terciário escuro ganhava o texto #3B1F33 do desenho sobre o fundo da loja
+ * (a etiqueta ilegível do teste da Tray, 16/12/2026). Família sem cores no mapa
+ * (01–08) mantém os pinos como antes.
+ */
+export function pinosNaLoja(
+  item: Pick<LayoutItem, 'template' | 'component'>,
+  cores: Partial<Record<keyof typeof TOKENS_DA_COR_GLOBAL, string>>
+): { variables?: Record<string, string> } {
+  const pinos = pinosDoTemplate(item);
+  const tema = TEMA_DAS_FAMILIAS[String(Number(item.template))]?.colors as
+    | Partial<Record<string, string>>
+    | undefined;
+  const mapa = TOKEN_DO_NIVEL1[item.component];
+  if (!pinos.variables || !tema || !mapa) return pinos;
+  const tokens = (
+    Object.keys(TOKENS_DA_COR_GLOBAL) as (keyof typeof TOKENS_DA_COR_GLOBAL)[]
+  )
+    .filter(campo => {
+      const daFamilia = tema[campo];
+      const atual = cores[campo];
+      return (
+        daFamilia !== undefined &&
+        atual !== undefined &&
+        atual.toLowerCase() !== daFamilia.toLowerCase()
+      );
+    })
+    .flatMap(campo => TOKENS_DA_COR_GLOBAL[campo] as readonly string[]);
+  const variables = { ...pinos.variables };
+  for (const [cssVar, seguidos] of Object.entries(mapa)) {
+    if (seguidos.some(t => tokens.includes(t))) delete variables[cssVar];
+  }
+  return Object.keys(variables).length ? { variables } : {};
+}
+
 /** Valor fixado pelo template para a var do componente, se houver. */
 function fixoDoTemplate(component: string, cssVar: string): string | undefined {
   for (const familia of Object.values(NIVEL1_DAS_FAMILIAS)) {

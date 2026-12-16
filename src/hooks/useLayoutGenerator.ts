@@ -35,7 +35,7 @@ import type { EstadoNoCanvas } from '@/hooks/useAbrirNoCanvas';
 import {
   ENTRADA_PADRAO,
   selecoesDoTemplate,
-  pinosDoTemplate,
+  pinosNaLoja,
   soltarFixosDoTemplate,
   TOKENS_DA_COR_GLOBAL,
   templatePadrao,
@@ -1336,7 +1336,15 @@ export function useLayoutGenerator(conta?: ContaAtual) {
         id,
         layoutKey,
         pagina: paginaDaSecao,
-        ...pinosDoTemplate(item),
+        ...pinosNaLoja(item, {
+          colorPrimary,
+          colorSecondary,
+          colorPrimaryBackground,
+          colorSecondaryBackground,
+          colorTertiaryBackground,
+          colorFooter,
+          colorFooterText,
+        }),
       });
 
       // helper para saber se um selection é showcase
