@@ -99,12 +99,12 @@ const MOCK: CategoryMain15Conteudo = {
   },
   clearAllLabel: 'Limpar tudo',
   resultsLabel: 'Ver {total} peças',
-  sizeTitle: 'Tamanho do aro',
+  sizeTitle: 'Tamanho',
   priceTitle: 'Preço',
   priceUpToLabel: 'Até {max}',
   priceBetweenLabel: '{min} a {max}',
   priceOverLabel: 'Acima de {min}',
-  sizeGuideLabel: 'Como medir o seu aro',
+  sizeGuideLabel: 'Como medir o seu tamanho',
   sizeGuideUrl: '#',
   progressLabel: 'Exibindo {shown} de {total} peças',
   loadMoreLabel: 'Carregar mais',
@@ -162,7 +162,7 @@ const FACETAS: RawFacet15[] = [
   {
     __typename: 'StoreFacetBoolean',
     key: 'tamanho',
-    label: 'Aro',
+    label: 'Tamanho',
     values: lista([['10'], ['11'], ['12'], ['13'], ['14'], ['15'], ['16'], ['17'], ['18'], ['20']]),
   },
   {

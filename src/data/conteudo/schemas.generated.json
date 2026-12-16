@@ -5779,7 +5779,7 @@
           },
           "sizeTitle": {
             "type": "string",
-            "title": "Título do painel de tamanho (ex.: Tamanho do aro)",
+            "title": "Título do painel de tamanho (ex.: Tamanho)",
             "description": "Vazio = o nome da faceta."
           },
           "priceTitle": {
@@ -5804,7 +5804,7 @@
           },
           "sizeGuideLabel": {
             "type": "string",
-            "title": "Link do guia de medidas — texto (ex.: Como medir o seu aro)",
+            "title": "Link do guia de medidas — texto (ex.: Como medir o seu tamanho)",
             "description": "Vazio = sem link."
           },
           "sizeGuideUrl": {
