@@ -39,7 +39,7 @@
   font: inherit;
   cursor: pointer;
 }
-.header17 :where(a, button, input):focus-visible {
+.header17 :where(a, button):focus-visible {
   outline: 2px solid var(--header-accent, var(--background-primary-color, #0e6b73));
   outline-offset: 2px;
 }

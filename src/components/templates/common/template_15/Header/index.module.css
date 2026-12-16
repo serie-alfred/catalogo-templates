@@ -47,7 +47,7 @@
 .header15 button:hover {
   opacity: 0.8;
 }
-.header15 :where(a, button, input):focus-visible {
+.header15 :where(a, button):focus-visible {
   outline: 1px solid var(--header-accent, var(--text-color-base, #7a5f1c));
   outline-offset: 2px;
 }

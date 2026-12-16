@@ -45,7 +45,7 @@
   display: block;
   flex: none;
 }
-.header14 :where(a, button, input):focus-visible {
+.header14 :where(a, button):focus-visible {
   outline: 2px solid var(--header-accent, var(--background-primary-color, #e4002b));
   outline-offset: -2px;
 }
