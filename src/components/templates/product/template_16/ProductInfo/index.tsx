@@ -3,6 +3,7 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
 import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 import type { ProdutoNormal } from '@/utils/produtos';
@@ -277,6 +278,7 @@ export default function ProductInfo16() {
   const [notifyOk, setNotifyOk] = useState(false);
   const [cep, setCep] = useState('');
   const [isFav, setIsFav] = useState(false);
+  const temWishlist = useTemWishlist();
   const railRef = useRef<HTMLDivElement>(null);
 
   const daLojaLista = useProdutosDaLoja();
@@ -330,7 +332,8 @@ export default function ProductInfo16() {
     if (el) el.scrollTo({ left: n * el.clientWidth, behavior: 'auto' });
   };
 
-  const favButton = (extra: string) => (
+  const favButton = (extra: string) =>
+    !temWishlist ? null : (
     <button
       type="button"
       className={`${styles.fav} ${extra}${isFav ? ` ${styles.favOn}` : ''}`}

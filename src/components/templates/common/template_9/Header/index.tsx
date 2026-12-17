@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import CartSidebar09, { CART_09_QUANTIDADE } from '@/components/templates/_shared/CartSidebar09';
 import { FONTES_09, PRODUTOS_09 } from '@/components/templates/common/template_9/Spot';
 import { useLayout } from '@/context/LayoutContext';
@@ -71,8 +72,23 @@ const MOCK: Header09Conteudo = {
   helpUrl: '/atendimento',
   menu: [
     { label: 'Novidades', url: '/novidades' },
-    { label: 'Feminino', url: '/feminino' },
-    { label: 'Masculino', url: '/masculino' },
+    {
+      label: 'Feminino', url: '/feminino',
+      children: [
+        { label: 'Vestidos', url: '/feminino/vestidos' },
+        { label: 'Blusas', url: '/feminino/blusas' },
+        { label: 'Calças', url: '/feminino/calcas' },
+        { label: 'Saias', url: '/feminino/saias' },
+      ],
+    },
+    {
+      label: 'Masculino', url: '/masculino',
+      children: [
+        { label: 'Camisas', url: '/masculino/camisas' },
+        { label: 'Camisetas', url: '/masculino/camisetas' },
+        { label: 'Calças', url: '/masculino/calcas' },
+      ],
+    },
     { label: 'Acessórios', url: '/acessorios' },
     { label: 'Casa', url: '/casa' },
     { label: 'Edições', url: '/edicoes' },
@@ -141,6 +157,7 @@ export default function Header09() {
     menu,
     viewAllLabel,
   } = useConteudoDaSecao(MOCK);
+  const temWishlist = useTemWishlist();
   const logo = logoDaSecao || logoDaLoja;
   // As sugestões da busca filtram os rótulos do menu que a seção mostra.
   const termosDoMenu = menu.map(m => m.label);
@@ -314,14 +331,16 @@ export default function Header09() {
 
             <div className={styles.barEnd}>
               {conta(accountLabel, `${styles.textLink} ${styles.dsk}`)}
-              <a
-                className={`${styles.wishlist} ${styles.dsk}`}
-                href={wishlistUrl || '#'}
-                aria-label={wishlistLabel}
-                data-role="hd-wishlist"
-              >
-                {Ico.heart(20)}
-              </a>
+              {temWishlist && (
+                <a
+                  className={`${styles.wishlist} ${styles.dsk}`}
+                  href={wishlistUrl || '#'}
+                  aria-label={wishlistLabel}
+                  data-role="hd-wishlist"
+                >
+                  {Ico.heart(20)}
+                </a>
+              )}
               <button
                 type="button"
                 className={styles.cart}
@@ -424,7 +443,7 @@ export default function Header09() {
                   </>,
                   styles.drawerLink
                 )}
-                {wishlistLabel && (
+                {temWishlist && wishlistLabel && (
                   <a className={styles.drawerLink} href={wishlistUrl || '#'}>
                     {Ico.heart(18)}
                     {wishlistLabel}

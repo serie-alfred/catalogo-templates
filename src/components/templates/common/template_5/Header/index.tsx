@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import styles from './index.module.css';
 import { useLayout } from '@/context/LayoutContext';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
@@ -229,6 +230,7 @@ const BrandMark = ({ name }: { name: string }) => {
 export default function Header05() {
   const { logo } = useLayout();
   const data = useConteudoDaSecao(MOCK);
+  const temWishlist = useTemWishlist();
   const brandName = data.brandName || 'SERIE//A';
 
   const [searchOpen, setSearchOpen] = useState(false);
@@ -404,15 +406,17 @@ export default function Header05() {
               </a>
 
               <div className={styles.headerActions}>
-                <a
-                  className={styles.actionBtn}
-                  href={data.favoritesUrl}
-                  onClick={preventNav}
-                >
-                  <Icon name="heart" className={styles.icon} />
-                  <span className={styles.label}>{data.favoritesLabel}</span>
-                  <span className={styles.badge}>{data.favoritesCount}</span>
-                </a>
+                {temWishlist && (
+                  <a
+                    className={styles.actionBtn}
+                    href={data.favoritesUrl}
+                    onClick={preventNav}
+                  >
+                    <Icon name="heart" className={styles.icon} />
+                    <span className={styles.label}>{data.favoritesLabel}</span>
+                    <span className={styles.badge}>{data.favoritesCount}</span>
+                  </a>
+                )}
                 <a className={styles.actionBtn} href="#" onClick={preventNav}>
                   <Icon name="user" className={styles.icon} />
                   <span className={styles.label}>{data.accountLabel}</span>

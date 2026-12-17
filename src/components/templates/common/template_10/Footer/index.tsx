@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 
+import { useTemWishlist, ehLinkDeWishlist } from '@/hooks/useTemWishlist';
 import { FONTES_10 } from '@/components/templates/common/template_10/Spot';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
 
@@ -368,6 +369,7 @@ export default function Footer10() {
     seals,
     legalLines,
   } = useConteudoDaSecao(MOCK);
+  const temWishlist = useTemWishlist();
   const [aberta, setAberta] = useState<number | null>(0);
 
   const redes = socials.filter(
@@ -452,7 +454,7 @@ export default function Footer10() {
                   </button>
                 </h2>
                 <ul id={id} className={styles.links}>
-                  {(col.links ?? []).map((l, j) => (
+                  {(col.links ?? []).filter(l => temWishlist || !ehLinkDeWishlist(l)).map((l, j) => (
                     <li key={j}>
                       <a
                         className={styles.link}

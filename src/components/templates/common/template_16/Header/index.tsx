@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import CartSidebar16, {
   CART_16_QUANTIDADE,
 } from '@/components/templates/_shared/CartSidebar16';
@@ -233,6 +234,7 @@ export default function Header16() {
     cartLabel,
     viewAllLabel,
   } = useConteudoDaSecao(MOCK);
+  const temWishlist = useTemWishlist();
   const logo = logoDaSecao || logoEnviado || undefined;
   const TERMOS_16 = menu.map(m => m.label ?? '').filter(Boolean);
 
@@ -465,14 +467,16 @@ export default function Header16() {
                 `${styles.iconButton} ${styles.round} ${styles.dsk}`,
                 accountLabel || 'Entrar na minha conta'
               )}
-              <a
-                className={`${styles.iconButton} ${styles.round} ${styles.dsk}`}
-                href={wishlistUrl || '#'}
-                aria-label={wishlistLabel || 'Favoritos'}
-                data-role="hd-wishlist"
-              >
-                {Ico.heart(24)}
-              </a>
+              {temWishlist && (
+                <a
+                  className={`${styles.iconButton} ${styles.round} ${styles.dsk}`}
+                  href={wishlistUrl || '#'}
+                  aria-label={wishlistLabel || 'Favoritos'}
+                  data-role="hd-wishlist"
+                >
+                  {Ico.heart(24)}
+                </a>
+              )}
               <button
                 type="button"
                 className={styles.cart}
@@ -611,10 +615,12 @@ export default function Header16() {
                     </>,
                     styles.drawerLink
                   )}
-                  <a className={styles.drawerLink} href={wishlistUrl || '#'}>
-                    {Ico.heart(20)}
-                    {wishlistLabel || 'Favoritos'}
-                  </a>
+                  {temWishlist && (
+                    <a className={styles.drawerLink} href={wishlistUrl || '#'}>
+                      {Ico.heart(20)}
+                      {wishlistLabel || 'Favoritos'}
+                    </a>
+                  )}
                 </div>
               </nav>
             </div>

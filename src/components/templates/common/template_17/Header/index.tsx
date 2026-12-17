@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import CartSidebar17, {
   CART_17_QUANTIDADE,
 } from '@/components/templates/_shared/CartSidebar17';
@@ -258,6 +259,7 @@ export default function Header17() {
     cartLabel,
     viewAllLabel,
   } = useConteudoDaSecao(MOCK);
+  const temWishlist = useTemWishlist();
   const logo = logoDaSecao || logoEnviado || undefined;
   // As sugestões da busca filtram os rótulos do menu que a seção mostra.
   const termosDoMenu = menu.map(m => m.label ?? '').filter(Boolean);
@@ -507,14 +509,16 @@ export default function Header17() {
                 </>,
                 `${styles.account} ${styles.dsk}`
               )}
-              <a
-                className={`${styles.iconButton} ${styles.wish} ${styles.dsk}`}
-                href={wishlistUrl || '#'}
-                aria-label={wishlistLabel || 'Favoritos'}
-                data-role="hd-wishlist"
-              >
-                {Ico.heart(24)}
-              </a>
+              {temWishlist && (
+                <a
+                  className={`${styles.iconButton} ${styles.wish} ${styles.dsk}`}
+                  href={wishlistUrl || '#'}
+                  aria-label={wishlistLabel || 'Favoritos'}
+                  data-role="hd-wishlist"
+                >
+                  {Ico.heart(24)}
+                </a>
+              )}
               <button
                 type="button"
                 className={styles.cart}
@@ -639,10 +643,12 @@ export default function Header17() {
                     </>,
                     styles.drawerLink
                   )}
-                  <a className={styles.drawerLink} href={wishlistUrl || '#'}>
-                    {Ico.heart(20)}
-                    {wishlistLabel || 'Favoritos'}
-                  </a>
+                  {temWishlist && (
+                    <a className={styles.drawerLink} href={wishlistUrl || '#'}>
+                      {Ico.heart(20)}
+                      {wishlistLabel || 'Favoritos'}
+                    </a>
+                  )}
                   {helpLabel && (
                     <a className={styles.drawerLink} href={helpUrl || '#'}>
                       {Ico.help}

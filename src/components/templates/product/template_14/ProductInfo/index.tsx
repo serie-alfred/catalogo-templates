@@ -5,6 +5,7 @@ import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import styles from './index.module.css';
 import { FONTES_14 } from '@/components/templates/common/template_14/Spot';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
 import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 import type { ProdutoNormal } from '@/utils/produtos';
@@ -333,6 +334,7 @@ export default function ProductInfo14() {
   const [notifyTarget, setNotifyTarget] = useState<string | null>(null);
   const [notifySent, setNotifySent] = useState(false);
   const [isFav, setIsFav] = useState(false);
+  const temWishlist = useTemWishlist();
   const [cep, setCep] = useState(SHIPPING.postalCode);
   const railRef = useRef<HTMLDivElement>(null);
   const notifyRef = useRef<HTMLFormElement>(null);
@@ -723,7 +725,8 @@ export default function ProductInfo14() {
                       </button>
                     </div>
                   )}
-                  <button
+                  {temWishlist && (
+<button
                     type="button"
                     className={`${styles.fav}${isFav ? ` ${styles.favOn}` : ''}`}
                     onClick={() => setIsFav(v => !v)}
@@ -733,6 +736,7 @@ export default function ProductInfo14() {
                     {svg(20, <path d={HEART} />, isFav ? { fill: 'currentColor' } : {})}
                     <span>{L.favoriteLabel}</span>
                   </button>
+)}
                 </div>
                 <button type="button" className={styles.buy} data-role="pdp-buy">
                   {svg(22, BAG, { strokeWidth: 2.2 })}

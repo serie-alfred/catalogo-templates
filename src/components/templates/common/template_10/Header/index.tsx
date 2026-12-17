@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import CartSidebar10, {
   CART_10_QUANTIDADE,
 } from '@/components/templates/_shared/CartSidebar10';
@@ -80,8 +81,23 @@ const MOCK: Header10Conteudo = {
   menuTitle: 'Departamentos',
   menu: [
     { label: 'Ofertas do dia', url: '/ofertas', badge: 'HOJE' },
-    { label: 'Celulares', url: '/celulares' },
-    { label: 'Informática', url: '/informatica' },
+    {
+      label: 'Celulares', url: '/celulares',
+      children: [
+        { label: 'Smartphones', url: '/celulares/smartphones' },
+        { label: 'Capas e películas', url: '/celulares/capas' },
+        { label: 'Carregadores', url: '/celulares/carregadores' },
+        { label: 'Fones de ouvido', url: '/celulares/fones' },
+      ],
+    },
+    {
+      label: 'Informática', url: '/informatica',
+      children: [
+        { label: 'Notebooks', url: '/informatica/notebooks' },
+        { label: 'Monitores', url: '/informatica/monitores' },
+        { label: 'Periféricos', url: '/informatica/perifericos' },
+      ],
+    },
     { label: 'TV e Vídeo', url: '/tv-e-video' },
     { label: 'Eletrodomésticos', url: '/eletrodomesticos' },
     { label: 'Casa', url: '/casa' },
@@ -223,6 +239,7 @@ export default function Header10() {
     menu,
     viewAllLabel,
   } = useConteudoDaSecao(MOCK);
+  const temWishlist = useTemWishlist();
   const logo = logoDaSecao || logoDaLoja;
   // As sugestões da busca filtram os rótulos do menu que a seção mostra.
   const termosDoMenu = menu.map(m => m.label ?? '').filter(Boolean);
@@ -448,14 +465,16 @@ export default function Header10() {
                 `${styles.iconButton} ${styles.mob}`,
                 accountLabel || 'Minha conta'
               )}
-              <a
-                className={`${styles.iconButton} ${styles.dsk}`}
-                href={wishlistUrl || '#'}
-                aria-label={wishlistLabel || 'Favoritos'}
-                data-role="hd-wishlist"
-              >
-                {Ico.heart(26)}
-              </a>
+              {temWishlist && (
+                <a
+                  className={`${styles.iconButton} ${styles.dsk}`}
+                  href={wishlistUrl || '#'}
+                  aria-label={wishlistLabel || 'Favoritos'}
+                  data-role="hd-wishlist"
+                >
+                  {Ico.heart(26)}
+                </a>
+              )}
               <button
                 type="button"
                 className={styles.cart}
@@ -629,10 +648,12 @@ export default function Header10() {
               <ul className={styles.drawerFoot}>
                 {wishlistLabel && (
                   <li>
-                    <a className={styles.drawerLink} href={wishlistUrl || '#'}>
-                      {Ico.heart(20)}
-                      {wishlistLabel}
-                    </a>
+                    {temWishlist && (
+                      <a className={styles.drawerLink} href={wishlistUrl || '#'}>
+                        {Ico.heart(20)}
+                        {wishlistLabel}
+                      </a>
+                    )}
                   </li>
                 )}
                 {serviceLinks.map((l, i) => (

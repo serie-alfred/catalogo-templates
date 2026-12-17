@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import CartSidebar14, { CART_14_QUANTIDADE } from '@/components/templates/_shared/CartSidebar14';
 import { FONTES_14, PRODUTOS_14 } from '@/components/templates/common/template_14/Spot';
 import { useLayout } from '@/context/LayoutContext';
@@ -69,8 +70,23 @@ const MOCK: Header14Conteudo = {
     { text: 'Retire na loja em 2 h' },
   ],
   menu: [
-    { label: 'Corrida', url: '/corrida', marker: true },
-    { label: 'Treino', url: '/treino' },
+    {
+      label: 'Corrida', url: '/corrida', marker: true,
+      children: [
+        { label: 'Tênis de corrida', url: '/corrida/tenis' },
+        { label: 'Roupas', url: '/corrida/roupas' },
+        { label: 'Relógios e GPS', url: '/corrida/relogios' },
+      ],
+    },
+    {
+      label: 'Treino', url: '/treino',
+      children: [
+        { label: 'Tênis de treino', url: '/treino/tenis' },
+        { label: 'Camisetas', url: '/treino/camisetas' },
+        { label: 'Acessórios', url: '/treino/acessorios' },
+        { label: 'Equipamentos', url: '/treino/equipamentos' },
+      ],
+    },
     { label: 'Futebol', url: '/futebol' },
     { label: 'Ciclismo', url: '/ciclismo' },
     { label: 'Suplementos', url: '/suplementos' },
@@ -171,6 +187,7 @@ export default function Header14() {
     cartLabel,
     viewAllLabel,
   } = useConteudoDaSecao(MOCK);
+  const temWishlist = useTemWishlist();
   const logo = logoDaSecao || logoDaLoja;
   const brandName = marca || 'SERIE/A';
   const TERMOS_14 = menu.map(m => m.label ?? '').filter(Boolean);
@@ -385,14 +402,16 @@ export default function Header14() {
                     {Ico.search(22)}
                   </button>
                 )}
-                <a
-                  className={`${styles.icon}${gaveta ? '' : ` ${styles.dsk}`}`}
-                  href={wishlistUrl || '#'}
-                  aria-label={wishlistLabel || 'Favoritos'}
-                  data-role="hd-wishlist"
-                >
-                  {Ico.heart(22)}
-                </a>
+                {temWishlist && (
+                  <a
+                    className={`${styles.icon}${gaveta ? '' : ` ${styles.dsk}`}`}
+                    href={wishlistUrl || '#'}
+                    aria-label={wishlistLabel || 'Favoritos'}
+                    data-role="hd-wishlist"
+                  >
+                    {Ico.heart(22)}
+                  </a>
+                )}
                 {conta(Ico.user(22), `${styles.icon} ${styles.dsk}`, accountLabel || 'Entrar na minha conta')}
                 <button type="button" className={styles.cart} onClick={() => setCartOpen(true)} aria-label={rotuloCarrinho} data-role="hd-cart">
                   {Ico.bag}

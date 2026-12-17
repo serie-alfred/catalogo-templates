@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import CartSidebar13, { CART_13_QUANTIDADE } from '@/components/templates/_shared/CartSidebar13';
 import { FONTES_13, PRODUTOS_13 } from '@/components/templates/common/template_13/Spot';
 import { useLayout } from '@/context/LayoutContext';
@@ -64,8 +65,23 @@ const MOCK: Header13Conteudo = {
   topbarItems: [{ text: 'Drop 07' }, { text: 'Frete grátis acima de R$ 299' }, { text: 'Até 6x sem juros' }, { text: 'Troca grátis' }],
   menu: [
     { label: 'Drops', url: '/drops', marker: true },
-    { label: 'Roupas', url: '/roupas' },
-    { label: 'Tênis', url: '/tenis' },
+    {
+      label: 'Roupas', url: '/roupas',
+      children: [
+        { label: 'Camisetas', url: '/roupas/camisetas' },
+        { label: 'Moletons', url: '/roupas/moletons' },
+        { label: 'Calças', url: '/roupas/calcas' },
+        { label: 'Jaquetas', url: '/roupas/jaquetas' },
+      ],
+    },
+    {
+      label: 'Tênis', url: '/tenis',
+      children: [
+        { label: 'Lifestyle', url: '/tenis/lifestyle' },
+        { label: 'Skate', url: '/tenis/skate' },
+        { label: 'Cano alto', url: '/tenis/cano-alto' },
+      ],
+    },
     { label: 'Acessórios', url: '/acessorios' },
     { label: 'Colabs', url: '/colabs' },
     { label: 'Outlet', url: '/outlet', highlight: true },
@@ -160,6 +176,7 @@ export default function Header13() {
     cartLabel,
     viewAllLabel,
   } = useConteudoDaSecao(MOCK);
+  const temWishlist = useTemWishlist();
   const logo = logoDaSecao || logoDaLoja;
   const nomeDaMarca = brandName || 'SERIE//A';
   // As sugestões da busca filtram os rótulos do menu que a seção mostra.
@@ -325,9 +342,11 @@ export default function Header13() {
                 >
                   {Ico.search}
                 </button>
-                <a className={`${styles.icon} ${styles.dsk}`} href={wishlistUrl || '#'} aria-label={wishlistLabel || 'Favoritos'} data-role="hd-wishlist">
-                  {Ico.heart(22)}
-                </a>
+                {temWishlist && (
+                  <a className={`${styles.icon} ${styles.dsk}`} href={wishlistUrl || '#'} aria-label={wishlistLabel || 'Favoritos'} data-role="hd-wishlist">
+                    {Ico.heart(22)}
+                  </a>
+                )}
                 {conta(Ico.user(22), `${styles.icon} ${styles.dsk}`, accountLabel || 'Entrar na minha conta')}
                 <button type="button" className={styles.cart} onClick={() => setCartOpen(true)} aria-label={rotuloCarrinho} data-role="hd-cart">
                   {Ico.bag}
@@ -445,10 +464,12 @@ export default function Header13() {
                   </>,
                   styles.drawerLink
                 )}
-                <a className={styles.drawerLink} href={wishlistUrl || '#'}>
-                  {Ico.heart(20)}
-                  {wishlistLabel || 'Favoritos'}
-                </a>
+                {temWishlist && (
+                  <a className={styles.drawerLink} href={wishlistUrl || '#'}>
+                    {Ico.heart(20)}
+                    {wishlistLabel || 'Favoritos'}
+                  </a>
+                )}
                 {helpLabel && helpUrl && (
                   <a className={styles.drawerLink} href={helpUrl}>
                     {Ico.help}

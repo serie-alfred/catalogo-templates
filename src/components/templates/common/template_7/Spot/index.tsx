@@ -1,4 +1,5 @@
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import { emReais, type ProdutoNormal } from '@/utils/produtos';
 
 import styles from './index.module.css';
@@ -112,6 +113,7 @@ export function ProductCard07({
   /** `mobile` = a árvore própria do card mobile da origem (`m-ps-*`, sem coração, textos compactos). */
   variant?: 'desktop' | 'mobile';
 }) {
+  const temWishlist = useTemWishlist();
   if (variant === 'mobile') {
     return (
       <div className={styles.mCard} data-role="m-ps-card" data-spot="Spot07">
@@ -184,6 +186,7 @@ export function ProductCard07({
             {produto.flag}
           </span>
         )}
+        {temWishlist && (
         <button
           type="button"
           className={styles.wish}
@@ -192,6 +195,7 @@ export function ProductCard07({
         >
           <HeartIcon />
         </button>
+        )}
       </div>
 
       <div className={styles.cardBody}>

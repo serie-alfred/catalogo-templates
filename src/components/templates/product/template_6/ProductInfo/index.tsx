@@ -6,6 +6,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
 import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 
@@ -318,6 +319,7 @@ export default function ProductInfo() {
   const [shareOpen, setShareOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const [fav, setFav] = useState(false);
+  const temWishlist = useTemWishlist();
   const mainSwiperRef = React.useRef<SwiperType | null>(null);
   const colorsSwiperRef = React.useRef<SwiperType | null>(null);
   // sem transbordo (as 3 cores em 3 por vista, no desktop) o Swiper trava — aí as
@@ -468,7 +470,8 @@ export default function ProductInfo() {
                     </span>
                   </span>
                   <span className={styles.wishActions}>
-                    <button
+                    {temWishlist && (
+<button
                       type="button"
                       className={styles.iconBtn}
                       onClick={() => setFav(f => !f)}
@@ -477,6 +480,7 @@ export default function ProductInfo() {
                     >
                       <span className={styles.heartSvg} aria-hidden="true" />
                     </button>
+)}
                     <span className={styles.shareWrap} data-role="share-wrap">
                       <button
                         type="button"

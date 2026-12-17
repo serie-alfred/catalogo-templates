@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import styles from './index.module.css';
 import { useLayout } from '@/context/LayoutContext';
 import CartSidebar01 from '@/components/templates/_shared/CartSidebar01';
@@ -272,6 +273,7 @@ const BagGlyph = ({ className }: { className?: string }) => (
 const HeaderNovo = () => {
   const { logo: logoDaLoja } = useLayout();
   const { logo: logoDaSecao, topbar, search, menu, loginLabel, accountLabel } = useConteudoDaSecao(MOCK);
+  const temWishlist = useTemWishlist();
   const topbarItems = (topbar?.messages ?? [])
     .map(m => m.text)
     .filter((t): t is string => Boolean(t));
@@ -504,9 +506,11 @@ const HeaderNovo = () => {
               <span className={styles.actionLabel}>{loginLabel}</span>
             </a>
 
-            <a href="#" className={styles.action} onClick={preventNav} aria-label="Wishlist">
-              <HeartGlyph className={styles.actionIcon} />
-            </a>
+            {temWishlist && (
+              <a href="#" className={styles.action} onClick={preventNav} aria-label="Wishlist">
+                <HeartGlyph className={styles.actionIcon} />
+              </a>
+            )}
 
             <button
               type="button"
@@ -636,9 +640,11 @@ const HeaderNovo = () => {
             >
               <SearchGlyph />
             </button>
-            <a href="#" className={styles.iconBtn} onClick={preventNav} aria-label="Wishlist">
-              <HeartGlyph />
-            </a>
+            {temWishlist && (
+              <a href="#" className={styles.iconBtn} onClick={preventNav} aria-label="Wishlist">
+                <HeartGlyph />
+              </a>
+            )}
             <button
               type="button"
               className={styles.iconBtn}
@@ -799,10 +805,12 @@ const HeaderNovo = () => {
               <AccountGlyph />
               {loginLabel} · {accountLabel}
             </a>
-            <a href="#" className={styles.ndFootLink} onClick={preventNav}>
-              <HeartGlyph />
-              Wishlist
-            </a>
+            {temWishlist && (
+              <a href="#" className={styles.ndFootLink} onClick={preventNav}>
+                <HeartGlyph />
+                Wishlist
+              </a>
+            )}
             <a href="#" className={styles.ndFootLink} onClick={preventNav}>
               <svg
                 width="16"

@@ -1,5 +1,6 @@
 'use client';
 
+import { useTemWishlist, ehLinkDeWishlist } from '@/hooks/useTemWishlist';
 import React, { useState } from 'react';
 
 import styles from './index.module.css';
@@ -158,6 +159,7 @@ const Credit = () => (
 export default function Footer05() {
   const logo = useLogoDoRodape();
   const data = useConteudoDaSecao(MOCK);
+  const temWishlist = useTemWishlist();
   const [open, setOpen] = useState<string[]>([]);
   const toggle = (key: string) =>
     setOpen(prev =>
@@ -242,7 +244,7 @@ export default function Footer05() {
                   </span>
                 </button>
                 <ul className={styles.colList}>
-                  {col.links.map((link, j) => (
+                  {col.links.filter(l => temWishlist || !ehLinkDeWishlist(l)).map((link, j) => (
                     <li key={j}>
                       <a href={link.url || '#'}>{link.name}</a>
                     </li>

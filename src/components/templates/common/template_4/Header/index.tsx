@@ -1,5 +1,6 @@
 'use client';
 
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 import styles from './index.module.css';
@@ -184,6 +185,7 @@ const ArrowIcon = () => <span className={styles.arrow}>&rarr;</span>;
 export default function Header04() {
   const { logo } = useLayout();
   const data = useConteudoDaSecao(MOCK);
+  const temWishlist = useTemWishlist();
   const megaImage = data.megaImage;
 
   // ── Pre-header rotativo + fechável ──
@@ -597,7 +599,7 @@ export default function Header04() {
           <a href="#" onClick={preventNav}>
             {data.accountLabel}
           </a>{' '}
-          | Pedidos | Favoritos
+          | Pedidos{temWishlist && ' | Favoritos'}
           <div className={styles.socialLinks}>
             <a href="#" onClick={preventNav} aria-label="Instagram">
               <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true">

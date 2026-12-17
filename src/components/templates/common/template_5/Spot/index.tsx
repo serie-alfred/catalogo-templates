@@ -1,4 +1,5 @@
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import { emReais, type ProdutoNormal } from '@/utils/produtos';
 
 import styles from './index.module.css';
@@ -63,6 +64,7 @@ export default function Spot({
   badge?: string;
 }) {
   const daLoja = useProdutosDaLoja();
+  const temWishlist = useTemWishlist();
   // Item do catálogo (fora de lista): o 1º produto da loja; numa lista sem produto, o mock.
   const escolhido = produto ?? (soCard ? undefined : daLoja?.[0]);
   const base: Produto05 = escolhido ? deProduto05(escolhido) : data;
@@ -106,6 +108,7 @@ export default function Spot({
               </defs>
             </svg>
           </button>
+          {temWishlist && (
           <button type="button" className={styles.card__action} aria-label="Adicionar à lista de desejos">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
@@ -117,6 +120,7 @@ export default function Spot({
               />
             </svg>
           </button>
+          )}
         </div>
       </div>
 

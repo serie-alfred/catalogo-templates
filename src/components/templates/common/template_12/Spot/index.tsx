@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import type { ProdutoNormal } from '@/utils/produtos';
 
 import styles from './index.module.css';
@@ -131,13 +132,15 @@ export type ProductCard12Props = {
 export function ProductCard12({
   product,
   badge,
-  showWishlist = true,
+  showWishlist: showWishlistProp = true,
   showRating = true,
   buyLabel,
   soldOutLabel,
   soldOutText,
   notifyLabel,
 }: ProductCard12Props) {
+  const temWishlist = useTemWishlist();
+  const showWishlist = showWishlistProp && temWishlist;
   const [naLista, setNaLista] = useState(false);
 
   const href = '#';

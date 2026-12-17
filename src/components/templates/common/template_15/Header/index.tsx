@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import CartSidebar15, {
   CART_15_QUANTIDADE,
 } from '@/components/templates/_shared/CartSidebar15';
@@ -150,6 +151,7 @@ export default function Header15() {
     menu = [],
     viewAllLabel,
   } = useConteudoDaSecao(MOCK);
+  const temWishlist = useTemWishlist();
   const logo = logoDaSecao || logoDaLoja;
   const termosDoMenu = menu.map(m => m.label ?? '').filter(Boolean);
 
@@ -392,14 +394,16 @@ export default function Header15() {
                 `${styles.iconButton} ${styles.dsk}`,
                 accountLabel || 'Entrar na minha conta'
               )}
-              <a
-                className={`${styles.iconButton} ${styles.dsk}`}
-                href={wishlistUrl || '#'}
-                aria-label={wishlistLabel || 'Favoritos'}
-                data-role="hd-wishlist"
-              >
-                {Ico.heart(20)}
-              </a>
+              {temWishlist && (
+                <a
+                  className={`${styles.iconButton} ${styles.dsk}`}
+                  href={wishlistUrl || '#'}
+                  aria-label={wishlistLabel || 'Favoritos'}
+                  data-role="hd-wishlist"
+                >
+                  {Ico.heart(20)}
+                </a>
+              )}
               <button
                 type="button"
                 className={`${styles.iconButton} ${styles.cart}`}
@@ -534,7 +538,7 @@ export default function Header15() {
                   </>,
                   styles.drawerLink
                 )}
-                {wishlistLabel && (
+                {temWishlist && wishlistLabel && (
                   <a className={styles.drawerLink} href={wishlistUrl || '#'}>
                     {Ico.heart(19)}
                     {wishlistLabel}

@@ -1,5 +1,6 @@
 'use client';
 
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 import CartSidebar01 from '@/components/templates/_shared/CartSidebar01';
@@ -285,6 +286,7 @@ export default function Header() {
     suggestionsTitle,
     popularTitle,
   } = useConteudoDaSecao(MOCK);
+  const temWishlist = useTemWishlist();
   const logo = logoSrc || logoDaLoja;
   const topbarMessages = topbarNotices
     .map(n => n.text)
@@ -443,14 +445,16 @@ export default function Header() {
                     {searchPlaceholder}
                   </span>
                 </button>
-                <a
-                  href={wishlistUrl || '#'}
-                  className={styles.iconBtn}
-                  data-role="wishlist-btn"
-                  aria-label="Favoritos"
-                >
-                  <HeartIcon />
-                </a>
+                {temWishlist && (
+                  <a
+                    href={wishlistUrl || '#'}
+                    className={styles.iconBtn}
+                    data-role="wishlist-btn"
+                    aria-label="Favoritos"
+                  >
+                    <HeartIcon />
+                  </a>
+                )}
                 {/* ProfileChallenge na origem: sem sessão aqui, fica o ramo deslogado */}
                 <a
                   href="/api/io/login"
@@ -792,14 +796,16 @@ export default function Header() {
               <AccountIcon s={15} />
               <span>{accountLabel}</span>
             </a>
-            <a
-              href={wishlistUrl || '#'}
-              className={styles.drawerAccountRow}
-              onClick={() => setDrawerOpen(false)}
-            >
-              <HeartIcon s={15} />
-              <span>{favoritesLabel}</span>
-            </a>
+            {temWishlist && (
+              <a
+                href={wishlistUrl || '#'}
+                className={styles.drawerAccountRow}
+                onClick={() => setDrawerOpen(false)}
+              >
+                <HeartIcon s={15} />
+                <span>{favoritesLabel}</span>
+              </a>
+            )}
             <a
               href={whatsappUrl || '#'}
               className={styles.drawerAccountRow}

@@ -4,6 +4,7 @@ import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import { FONTES_10 } from '@/components/templates/common/template_10/Spot';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
 import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 import type { ProdutoNormal } from '@/utils/produtos';
@@ -412,6 +413,7 @@ export default function ProductInfo10() {
   const [allThumbs, setAllThumbs] = useState(false);
   const [plansOpen, setPlansOpen] = useState(false);
   const [isFav, setIsFav] = useState(false);
+  const temWishlist = useTemWishlist();
   const [cep, setCep] = useState(CEP_EXEMPLO);
   const railRef = useRef<HTMLDivElement>(null);
 
@@ -618,7 +620,8 @@ export default function ProductInfo10() {
                     -{discount}%
                   </span>
                 )}
-                <button
+                {temWishlist && (
+<button
                   type="button"
                   className={`${styles.fav}${isFav ? ` ${styles.favOn}` : ''}`}
                   onClick={() => setIsFav(f => !f)}
@@ -634,6 +637,7 @@ export default function ProductInfo10() {
                     isFav ? { fill: 'currentColor' } : {}
                   )}
                 </button>
+)}
                 <div className={styles.dots} aria-hidden="true">
                   {IMAGES_V.map((img, i) => (
                     <span

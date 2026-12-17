@@ -8,6 +8,7 @@ import {
   referencia11,
 } from '@/components/templates/common/template_11/Spot';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
 import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 import type { ProdutoNormal } from '@/utils/produtos';
@@ -356,6 +357,7 @@ export default function ProductInfo11() {
   const [qty, setQty] = useState(1);
   const [slide, setSlide] = useState(0);
   const [isFav, setIsFav] = useState(false);
+  const temWishlist = useTemWishlist();
   const [cep, setCep] = useState('');
   const [cepSent, setCepSent] = useState(false);
   const railRef = useRef<HTMLDivElement>(null);
@@ -751,7 +753,8 @@ export default function ProductInfo11() {
                   </div>
                 )}
                 {buyButton(styles.onlyDesktop)}
-                <button
+                {temWishlist && (
+<button
                   type="button"
                   className={`${styles.fav}${isFav ? ` ${styles.favOn}` : ''}`}
                   onClick={() => setIsFav(v => !v)}
@@ -768,6 +771,7 @@ export default function ProductInfo11() {
                     {L.mobileFavoriteLabel}
                   </span>
                 </button>
+)}
                 {showNotify && (
                   <form
                     id={`${uid}-notify`}

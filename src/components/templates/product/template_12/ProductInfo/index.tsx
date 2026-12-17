@@ -5,6 +5,7 @@ import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import styles from './index.module.css';
 import { FONTES_12 } from '@/components/templates/common/template_12/Spot';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
 import type { ProdutoNormal } from '@/utils/produtos';
 
@@ -348,6 +349,7 @@ export default function ProductInfo12() {
   const [slide, setSlide] = useState(0);
   const [openAcc, setOpenAcc] = useState<number[]>([0]);
   const [isFav, setIsFav] = useState(false);
+  const temWishlist = useTemWishlist();
   const [cep, setCep] = useState('');
   const [cepSent, setCepSent] = useState(false);
   const railRef = useRef<HTMLDivElement>(null);
@@ -494,7 +496,8 @@ export default function ProductInfo12() {
                     </div>
                   ))}
                 </div>
-                <button
+                {temWishlist && (
+<button
                   type="button"
                   className={`${styles.fav}${isFav ? ` ${styles.favOn}` : ''}`}
                   onClick={() => setIsFav(v => !v)}
@@ -508,6 +511,7 @@ export default function ProductInfo12() {
                     isFav ? { fill: 'currentColor' } : {}
                   )}
                 </button>
+)}
               </div>
               <div
                 className={styles.thumbs}

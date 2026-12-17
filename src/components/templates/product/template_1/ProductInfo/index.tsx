@@ -8,6 +8,7 @@ import 'swiper/css/thumbs';
 import 'swiper/css/free-mode';
 import 'swiper/css/pagination';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
 import styles from './index.module.css';
 
@@ -43,6 +44,7 @@ const ProductInfo = () => {
   const [selectedSize, setSelectedSize] = useState('G');
   const [selectedColor, setSelectedColor] = useState('default');
   const [isFavorited, setIsFavorited] = useState(false);
+  const temWishlist = useTemWishlist();
   const [cep, setCep] = useState('');
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null);
 
@@ -358,7 +360,8 @@ const ProductInfo = () => {
                   </div>
                   )}
 
-                  <button
+                  {temWishlist && (
+<button
                     type="button"
                     className={`${styles.favoriteButton} ${
                       isFavorited ? styles.favorited : ''
@@ -387,6 +390,7 @@ const ProductInfo = () => {
                       ? 'Adicionado aos Favoritos'
                       : 'Adicionar aos Favoritos'}
                   </button>
+)}
 
                   <div className={styles.productFormBox}>
                     <div className={styles.quantidade}>

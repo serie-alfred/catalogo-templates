@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import CartSidebar12, {
   CART_12_QUANTIDADE,
 } from '@/components/templates/_shared/CartSidebar12';
@@ -64,8 +65,23 @@ const MOCK: Header12Conteudo = {
   topbarLinkMenuLabel: 'Ver regras da amostra grátis',
   topbarLinkUrl: '/regras-amostra-gratis',
   menu: [
-    { label: 'Skincare', url: '/skincare' },
-    { label: 'Maquiagem', url: '/maquiagem' },
+    {
+      label: 'Skincare', url: '/skincare',
+      children: [
+        { label: 'Limpeza', url: '/skincare/limpeza' },
+        { label: 'Séruns', url: '/skincare/seruns' },
+        { label: 'Hidratantes', url: '/skincare/hidratantes' },
+        { label: 'Protetor solar', url: '/skincare/protetor-solar' },
+      ],
+    },
+    {
+      label: 'Maquiagem', url: '/maquiagem',
+      children: [
+        { label: 'Rosto', url: '/maquiagem/rosto' },
+        { label: 'Olhos', url: '/maquiagem/olhos' },
+        { label: 'Lábios', url: '/maquiagem/labios' },
+      ],
+    },
     { label: 'Cabelos', url: '/cabelos' },
     { label: 'Corpo e banho', url: '/corpo-e-banho' },
     { label: 'Kits', url: '/kits' },
@@ -178,6 +194,7 @@ export default function Header12() {
     cartLabel,
     viewAllLabel,
   } = useConteudoDaSecao(MOCK);
+  const temWishlist = useTemWishlist();
   const logo = logoDaSecao || logoDaLoja;
   const brandName = marca || 'SERIE//A';
   const termosDoMenu = menu.map(m => m.label ?? '').filter(Boolean);
@@ -410,14 +427,16 @@ export default function Header12() {
                 `${styles.round} ${styles.dsk}`,
                 accountLabel || 'Minha conta'
               )}
-              <a
-                className={`${styles.round} ${styles.dsk}`}
-                href={wishlistUrl || '#'}
-                aria-label={wishlistLabel || 'Favoritos'}
-                data-role="hd-wishlist"
-              >
-                {Ico.heart(20)}
-              </a>
+              {temWishlist && (
+                <a
+                  className={`${styles.round} ${styles.dsk}`}
+                  href={wishlistUrl || '#'}
+                  aria-label={wishlistLabel || 'Favoritos'}
+                  data-role="hd-wishlist"
+                >
+                  {Ico.heart(20)}
+                </a>
+              )}
               <button
                 type="button"
                 className={`${styles.round} ${styles.cart}`}
@@ -497,10 +516,12 @@ export default function Header12() {
                     </>,
                     styles.drawerLink
                   )}
-                  <a className={styles.drawerLink} href={wishlistUrl || '#'}>
-                    {Ico.heart(18)}
-                    {wishlistLabel || 'Favoritos'}
-                  </a>
+                  {temWishlist && (
+                    <a className={styles.drawerLink} href={wishlistUrl || '#'}>
+                      {Ico.heart(18)}
+                      {wishlistLabel || 'Favoritos'}
+                    </a>
+                  )}
                 </div>
                 {linkMenu && topbarLinkUrl && (
                   <a className={styles.drawerRules} href={topbarLinkUrl}>

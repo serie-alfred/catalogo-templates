@@ -3690,6 +3690,7 @@
         "newsletterNamePlaceholder",
         "newsletterEmailPlaceholder",
         "newsletterButtonLabel",
+        "newsletterSuccessMessage",
         "socialTitle",
         "socials",
         "columns",
@@ -3739,6 +3740,7 @@
         "nlPlaceholder",
         "nlPlaceholderMobile",
         "nlButtonLabel",
+        "successMessage",
         "columns",
         "paymentBrands",
         "copyright"
@@ -3920,6 +3922,7 @@
         "namePlaceholder",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl",
@@ -4407,7 +4410,6 @@
         "serviceLinks",
         "brandName",
         "searchPlaceholder",
-        "favoritesLabel",
         "favoritesUrl",
         "accountLabel",
         "cartLabel",
@@ -4449,8 +4451,7 @@
         "navItems",
         "mobileLinks",
         "searchPlaceholder",
-        "storesUrl",
-        "wishlistUrl"
+        "storesUrl"
       ],
       "Wake 2.0": [
         "topbarMessages",
@@ -4469,7 +4470,6 @@
     "Header07": {
       "Tray": [
         "accountLabel",
-        "favoritesLabel",
         "seeAllLabel",
         "logoSrc",
         "logoAlt",
@@ -4477,7 +4477,6 @@
         "searchPlaceholder",
         "mobileSearchPlaceholder",
         "accountUrl",
-        "wishlistUrl",
         "whatsappUrl",
         "navItems",
         "drawerBenefits",
@@ -5134,7 +5133,8 @@
         "placeholder",
         "placeholderMobile",
         "buttonLabel",
-        "note"
+        "note",
+        "successMessage"
       ],
       "Wake 2.0": [
         "eyebrow",
@@ -5168,7 +5168,8 @@
         "formTitle",
         "namePlaceholder",
         "emailPlaceholder",
-        "buttonLabel"
+        "buttonLabel",
+        "successMessage"
       ],
       "Wake 2.0": [
         "title",
@@ -5198,6 +5199,7 @@
         "namePlaceholder",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl"
@@ -5240,6 +5242,7 @@
         "emailLabel",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl",
@@ -5289,6 +5292,7 @@
         "emailLabel",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl"
@@ -5333,6 +5337,7 @@
         "emailLabel",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl",
@@ -5382,6 +5387,7 @@
         "emailLabel",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl"
@@ -5422,6 +5428,7 @@
         "emailLabel",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl",
@@ -5513,6 +5520,7 @@
         "emailLabel",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl"
@@ -5555,6 +5563,7 @@
         "emailLabel",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl"
@@ -5593,7 +5602,8 @@
         "image",
         "imageAlt",
         "finePrint",
-        "submitLabel"
+        "submitLabel",
+        "successMessage"
       ],
       "Wake 2.0": [
         "title",
@@ -5627,6 +5637,7 @@
         "namePlaceholder",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "dismissLabel",
         "privacyPrefix",
         "privacyLabel",
@@ -5686,6 +5697,7 @@
         "emailLabel",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl",
@@ -5749,6 +5761,7 @@
         "emailLabel",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl",
@@ -5804,6 +5817,7 @@
         "emailLabel",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl",
@@ -5859,6 +5873,7 @@
         "emailLabel",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl",
@@ -5915,6 +5930,7 @@
         "emailLabel",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl",
@@ -6035,6 +6051,7 @@
         "emailLabel",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl",
@@ -6092,6 +6109,7 @@
         "emailLabel",
         "emailPlaceholder",
         "buttonLabel",
+        "successMessage",
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl",

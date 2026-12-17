@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import CartSidebar11, {
   CART_11_QUANTIDADE,
 } from '@/components/templates/_shared/CartSidebar11';
@@ -66,8 +67,23 @@ const MOCK: Header11Conteudo = {
   brandSup: '®',
   menu: [
     { label: 'Loja', url: '/loja' },
-    { label: 'Iluminação', url: '/iluminacao' },
-    { label: 'Mobiliário', url: '/mobiliario' },
+    {
+      label: 'Iluminação', url: '/iluminacao',
+      children: [
+        { label: 'Luminárias de mesa', url: '/iluminacao/mesa' },
+        { label: 'Pendentes', url: '/iluminacao/pendentes' },
+        { label: 'Arandelas', url: '/iluminacao/arandelas' },
+      ],
+    },
+    {
+      label: 'Mobiliário', url: '/mobiliario',
+      children: [
+        { label: 'Cadeiras', url: '/mobiliario/cadeiras' },
+        { label: 'Bancos', url: '/mobiliario/bancos' },
+        { label: 'Mesas', url: '/mobiliario/mesas' },
+        { label: 'Estantes', url: '/mobiliario/estantes' },
+      ],
+    },
     { label: 'Objetos', url: '/objetos' },
     { label: 'Journal', url: '/journal' },
   ],
@@ -151,6 +167,7 @@ export default function Header11() {
     cartLabel,
     viewAllLabel,
   } = useConteudoDaSecao(MOCK);
+  const temWishlist = useTemWishlist();
   const logo = logoDaSecao || logoDaLoja;
   // As sugestões da busca filtram os rótulos do menu que a seção mostra.
   const termosDoMenu = menu.map(m => m.label ?? '').filter(Boolean);
@@ -368,7 +385,7 @@ export default function Header11() {
 
             {accountLabel &&
               conta(accountLabel, `${styles.cell} ${styles.dsk}`)}
-            {wishlistLabel && (
+            {temWishlist && wishlistLabel && (
               <a
                 className={`${styles.cell} ${styles.dsk}`}
                 href={wishlistUrl || '#'}
@@ -454,10 +471,12 @@ export default function Header11() {
                   </>,
                   styles.drawerLink
                 )}
-                <a className={styles.drawerLink} href={wishlistUrl || '#'}>
-                  {Ico.heart}
-                  {wishlistLabel || 'Favoritos'}
-                </a>
+                {temWishlist && (
+                  <a className={styles.drawerLink} href={wishlistUrl || '#'}>
+                    {Ico.heart}
+                    {wishlistLabel || 'Favoritos'}
+                  </a>
+                )}
               </div>
             </nav>
           )}

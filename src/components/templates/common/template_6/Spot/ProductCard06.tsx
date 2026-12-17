@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import type { ProdutoNormal } from '@/utils/produtos';
 
 import styles from './ProductCard06.module.css';
@@ -62,6 +63,7 @@ export function ProductCard06({ p, index }: { p: ProdutoCard06; index: number })
   const [hoverIdx, setHoverIdx] = useState(1);
   const [imgIdx, setImgIdx] = useState(0);
   const [fav, setFav] = useState(false);
+  const temWishlist = useTemWishlist();
 
   const temDesconto = !!p.precoDe && p.precoDe > p.preco;
   const flags = [p.flag || (temDesconto ? `OFF ${Math.round(((p.precoDe! - p.preco) / p.precoDe!) * 100)}%` : '')].filter(Boolean);
@@ -194,6 +196,7 @@ export function ProductCard06({ p, index }: { p: ProdutoCard06; index: number })
         </div>
       </div>
 
+      {temWishlist && (
       <button
         className={styles.wishlist}
         data-role="card-wish"
@@ -203,6 +206,7 @@ export function ProductCard06({ p, index }: { p: ProdutoCard06; index: number })
       >
         <HeartIcon />
       </button>
+      )}
     </section>
   );
 }

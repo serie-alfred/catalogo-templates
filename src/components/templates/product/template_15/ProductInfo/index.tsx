@@ -5,6 +5,7 @@ import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import styles from './index.module.css';
 import { FONTES_15 } from '@/components/templates/common/template_15/Spot';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
 import { useFichaDoProduto } from '@/hooks/useFichaDoProduto';
 import type { ProdutoNormal } from '@/utils/produtos';
@@ -308,6 +309,7 @@ export default function ProductInfo15() {
   const [cep, setCep] = useState('');
   const [cepSent, setCepSent] = useState(false);
   const [isFav, setIsFav] = useState(false);
+  const temWishlist = useTemWishlist();
   const railRef = useRef<HTMLDivElement>(null);
   const notifyRef = useRef<HTMLFormElement>(null);
   const guideCloseRef = useRef<HTMLButtonElement>(null);
@@ -413,7 +415,8 @@ export default function ProductInfo15() {
     })
     .filter(a => a.title && a.lines.length);
 
-  const favButton = (extra: string) => (
+  const favButton = (extra: string) =>
+    !temWishlist ? null : (
     <button
       type="button"
       className={`${styles.fav} ${extra}`}

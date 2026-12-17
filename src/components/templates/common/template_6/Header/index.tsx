@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
+import { useTemWishlist, ehLinkDeWishlist } from '@/hooks/useTemWishlist';
 import styles from './index.module.css';
 import { useNomeDaLoja } from '@/hooks/useNomeDaLoja';
 import { useLayout } from '@/context/LayoutContext';
@@ -382,6 +383,7 @@ export default function Header06() {
     storesUrl,
     wishlistUrl,
   } = useConteudoDaSecao(MOCK);
+  const temWishlist = useTemWishlist();
   const logo = logoSrc || logoDaLoja;
 
   // ── Top-bar slider (deslize horizontal, loop contínuo via clone) ──
@@ -716,14 +718,16 @@ export default function Header06() {
                 >
                   <PinIcon />
                 </a>
-                <a
-                  href={wishlistUrl || '#'}
-                  onClick={preventNav}
-                  className={`${styles.iconBtn} ${styles.desktopOnly}`}
-                  aria-label="Favoritos"
-                >
-                  <HeartIcon />
-                </a>
+                {temWishlist && (
+                  <a
+                    href={wishlistUrl || '#'}
+                    onClick={preventNav}
+                    className={`${styles.iconBtn} ${styles.desktopOnly}`}
+                    aria-label="Favoritos"
+                  >
+                    <HeartIcon />
+                  </a>
+                )}
                 <a
                   href="#"
                   onClick={preventNav}
@@ -940,7 +944,7 @@ export default function Header06() {
           </a>
 
           <div className={styles.mobileLinks}>
-            {mobileLinks.map((link, i) => (
+            {mobileLinks.filter(l => temWishlist || (l.icon !== 'heart' && !ehLinkDeWishlist(l))).map((link, i) => (
               <a key={i} href={link.url || '#'} onClick={preventNav}>
                 <MobileLinkIcon name={link.icon} />
                 {link.label}

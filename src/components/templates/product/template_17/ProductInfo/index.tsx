@@ -5,6 +5,7 @@ import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { FONTES_17 } from '@/components/templates/common/template_17/Spot';
 
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
 import type { ProdutoNormal } from '@/utils/produtos';
 
@@ -310,6 +311,7 @@ export default function ProductInfo17() {
   const [notifyOk, setNotifyOk] = useState(false);
   const [cep, setCep] = useState('');
   const [isFav, setIsFav] = useState(false);
+  const temWishlist = useTemWishlist();
   const railRef = useRef<HTMLDivElement>(null);
   const notifyRef = useRef<HTMLFormElement>(null);
 
@@ -678,7 +680,8 @@ export default function ProductInfo17() {
                       {svg(18, PLUS, { strokeWidth: 2 })}
                     </button>
                   </div>
-                  <button
+                  {temWishlist && (
+<button
                     type="button"
                     className={`${styles.fav}${isFav ? ` ${styles.favOn}` : ''}`}
                     onClick={() => setIsFav(f => !f)}
@@ -692,6 +695,7 @@ export default function ProductInfo17() {
                     )}
                     <span>{L.favoriteLabel}</span>
                   </button>
+)}
                 </div>
                 <button
                   type="button"

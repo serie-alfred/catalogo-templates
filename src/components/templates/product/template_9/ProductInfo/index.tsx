@@ -2,6 +2,7 @@ import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import { FONTES_09 } from '@/components/templates/common/template_9/Spot';
 import { useConteudoDaSecao } from '@/hooks/useConteudoDaSecao';
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
 import type { ProdutoNormal } from '@/utils/produtos';
 
@@ -243,6 +244,7 @@ export default function ProductInfo09() {
   const [openAcc, setOpenAcc] = useState<number[]>([0]);
   const [slide, setSlide] = useState(0);
   const [isFav, setIsFav] = useState(false);
+  const temWishlist = useTemWishlist();
   const [guideOpen, setGuideOpen] = useState(false);
   const [notifyOpen, setNotifyOpen] = useState(false);
   const [notifyOk, setNotifyOk] = useState(false);
@@ -274,7 +276,8 @@ export default function ProductInfo09() {
   const toggleAcc = (i: number) =>
     setOpenAcc(o => (o.includes(i) ? o.filter(x => x !== i) : [...o, i]));
 
-  const favButton = (extra: string) => (
+  const favButton = (extra: string) =>
+    !temWishlist ? null : (
     <button
       type="button"
       className={`${styles.fav} ${extra}`}

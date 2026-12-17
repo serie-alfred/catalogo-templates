@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { useProdutosDaLoja } from '@/hooks/useProdutosDaLoja';
+import { useTemWishlist } from '@/hooks/useTemWishlist';
 import type { ProdutoNormal } from '@/utils/produtos';
 
 import styles from './index.module.css';
@@ -43,6 +44,7 @@ export default function Spot({
   produto?: ProdutoNormal;
 }) {
   const daLoja = useProdutosDaLoja();
+  const temWishlist = useTemWishlist();
   // Item do catálogo (fora de lista): o 1º produto da loja; numa lista sem produto, o mock.
   const escolhido = produto ?? (soCard ? undefined : daLoja?.[0]);
   const p = escolhido ? deProduto02(escolhido) : null;
@@ -83,6 +85,7 @@ export default function Spot({
           </div>
 
           {/* Botão Favorito */}
+          {temWishlist && (
           <div className={styles.favoriteCard} data-id="111" data-type="card">
             <span data-role="spot-favorite">
               <svg
@@ -95,6 +98,7 @@ export default function Spot({
               </svg>
             </span>
           </div>
+          )}
         </div>
 
         {/* Conteúdo do Produto */}
