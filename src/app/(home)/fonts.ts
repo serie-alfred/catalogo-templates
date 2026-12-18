@@ -5,13 +5,14 @@ import {
   Fraunces,
   Fredoka,
   Geist,
+  Inter,
   Saira,
   Young_Serif,
 } from 'next/font/google';
 
 /*
  * As fontes do site: Bricolage Grotesque nos títulos, Instrument Sans no texto.
- * As outras oito são as dos templates, cada uma num peso só, usadas no nome
+ * As outras nove são as dos templates, cada uma num peso só, usadas no nome
  * do template no leque, no título e na arara — sem preload, porque só uma
  * aparece de cara.
  */
@@ -71,6 +72,13 @@ const varejo = Archivo({
   weight: '800',
   variable: '--f-varejo',
 });
+const esporte = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  preload: false,
+  weight: '800',
+  variable: '--f-esporte',
+});
 const editorial = Fraunces({
   subsets: ['latin'],
   display: 'swap',
@@ -90,6 +98,7 @@ export const variaveisDasFontes = [
   grade,
   varejo,
   editorial,
+  esporte,
 ]
   .map(f => f.variable)
   .join(' ');

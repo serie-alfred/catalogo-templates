@@ -51,6 +51,7 @@ const NOMES: Record<string, string> = {
   '15': 'Luxo',
   '16': 'Infantil',
   '17': 'Pet',
+  '18': 'Esporte',
 };
 
 /**
@@ -261,6 +262,25 @@ export const TEMA_DAS_FAMILIAS: Record<string, TemaDaFamilia> = {
       fontPrimary: 'Bricolage Grotesque',
       fontSecondary: 'DM Sans',
       fontTertiary: 'DM Sans',
+    },
+  },
+  '18': {
+    // Escrito à mão (17/12/2026) a partir da paleta do protótipo
+    // (a especificação da família 18): navy no texto, no fundo secundário e no rodapé; o verde do CTA no primário; o
+    // azul claro da marca no terciário; o azul de link no texto secundário.
+    colors: {
+      colorFooter: '#0f2238',
+      colorFooterText: '#ffffff',
+      colorPrimary: '#0f2238',
+      colorSecondary: '#155e95',
+      colorPrimaryBackground: '#2ad230',
+      colorSecondaryBackground: '#0f2238',
+      colorTertiaryBackground: '#4aa0d6',
+    },
+    fonts: {
+      fontPrimary: 'Inter',
+      fontSecondary: 'Montserrat',
+      fontTertiary: 'Montserrat',
     },
   },
 };
@@ -791,6 +811,26 @@ export const NIVEL1_DAS_FAMILIAS: Record<
     },
     Countdown17: {
       '--countdown-accent-text': '#0e2f38',
+    },
+  },
+  '18': {
+    Header18: {
+      '--header-badge-text': '#0f2238',
+      '--cart-button-text': '#0b2a10',
+    },
+    Spot18: {
+      '--spot-tag-bg': '#1a27c8',
+      '--spot-btn-text': '#0b2a10',
+    },
+    Newsletter18: {
+      '--newsletter-title-color': '#0f2238',
+    },
+    CategoryMain18: {
+      '--cat-main-button-text': '#0b2a10',
+      '--cat-main-badge-text': '#0f2238',
+    },
+    ProductInfo18: {
+      '--pdp-button-text': '#0b2a10',
     },
   },
 };

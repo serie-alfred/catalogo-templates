@@ -1,0 +1,148 @@
+/* Espelha organisms/Newsletter18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media (max/min-width)` → `@container`, consultando o envelope `.newsletter18Box`.
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+.newsletter18 {
+  width: 100%;
+  padding: 36px 0;
+  background-color: var(--newsletter-bg, var(--background-tertiary-color, #4aa0d6));
+  color: var(--newsletter-title-color, var(--text-tertiary-color, #0f2238));
+  font-family: var(--newsletter-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  line-height: 1.55;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.newsletter18 *,
+.newsletter18 *::before,
+.newsletter18 *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.newsletter18 :where(h2, p) {
+  margin: 0;
+}
+.newsletter18 :where(button) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 640px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.title {
+  font-family: var(--newsletter-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 48px;
+  gap: 10px;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--newsletter-input-bg, #ffffff);
+  color: var(--newsletter-input-text, var(--text-primary-color, #0f2238));
+  font-family: var(--newsletter-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  font-size: 16px;
+  font-weight: 500;
+}
+.input::placeholder {
+  color: color-mix(in srgb, var(--newsletter-input-text, var(--text-primary-color, #0f2238)) 70%, transparent);
+  opacity: 1;
+}
+.input:focus-visible {
+  outline: 3px solid var(--newsletter-button-bg, var(--background-secundary-color, #0f2238));
+  outline-offset: 2px;
+}
+
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--newsletter-button-bg, var(--background-secundary-color, #0f2238));
+  color: var(--newsletter-button-text, var(--text-color-secundary, #ffffff));
+  transition: opacity 0.15s ease;
+}
+.submit:hover {
+  opacity: 0.88;
+}
+.submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.submit:focus-visible {
+  outline: 3px solid var(--newsletter-button-bg, var(--background-secundary-color, #0f2238));
+  outline-offset: 2px;
+}
+.submit svg {
+  display: block;
+}
+
+.feedback {
+  grid-column: 1/-1;
+  font-weight: 700;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@container (max-width: 960px) {
+  .newsletter18 {
+    padding: 28px 0;
+  }
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 16px;
+  }
+  .title {
+    font-size: 21px;
+  }
+  .form {
+    grid-template-columns: minmax(0, 1fr) 48px;
+  }
+  .inputName {
+    grid-column: 1/-1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .submit {
+    transition: none;
+  }
+}
+.newsletter18Box {
+  container-type: inline-size;
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */

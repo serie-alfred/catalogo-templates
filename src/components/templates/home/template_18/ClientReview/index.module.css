@@ -1,0 +1,228 @@
+/* Espelha organisms/ClientReview18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media (max/min-width)` → `@container`, consultando o envelope `.clientReview18Box`.
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+.clientReview18 {
+  width: 100%;
+  background-color: var(--client-review-bg, #eef6fc);
+  color: var(--client-review-text, var(--text-primary-color, #0f2238));
+  font-family: var(--client-review-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.clientReview18 *,
+.clientReview18 *::before,
+.clientReview18 *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.clientReview18 :where(h2, p, ul) {
+  margin: 0;
+}
+.clientReview18 :where(ul) {
+  padding: 0;
+  list-style: none;
+}
+.clientReview18 :where(a):focus-visible {
+  outline: 3px solid var(--client-review-text, var(--text-primary-color, #0f2238));
+  outline-offset: 2px;
+}
+.clientReview18 svg {
+  display: block;
+  flex: none;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 32px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-family: var(--client-review-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: color-mix(in srgb, var(--client-review-text, var(--text-primary-color, #0f2238)) 62%, var(--client-review-bg, #eef6fc));
+}
+
+.revs {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  padding: 24px;
+  border-radius: 12px;
+  background-color: var(--client-review-score-bg, var(--background-secundary-color, #0f2238));
+  color: var(--client-review-score-text, var(--text-color-secundary, #ffffff));
+}
+.score p {
+  font-size: 13px;
+}
+.score :where(a) {
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.score :where(a):focus-visible {
+  outline-color: var(--client-review-score-text, var(--text-color-secundary, #ffffff));
+}
+
+.big {
+  font-family: var(--client-review-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+}
+.big small {
+  font-size: 22px;
+  opacity: 0.8;
+}
+
+.seal {
+  font-family: var(--client-review-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.stars,
+.scoreStars {
+  display: inline-flex;
+  gap: 1px;
+  color: #f2a100;
+}
+.stars svg,
+.scoreStars svg {
+  width: 14px;
+  height: 14px;
+}
+
+.scoreStars svg {
+  width: 18px;
+  height: 18px;
+}
+
+.starOff {
+  opacity: 0.25;
+}
+
+.rail {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 48px) / 4);
+  gap: 16px;
+  min-width: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail:focus-visible {
+  outline: 3px solid var(--client-review-text, var(--text-primary-color, #0f2238));
+  outline-offset: 2px;
+}
+
+.slide {
+  display: flex;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.slide > * {
+  flex: 1;
+}
+
+.rev {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid color-mix(in srgb, var(--client-review-text, var(--text-primary-color, #0f2238)) 14%, #ffffff);
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.nota {
+  font-family: var(--client-review-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.revTitle {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.meta {
+  color: color-mix(in srgb, var(--client-review-text, var(--text-primary-color, #0f2238)) 62%, #ffffff);
+  font-size: 12px;
+}
+
+@container (min-width: 961px) and (max-width: 1199px) {
+  .rail {
+    grid-auto-columns: calc((100% - 32px) / 3);
+  }
+}
+@container (max-width: 960px) {
+  .inner {
+    padding: 32px 16px;
+  }
+  .title {
+    font-size: 22px;
+  }
+  .revs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .score {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+  }
+  .big {
+    font-size: 36px;
+  }
+  .rail {
+    grid-auto-columns: min(78%, 320px);
+    margin: 0 -16px;
+    padding: 0 16px;
+    scroll-padding: 0 16px;
+  }
+}
+.clientReview18Box {
+  container-type: inline-size;
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */

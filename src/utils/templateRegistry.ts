@@ -379,29 +379,49 @@ import ProductDescription16 from '@/components/templates/product/template_16/Pro
 import ProductReviews16 from '@/components/templates/product/template_16/ProductReviews';
 import ProductRelated16 from '@/components/templates/product/template_16/ProductRelated';
 import Header17 from '@/components/templates/common/template_17/Header';
+import Header18 from '@/components/templates/common/template_18/Header';
 import Spot17 from '@/components/templates/common/template_17/Spot';
+import Spot18 from '@/components/templates/common/template_18/Spot';
 import Breadcrumb17 from '@/components/templates/common/template_17/Breadcrumb';
+import Breadcrumb18 from '@/components/templates/common/template_18/Breadcrumb';
 import Footer17 from '@/components/templates/common/template_17/Footer';
+import Footer18 from '@/components/templates/common/template_18/Footer';
 import PopupNews17 from '@/components/templates/home/template_17/PopupNews';
 import HelpFloat17 from '@/components/templates/home/template_17/HelpFloat';
+import HelpFloat18 from '@/components/templates/home/template_18/HelpFloat';
 import BannerMain17 from '@/components/templates/home/template_17/BannerMain';
+import BannerMain18 from '@/components/templates/home/template_18/BannerMain';
 import Ruler17 from '@/components/templates/home/template_17/Ruler';
+import Ruler18 from '@/components/templates/home/template_18/Ruler';
 import Categories17 from '@/components/templates/home/template_17/Categories';
+import Categories18 from '@/components/templates/home/template_18/Categories';
 import Showcase17 from '@/components/templates/home/template_17/Showcase';
+import Showcase18 from '@/components/templates/home/template_18/Showcase';
 import BannerGrid17 from '@/components/templates/home/template_17/BannerGrid';
+import BannerGrid18 from '@/components/templates/home/template_18/BannerGrid';
 import Countdown17 from '@/components/templates/home/template_17/Countdown';
 import ShelfBanner17 from '@/components/templates/home/template_17/ShelfBanner';
 import Editorial17 from '@/components/templates/home/template_17/Editorial';
+import Editorial18 from '@/components/templates/home/template_18/Editorial';
 import ClientReview17 from '@/components/templates/home/template_17/ClientReview';
+import ClientReview18 from '@/components/templates/home/template_18/ClientReview';
 import Brand17 from '@/components/templates/home/template_17/Brand';
 import Newsletter17 from '@/components/templates/home/template_17/Newsletter';
+import Newsletter18 from '@/components/templates/home/template_18/Newsletter';
 import CategoryTitle17 from '@/components/templates/category/template_17/CategoryTitle';
+import CategoryTitle18 from '@/components/templates/category/template_18/CategoryTitle';
 import CategoryMain17 from '@/components/templates/category/template_17/CategoryMain';
+import CategoryMain18 from '@/components/templates/category/template_18/CategoryMain';
 import CategoryDescription17 from '@/components/templates/category/template_17/CategoryDescription';
+import CategoryDescription18 from '@/components/templates/category/template_18/CategoryDescription';
 import ProductInfo17 from '@/components/templates/product/template_17/ProductInfo';
+import ProductInfo18 from '@/components/templates/product/template_18/ProductInfo';
 import ProductDescription17 from '@/components/templates/product/template_17/ProductDescription';
+import ProductDescription18 from '@/components/templates/product/template_18/ProductDescription';
 import ProductReviews17 from '@/components/templates/product/template_17/ProductReviews';
+import ProductReviews18 from '@/components/templates/product/template_18/ProductReviews';
 import ProductRelated17 from '@/components/templates/product/template_17/ProductRelated';
+import ProductRelated18 from '@/components/templates/product/template_18/ProductRelated';
 
 export const TemplateRegistry: Record<
   string,
@@ -709,27 +729,47 @@ export const TemplateRegistry: Record<
   ProductReviews16,
   ProductRelated16,
   Header17,
+  Header18,
   Spot17,
+  Spot18,
   Breadcrumb17,
+  Breadcrumb18,
   Footer17,
+  Footer18,
   PopupNews17,
   HelpFloat17,
+  HelpFloat18,
   BannerMain17,
+  BannerMain18,
   Ruler17,
+  Ruler18,
   Categories17,
+  Categories18,
   Showcase17,
+  Showcase18,
   BannerGrid17,
+  BannerGrid18,
   Countdown17,
   ShelfBanner17,
   Editorial17,
+  Editorial18,
   ClientReview17,
+  ClientReview18,
   Brand17,
   Newsletter17,
+  Newsletter18,
   CategoryTitle17,
+  CategoryTitle18,
   CategoryMain17,
+  CategoryMain18,
   CategoryDescription17,
+  CategoryDescription18,
   ProductInfo17,
+  ProductInfo18,
   ProductDescription17,
+  ProductDescription18,
   ProductReviews17,
+  ProductReviews18,
   ProductRelated17,
+  ProductRelated18,
 };

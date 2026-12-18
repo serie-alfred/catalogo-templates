@@ -1,0 +1,189 @@
+/* Espelha molecules/ProductShelf18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media (max/min-width)` → `@container`, consultando o envelope `.productShelf18Box`.
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+.productShelf18 {
+  width: 100%;
+  background-color: var(--showcase-bg, #ffffff);
+  color: var(--showcase-text, var(--text-primary-color, #0f2238));
+  font-family: var(--showcase-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.productShelf18 *,
+.productShelf18 *::before,
+.productShelf18 *::after {
+  box-sizing: border-box;
+}
+.productShelf18 :where(.head) :where(h2) {
+  margin: 0;
+}
+.productShelf18 :where(.head a) {
+  color: inherit;
+  text-decoration: none;
+}
+.productShelf18 :where(.arrow) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.productShelf18 :where(.rail) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.productShelf18 :where(.head svg) {
+  display: block;
+  flex: none;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 32px;
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.title {
+  min-width: 0;
+  color: var(--showcase-title-color, var(--text-primary-color, #0f2238));
+  font-family: var(--showcase-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.viewAll {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-right: 6px;
+  color: var(--showcase-accent, var(--text-secundary-color, #155e95));
+  font-size: 13px;
+  font-weight: 700;
+}
+.head .viewAll:hover {
+  opacity: 0.88;
+}
+.viewAll:focus-visible {
+  outline: 3px solid var(--showcase-accent, var(--text-secundary-color, #155e95));
+  outline-offset: 2px;
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid color-mix(in srgb, var(--showcase-text, var(--text-primary-color, #0f2238)) 16%, var(--showcase-bg, #ffffff));
+  border-radius: 50%;
+  background-color: var(--showcase-bg, #ffffff);
+  color: var(--showcase-text, var(--text-primary-color, #0f2238));
+  transition: border-color 0.15s;
+}
+.arrow:hover:not(:disabled) {
+  border-color: var(--showcase-text, var(--text-primary-color, #0f2238));
+}
+.arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.arrow:focus-visible {
+  outline: 3px solid var(--showcase-accent, var(--text-secundary-color, #155e95));
+  outline-offset: 2px;
+}
+
+.rail {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 80px) / 5);
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail:focus-visible {
+  outline: 3px solid var(--showcase-accent, var(--text-secundary-color, #155e95));
+  outline-offset: 2px;
+}
+
+.slide {
+  display: flex;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.slide > * {
+  flex: 1;
+}
+
+@container (min-width: 961px) and (max-width: 1199px) {
+  .rail {
+    grid-auto-columns: calc((100% - 40px) / 3);
+  }
+}
+@container (max-width: 960px) {
+  .inner {
+    padding: 32px 16px;
+  }
+  .title {
+    font-size: 22px;
+  }
+  .arrow {
+    display: none;
+  }
+  .viewAll {
+    margin-right: 0;
+  }
+  .rail {
+    grid-auto-columns: 44%;
+    gap: 12px;
+    margin: 0 -16px;
+    padding: 0 16px 4px;
+    scroll-padding: 0 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail {
+    scroll-behavior: auto;
+  }
+  .arrow {
+    transition: none;
+  }
+}
+.productShelf18Box {
+  container-type: inline-size;
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */

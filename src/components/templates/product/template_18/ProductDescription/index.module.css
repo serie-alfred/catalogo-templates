@@ -1,0 +1,309 @@
+/* Espelha molecules/ProductDescription18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media (max/min-width)` → `@container`, consultando o envelope `.productDescription18Box`.
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+.productDescription18 {
+  width: 100%;
+  background-color: var(--prod-desc-bg, #ffffff);
+  color: var(--prod-desc-text, var(--text-primary-color, #0f2238));
+  font-family: var(--prod-desc-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.productDescription18 *,
+.productDescription18 *::before,
+.productDescription18 *::after {
+  box-sizing: border-box;
+}
+.productDescription18 :where(h2, p, dl, dd) {
+  margin: 0;
+}
+.productDescription18 :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+.productDescription18 :where(summary, a):focus-visible {
+  outline: 3px solid var(--prod-desc-accent, var(--text-secundary-color, #155e95));
+  outline-offset: 2px;
+}
+
+.pnav {
+  position: sticky;
+  top: 150px;
+  z-index: 20;
+  border-top: 1px solid color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 16%, var(--prod-desc-bg, #ffffff));
+  border-bottom: 1px solid color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 16%, var(--prod-desc-bg, #ffffff));
+  background-color: var(--prod-desc-bg, #ffffff);
+}
+
+.pnavIn {
+  display: flex;
+  gap: 8px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pnavLink {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 56px;
+  padding: 0 16px;
+  font-family: var(--prod-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pnavLink:hover {
+  color: var(--prod-desc-accent, var(--text-secundary-color, #155e95));
+}
+
+.inner {
+  display: flex;
+  gap: 56px;
+  align-items: flex-start;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 32px 56px;
+}
+
+.texto {
+  flex: 1 1 0;
+  max-width: 780px;
+  min-width: 0;
+}
+
+.pacc {
+  border-bottom: 1px solid color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 16%, var(--prod-desc-bg, #ffffff));
+  scroll-margin-top: 220px;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  list-style: none;
+  cursor: pointer;
+}
+.summary::-webkit-details-marker {
+  display: none;
+}
+.summary svg {
+  flex: none;
+  transition: transform 0.15s;
+}
+
+.pacc[open] > .summary svg {
+  transform: rotate(180deg);
+}
+
+.accTitle {
+  font-family: var(--prod-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.accBody {
+  padding: 4px 0 24px;
+}
+
+.html {
+  line-height: 1.7;
+}
+.html :where(p) {
+  margin: 0 0 14px;
+}
+.html :where(ul, ol) {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+.html :where(a) {
+  color: var(--prod-desc-accent, var(--text-secundary-color, #155e95));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.html :where(img) {
+  max-width: 100%;
+  height: auto;
+}
+
+.note {
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  color: color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 65%, var(--prod-desc-bg, #ffffff));
+}
+
+.tbl {
+  overflow-x: auto;
+}
+.tbl table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: center;
+}
+.tbl th,
+.tbl td {
+  padding: 12px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 16%, var(--prod-desc-bg, #ffffff));
+}
+.tbl thead th {
+  background-color: var(--prod-desc-tint, #eef6fc);
+  font-family: var(--prod-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.tbl tbody th {
+  font-family: var(--prod-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-weight: 700;
+}
+
+.specs {
+  display: flex;
+  flex-direction: column;
+}
+
+.spec {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 16%, var(--prod-desc-bg, #ffffff));
+  font-size: 14px;
+}
+.spec:last-child {
+  border-bottom: 0;
+}
+.spec dt {
+  color: color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 65%, var(--prod-desc-bg, #ffffff));
+}
+.spec dd {
+  font-weight: 700;
+  text-align: right;
+}
+
+.faq {
+  display: flex;
+  flex-direction: column;
+}
+
+.faqItem {
+  border-bottom: 1px solid color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 16%, var(--prod-desc-bg, #ffffff));
+}
+.faqItem:last-child {
+  border-bottom: 0;
+}
+.faqItem[open] > .pergunta svg {
+  transform: rotate(180deg);
+}
+
+.pergunta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  font-family: var(--prod-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 15px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.pergunta::-webkit-details-marker {
+  display: none;
+}
+.pergunta svg {
+  flex: none;
+  transition: transform 0.15s;
+}
+
+.resposta {
+  padding-bottom: 16px;
+  color: color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 65%, var(--prod-desc-bg, #ffffff));
+  line-height: 1.7;
+}
+
+.imagens {
+  position: sticky;
+  top: 210px;
+  display: flex;
+  flex: 0 1 360px;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.imagens img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summary svg,
+  .pergunta svg {
+    transition: none;
+  }
+}
+@container (max-width: 960px) {
+  .pnav {
+    top: 116px;
+  }
+  .pnavIn {
+    padding: 0 8px;
+  }
+  .inner {
+    flex-direction: column;
+    gap: 24px;
+    padding: 16px 16px 40px;
+  }
+  .texto {
+    max-width: none;
+    width: 100%;
+  }
+  .accTitle {
+    font-size: 18px;
+  }
+  .pacc {
+    scroll-margin-top: 180px;
+  }
+  .imagens {
+    position: static;
+    flex: none;
+    flex-direction: row;
+    width: 100%;
+  }
+  .imagens img {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 50%;
+  }
+}
+@container (max-width: 767px) {
+  .pnav {
+    display: none;
+  }
+  .imagens {
+    flex-direction: column;
+  }
+  .imagens img {
+    width: 100%;
+  }
+}
+.productDescription18Box {
+  container-type: inline-size;
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */

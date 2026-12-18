@@ -93,6 +93,10 @@
       "description",
       "specs"
     ],
+    "ProductDescription18": [
+      "description",
+      "specs"
+    ],
     "ProductInfo03": [
       "description",
       "specs"
@@ -123,6 +127,9 @@
     ],
     "ProductInfo16": [
       "specs"
+    ],
+    "ProductInfo18": [
+      "description"
     ]
   },
   "daCategoria": {
@@ -179,6 +186,11 @@
       "description",
       "faq"
     ],
+    "CategoryDescription18": [
+      "name",
+      "description",
+      "faq"
+    ],
     "CategoryMain06": [
       "name"
     ],
@@ -213,6 +225,10 @@
       "name"
     ],
     "CategoryTitle17": [
+      "name",
+      "description"
+    ],
+    "CategoryTitle18": [
       "name",
       "description"
     ]
@@ -495,6 +511,11 @@
         "banners"
       ]
     },
+    "BannerGrid18": {
+      "Tray": [
+        "banners"
+      ]
+    },
     "BannerMain01": {
       "Tray": [
         "desktopSlides",
@@ -659,6 +680,11 @@
         "slides"
       ],
       "Nuvemshop": [
+        "slides"
+      ]
+    },
+    "BannerMain18": {
+      "Tray": [
         "slides"
       ]
     },
@@ -1311,6 +1337,14 @@
         "categories"
       ]
     },
+    "Categories18": {
+      "Tray": [
+        "title",
+        "categories",
+        "timesLabel",
+        "times"
+      ]
+    },
     "CategoryDescription06": {
       "Tray": [
         "showSeoTitle",
@@ -1505,6 +1539,18 @@
         "faqTitle",
         "readMoreLabel",
         "readLessLabel"
+      ]
+    },
+    "CategoryDescription18": {
+      "Tray": [
+        "eyebrow",
+        "aboutTitle",
+        "buttonLabel",
+        "buttonUrl",
+        "imageDesktop",
+        "imageMobile",
+        "imageAlt",
+        "faqTitle"
       ]
     },
     "CategoryMain01": {
@@ -2289,6 +2335,22 @@
         "emptySecondaryUrl"
       ]
     },
+    "CategoryMain18": {
+      "Tray": [
+        "filterLabel",
+        "clearLabel",
+        "clearAllLabel",
+        "resultsLabel",
+        "priceTitle",
+        "priceFromLabel",
+        "priceToLabel",
+        "soldOutText",
+        "emptyTitle",
+        "emptySearchTitle",
+        "emptyText",
+        "emptyPrimaryLabel"
+      ]
+    },
     "CategoryTabs06": {
       "Tray": [
         "title",
@@ -2423,6 +2485,13 @@
       ],
       "Nuvemshop": [
         "countLabel"
+      ]
+    },
+    "CategoryTitle18": {
+      "Tray": [
+        "countLabel",
+        "readMoreLabel",
+        "readLessLabel"
       ]
     },
     "CategoryTriple06": {
@@ -2614,6 +2683,18 @@
       ],
       "Nuvemshop": [
         "title",
+        "reviews"
+      ]
+    },
+    "ClientReview18": {
+      "Tray": [
+        "title",
+        "subtitle",
+        "score",
+        "summary",
+        "sealLabel",
+        "linkLabel",
+        "linkUrl",
         "reviews"
       ]
     },
@@ -3378,6 +3459,17 @@
         "helpText",
         "helpLabel",
         "helpUrl"
+      ]
+    },
+    "Editorial18": {
+      "Tray": [
+        "kicker",
+        "title",
+        "paragraphs",
+        "ctaLabel",
+        "ctaUrl",
+        "image",
+        "imageAlt"
       ]
     },
     "Footer01": {
@@ -4268,6 +4360,25 @@
         "copyright"
       ]
     },
+    "Footer18": {
+      "Tray": [
+        "logo",
+        "logoAlt",
+        "contactTitle",
+        "emailLabel",
+        "emailUrl",
+        "whatsappLabel",
+        "whatsappUrl",
+        "socials",
+        "columns",
+        "paymentTitle",
+        "payments",
+        "securityTitle",
+        "securityItems",
+        "legalTitle",
+        "copyright"
+      ]
+    },
     "Header01": {
       "Tray": [
         "logo",
@@ -4833,6 +4944,21 @@
         "viewAllLabel"
       ]
     },
+    "Header18": {
+      "Tray": [
+        "viewAllLabel",
+        "topbarItems",
+        "logo",
+        "logoAlt",
+        "brandName",
+        "menu",
+        "searchPlaceholder",
+        "accountLabel",
+        "cartLabel",
+        "freeShippingMin",
+        "pixDiscountPercent"
+      ]
+    },
     "HelpFloat06": {
       "Tray": [
         "helpLabel",
@@ -5037,6 +5163,12 @@
         "helpItems",
         "ctaLabel",
         "ctaUrl"
+      ]
+    },
+    "HelpFloat18": {
+      "Tray": [
+        "buttonLabel",
+        "url"
       ]
     },
     "HomeCarousel06": {
@@ -5593,6 +5725,17 @@
         "privacyPrefix",
         "privacyLabel",
         "privacyUrl"
+      ]
+    },
+    "Newsletter18": {
+      "Tray": [
+        "title",
+        "nameLabel",
+        "namePlaceholder",
+        "emailLabel",
+        "emailPlaceholder",
+        "buttonLabel",
+        "successMessage"
       ]
     },
     "PopupNews06": {
@@ -6335,6 +6478,22 @@
         "referenceLabel"
       ]
     },
+    "ProductDescription18": {
+      "Tray": [
+        "navLabel",
+        "descriptionTitle",
+        "sizeTitle",
+        "specsTitle",
+        "faqTitle",
+        "sizeColumns",
+        "sizeRows",
+        "sizeNote",
+        "hiddenSpecs",
+        "brandLabel",
+        "referenceLabel",
+        "faq"
+      ]
+    },
     "ProductInfo01": {
       "Tray": [
         "trustMessage"
@@ -6736,6 +6895,25 @@
         "accordions"
       ]
     },
+    "ProductInfo18": {
+      "Tray": [
+        "showSummary",
+        "ratingLabel",
+        "pills",
+        "sizeGuideLabel",
+        "sizeErrorLabel",
+        "buyLabel",
+        "soldOutButtonLabel",
+        "promises",
+        "shippingLabel",
+        "shareLabel",
+        "sizeColumns",
+        "sizeRows",
+        "sizeNote",
+        "guideContactLabel",
+        "guideContactUrl"
+      ]
+    },
     "ProductRelated07": {
       "Tray": [
         "title"
@@ -6823,6 +7001,11 @@
       ],
       "Wake 2.0": [],
       "Nuvemshop": [
+        "title"
+      ]
+    },
+    "ProductRelated18": {
+      "Tray": [
         "title"
       ]
     },
@@ -6990,6 +7173,18 @@
         "title"
       ]
     },
+    "ProductReviews18": {
+      "Tray": [
+        "title",
+        "subtitle",
+        "countLabel",
+        "verifiedLabel",
+        "emptyText",
+        "prevLabel",
+        "nextLabel",
+        "maxReviews"
+      ]
+    },
     "Ruler01": {
       "Tray": [
         "benefits"
@@ -7155,6 +7350,11 @@
         "benefits"
       ],
       "Nuvemshop": [
+        "benefits"
+      ]
+    },
+    "Ruler18": {
+      "Tray": [
         "benefits"
       ]
     },
@@ -7731,6 +7931,14 @@
       "Nuvemshop": [
         "title",
         "subtitle",
+        "viewAllLabel",
+        "viewAllUrl",
+        "tagLabel"
+      ]
+    },
+    "Showcase18": {
+      "Tray": [
+        "title",
         "viewAllLabel",
         "viewAllUrl",
         "tagLabel"

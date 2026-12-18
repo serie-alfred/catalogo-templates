@@ -1,0 +1,202 @@
+/* Espelha molecules/Categories18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media (max/min-width)` → `@container`, consultando o envelope `.categories18Box`.
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+.categories18 {
+  width: 100%;
+  background-color: var(--categories-bg, #ffffff);
+  color: var(--categories-text, var(--text-primary-color, #0f2238));
+  font-family: var(--categories-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.categories18 *,
+.categories18 *::before,
+.categories18 *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.categories18 :where(h2) {
+  margin: 0;
+}
+.categories18 :where(ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.categories18 :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+.categories18 :where(a):focus-visible {
+  outline: 3px solid var(--categories-accent, var(--text-secundary-color, #155e95));
+  outline-offset: 2px;
+}
+.categories18 img {
+  display: block;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 32px;
+}
+
+.title {
+  margin-bottom: 24px;
+  color: var(--categories-title-color, var(--text-primary-color, #0f2238));
+  font-family: var(--categories-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.cats {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cat {
+  min-width: 0;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 200/179;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--categories-text, var(--text-primary-color, #0f2238)) 6%, var(--categories-bg, #ffffff));
+  transition: transform 0.25s;
+}
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.link:hover .media {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.name {
+  font-family: var(--categories-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.times {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.kicker {
+  flex: none;
+  color: var(--categories-accent, var(--text-secundary-color, #155e95));
+  font-family: var(--categories-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid color-mix(in srgb, var(--categories-text, var(--text-primary-color, #0f2238)) 16%, var(--categories-bg, #ffffff));
+  border-radius: 999px;
+  background-color: var(--categories-bg, #ffffff);
+  color: var(--categories-text, var(--text-primary-color, #0f2238));
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color 0.15s;
+}
+.chip:hover {
+  border-color: var(--categories-text, var(--text-primary-color, #0f2238));
+}
+
+@container (max-width: 960px) {
+  .inner {
+    padding: 32px 16px;
+  }
+  .title {
+    font-size: 22px;
+  }
+  .cats {
+    display: flex;
+    gap: 12px;
+    margin: 0 -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .cats::-webkit-scrollbar {
+    display: none;
+  }
+  .cat {
+    flex: 0 0 96px;
+    scroll-snap-align: start;
+  }
+  .times {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .chips {
+    flex-wrap: nowrap;
+    margin: 0 -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chips > li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .media,
+  .chip {
+    transition: none;
+  }
+  .link:hover .media {
+    transform: none;
+  }
+}
+.categories18Box {
+  container-type: inline-size;
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */

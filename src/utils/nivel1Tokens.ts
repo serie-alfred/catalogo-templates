@@ -3,7 +3,7 @@
  *
  * Para cada valor de Nível 1 que um template completo fixa (`NIVEL1_DAS_FAMILIAS`),
  * os tokens globais que a cadeia da réplica segue (todos: a mesma var pode cair em
- * tokens diferentes em regras diferentes). 171 vars com token; 28 vão direto
+ * tokens diferentes em regras diferentes). 179 vars com token; 28 vão direto
  * ao hex (sem global a seguir) e ficam de fora.
  */
 export const TOKEN_DO_NIVEL1: Record<string, Record<string, readonly string[]>> = {
@@ -184,6 +184,14 @@ export const TOKEN_DO_NIVEL1: Record<string, Record<string, readonly string[]>> 
     '--cat-main-text': [
       '--text-primary-color',
       '--text-tertiary-color'
+    ]
+  },
+  CategoryMain18: {
+    '--cat-main-badge-text': [
+      '--text-tertiary-color'
+    ],
+    '--cat-main-button-text': [
+      '--text-color-base'
     ]
   },
   CategoryTitle13: {
@@ -398,6 +406,14 @@ export const TOKEN_DO_NIVEL1: Record<string, Record<string, readonly string[]>> 
       '--text-tertiary-color'
     ]
   },
+  Header18: {
+    '--cart-button-text': [
+      '--text-color-base'
+    ],
+    '--header-badge-text': [
+      '--text-tertiary-color'
+    ]
+  },
   HelpFloat09: {
     '--help-header-text': [
       '--text-color-base'
@@ -468,6 +484,11 @@ export const TOKEN_DO_NIVEL1: Record<string, Record<string, readonly string[]>> 
   },
   Newsletter17: {
     '--newsletter-button-text': [
+      '--text-tertiary-color'
+    ]
+  },
+  Newsletter18: {
+    '--newsletter-title-color': [
       '--text-tertiary-color'
     ]
   },
@@ -600,6 +621,11 @@ export const TOKEN_DO_NIVEL1: Record<string, Record<string, readonly string[]>> 
       '--background-primary-color',
       '--text-primary-color',
       '--text-tertiary-color'
+    ]
+  },
+  ProductInfo18: {
+    '--pdp-button-text': [
+      '--text-color-base'
     ]
   },
   ProductRelated13: {
@@ -794,6 +820,14 @@ export const TOKEN_DO_NIVEL1: Record<string, Record<string, readonly string[]>> 
   Spot17: {
     '--spot-tag-text': [
       '--text-tertiary-color'
+    ]
+  },
+  Spot18: {
+    '--spot-btn-text': [
+      '--text-color-base'
+    ],
+    '--spot-tag-bg': [
+      '--background-secundary-color'
     ]
   }
 };

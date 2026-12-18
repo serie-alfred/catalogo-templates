@@ -1,0 +1,259 @@
+/* Espelha organisms/Footer18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media (max/min-width)` → `@container`, consultando o envelope `.footer18Box`.
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+.footer18 {
+  width: 100%;
+  padding: 56px 0 28px;
+  background-color: var(--footer-bg, var(--background-footer, #0f2238));
+  color: var(--footer-text, var(--text-color-footer, #ffffff));
+  font-family: var(--footer-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.footer18 *,
+.footer18 *::before,
+.footer18 *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.footer18 :where(ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer18 :where(h2, p) {
+  margin: 0;
+}
+.footer18 :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+.footer18 :where(button) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.footer18 :where(a, button):focus-visible {
+  outline: 3px solid var(--footer-accent, var(--background-tertiary-color, #4aa0d6));
+  outline-offset: 2px;
+}
+.footer18 svg,
+.footer18 img {
+  display: block;
+  flex: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.columnTitle {
+  margin-bottom: 14px !important;
+  color: var(--footer-accent, var(--background-tertiary-color, #4aa0d6));
+  font: 700 13px var(--footer-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-bottom: 20px;
+}
+.logo img {
+  width: auto;
+  max-width: 180px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.contactLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 4px !important;
+}
+.contactLine a:hover {
+  text-decoration: underline;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px !important;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid color-mix(in srgb, var(--footer-text, var(--text-color-footer, #ffffff)) 24%, var(--footer-bg, var(--background-footer, #0f2238)));
+  border-radius: 50%;
+  transition: border-color 0.15s ease;
+}
+.social:hover {
+  border-color: var(--footer-text, var(--text-color-footer, #ffffff));
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.linkList a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: color-mix(in srgb, var(--footer-text, var(--text-color-footer, #ffffff)) 80%, var(--footer-bg, var(--background-footer, #0f2238)));
+  font-size: 13.5px;
+}
+.linkList a:hover {
+  color: var(--footer-text, var(--text-color-footer, #ffffff));
+  text-decoration: underline;
+}
+
+.pay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pay li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background-color: var(--footer-chip-bg, #ffffff);
+  color: var(--footer-chip-text, var(--footer-bg, var(--background-footer, #0f2238)));
+  font: 700 11px var(--footer-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+}
+
+.paySec li {
+  border: 1px solid color-mix(in srgb, var(--footer-text, var(--text-color-footer, #ffffff)) 24%, var(--footer-bg, var(--background-footer, #0f2238)));
+  background-color: transparent;
+  color: var(--footer-text, var(--text-color-footer, #ffffff));
+}
+
+.accordion {
+  display: none;
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1280px;
+  margin: 44px auto 0;
+  padding: 24px 32px 0;
+  border-top: 1px solid color-mix(in srgb, var(--footer-text, var(--text-color-footer, #ffffff)) 18%, var(--footer-bg, var(--background-footer, #0f2238)));
+  color: color-mix(in srgb, var(--footer-text, var(--text-color-footer, #ffffff)) 60%, var(--footer-bg, var(--background-footer, #0f2238)));
+  font-size: 12px;
+}
+
+.legalTitle {
+  margin-bottom: 6px !important;
+  color: var(--footer-text, var(--text-color-footer, #ffffff));
+  font: 700 13px var(--footer-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+}
+
+.credit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.credit:hover {
+  color: var(--footer-text, var(--text-color-footer, #ffffff));
+  text-decoration: underline;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.dsk {
+  display: block;
+}
+
+.mob {
+  display: none;
+}
+
+@container (max-width: 960px) {
+  .footer18 {
+    padding: 40px 0 24px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0 16px;
+  }
+  .contact {
+    padding-bottom: 20px;
+  }
+  .dsk {
+    display: none;
+  }
+  .column {
+    border-top: 1px solid color-mix(in srgb, var(--footer-text, var(--text-color-footer, #ffffff)) 18%, var(--footer-bg, var(--background-footer, #0f2238)));
+  }
+  .accordion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 52px;
+  }
+  .accordion .columnTitle {
+    margin: 0 !important;
+  }
+  .panel {
+    display: none;
+    padding-bottom: 16px;
+  }
+  .columnOpen .panel {
+    display: block;
+  }
+  .legal {
+    padding: 24px 16px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .social {
+    transition: none;
+  }
+}
+.footer18Box {
+  container-type: inline-size;
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */

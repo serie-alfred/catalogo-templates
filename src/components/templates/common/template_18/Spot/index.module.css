@@ -1,0 +1,377 @@
+/* Espelha molecules/ProductCard18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media (max/min-width)` → `@container`, consultando o envelope `.productCard18Box`.
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+.productCard18 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  background-color: var(--spot-bg, transparent);
+  color: var(--spot-text, var(--text-primary-color, #0f2238));
+  font-family: var(--spot-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  line-height: normal;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.productCard18 *,
+.productCard18 *::before,
+.productCard18 *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.productCard18 :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+.productCard18 :where(h3) {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.productCard18 :where(button) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.productCard18 :where(a, button):focus-visible {
+  outline: 3px solid var(--spot-quick-hover, var(--background-tertiary-color, #4aa0d6));
+  outline-offset: 2px;
+}
+.productCard18 svg {
+  display: block;
+  flex: none;
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--spot-text, var(--text-primary-color, #0f2238)) 14%, #ffffff);
+  border-radius: 12px;
+  background-color: var(--spot-media-bg, #ffffff);
+}
+
+.mediaLink {
+  display: block;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--spot-text, var(--text-primary-color, #0f2238)) 6%, #ffffff);
+}
+
+.pills {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.pill {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background-color: var(--spot-tag-bg, var(--background-secundary-color, #1a27c8));
+  color: var(--spot-tag-text, var(--text-color-secundary, #ffffff));
+  font: 700 10.5px var(--spot-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.pillWarn {
+  background-color: var(--spot-warn-bg, #ffedd5);
+  color: var(--spot-warn-text, #9a3412);
+}
+
+.pillOut {
+  background-color: var(--spot-text, var(--text-primary-color, #0f2238));
+  color: #ffffff;
+}
+
+.quick {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 10px;
+  background-color: color-mix(in srgb, var(--spot-text, var(--text-primary-color, #0f2238)) 90%, transparent);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.sizes {
+  display: flex;
+  gap: 4px;
+}
+
+.size {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: var(--spot-text, var(--text-primary-color, #0f2238));
+  font: 700 12px var(--spot-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+}
+.size:hover {
+  background-color: var(--spot-quick-hover, var(--background-tertiary-color, #4aa0d6));
+}
+
+.productCard18:hover .quick,
+.productCard18:focus-within .quick {
+  opacity: 1;
+  transform: none;
+}
+
+.productCard18:hover .img {
+  transform: scale(1.04);
+}
+
+@media (hover: none) {
+  .quick {
+    display: none;
+  }
+}
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 16px;
+  margin-top: 4px;
+  color: color-mix(in srgb, var(--spot-text, var(--text-primary-color, #0f2238)) 64%, #ffffff);
+  font-size: 12px;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 1px;
+  color: var(--spot-stars, #f2a100);
+}
+
+.name {
+  min-height: 39px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.38;
+}
+.name a:hover {
+  text-decoration: underline;
+}
+
+.priceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+}
+
+.listPrice {
+  color: color-mix(in srgb, var(--spot-text, var(--text-primary-color, #0f2238)) 64%, #ffffff);
+  font-size: 12px;
+}
+
+.price {
+  font: 700 18px var(--spot-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+}
+
+.pix {
+  color: var(--spot-pix, #0a7a2f);
+  font: 600 12px var(--spot-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+}
+
+.installment {
+  color: color-mix(in srgb, var(--spot-text, var(--text-primary-color, #0f2238)) 64%, #ffffff);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.outText {
+  color: color-mix(in srgb, var(--spot-text, var(--text-primary-color, #0f2238)) 64%, #ffffff);
+  font-size: 12px;
+}
+
+.vazio {
+  visibility: hidden;
+}
+
+.buy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: auto;
+  border-radius: 999px;
+  background-color: var(--spot-btn-bg, var(--background-primary-color, #2ad230));
+  color: var(--spot-btn-text, var(--text-color-base, #0b2a10));
+  font: 700 13px var(--spot-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  letter-spacing: 0.04em;
+  transition: background-color 0.15s ease;
+}
+.buy:hover {
+  background-color: color-mix(in srgb, var(--spot-btn-bg, var(--background-primary-color, #2ad230)) 88%, #000000);
+}
+
+.notify {
+  border: 2px solid var(--spot-text, var(--text-primary-color, #0f2238));
+  background-color: transparent;
+  color: var(--spot-text, var(--text-primary-color, #0f2238));
+}
+.notify:hover {
+  background-color: var(--spot-text, var(--text-primary-color, #0f2238));
+  color: #ffffff;
+}
+
+.soldOut .name,
+.soldOut .price,
+.soldOut .img,
+.soldOut .placeholder {
+  opacity: 0.55;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@container (max-width: 960px) {
+  .name {
+    min-height: 36px;
+    font-size: 13px;
+  }
+  .price {
+    font-size: 16px;
+  }
+  .installment {
+    font-size: 11.5px;
+  }
+  .buy {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .img,
+  .quick,
+  .buy {
+    transition: none;
+  }
+  .productCard18:hover .img {
+    transform: none;
+  }
+}
+.productCard18Box {
+  container-type: inline-size;
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */
+/* O quadro do desenho `Spot18`: o branco da família, as colunas do canvas e os rótulos de
+   estado apagados. A coluna "Hover" mostra o painel "Adicionar rápido" aberto (lá, o
+   comparador passa o mouse). */
+.spotStage {
+  width: 100%;
+  background-color: #ffffff;
+  color: #0f2238;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  line-height: normal;
+  letter-spacing: normal;
+}
+.spotGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+  box-sizing: border-box;
+  width: 1040px;
+  min-height: 640px;
+  padding: 40px;
+}
+.spotCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.spotLabel {
+  color: color-mix(in srgb, #0f2238 64%, #ffffff);
+  font-size: 13px;
+  font-weight: 700;
+}
+.spotHoverCol .quick {
+  opacity: 1;
+  transform: none;
+}
+.spotHoverCol .img {
+  transform: scale(1.04);
+}
+@container (max-width: 960px) {
+  .spotGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 375px;
+    min-height: 0;
+    padding: 24px 16px 32px;
+  }
+  .spotCol {
+    gap: 10px;
+  }
+  .spotLabel {
+    font-size: 12px;
+  }
+  .spotHoverCol {
+    display: none;
+  }
+}
+
+/* Cards lado a lado: o nome tem sempre a altura de 2 linhas e o bloco de informações estica,
+   então o botão fica no fundo do card. */
+.info {
+  flex: 1 1 auto;
+}
+.name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-height: 2.7em;
+}

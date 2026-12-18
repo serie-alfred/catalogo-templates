@@ -1,0 +1,162 @@
+/* Espelha overrides/CrossSellingShelf18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media (max/min-width)` → `@container`, consultando o envelope `.crossSellingShelf18Box`.
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+/* CrossSellingShelf da família 18 (Esporte) — a moldura da seção NATIVA de relacionados
+   (desenho de relacionados da PDP, `familia-18.md`; origem em arquivos, sem metrics.md). O
+   carrossel é o `Rail18` (components/overrides/CrossSellingShelf18) e o card, o ProductCard18.
+
+   A seção nativa renderiza `section > h2.text__title-section + [data-fs-product-shelf] >
+   carrossel`. O h2 é o título em Inter 800, à esquerda; as setas ficam à direita dele, alinhadas
+   pelo pé. Conteúdo em 1280 (o respiro de clamp(16px, 3vw, 40px) dentro); o fundo vai de borda a
+   borda.
+
+   HERDA a marca: título/texto → `--showcase-title-color`/`--showcase-text` → --text-primary-color;
+   o fundo branco é claro estrutural (Nível 1 direto ao hex); setas em filete derivado do texto.
+   Fontes em 3 níveis. Sem `font-family: inherit` no `*` (o card). */
+section.crossSellingShelf18 {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  margin: 0;
+  padding: 56px max(clamp(16px, 3vw, 40px), (100% - 1280px) / 2 + clamp(16px, 3vw, 40px)) 64px;
+  background-color: var(--showcase-bg, #ffffff);
+  color: var(--showcase-text, var(--text-primary-color, #0f2238));
+  font-family: var(--showcase-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+section.crossSellingShelf18.crossSellingShelf18.crossSellingShelf18 > h2 {
+  display: flex;
+  align-items: flex-end;
+  min-height: 44px;
+  box-sizing: border-box;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0 112px 0 0;
+  color: var(--showcase-title-color, var(--text-primary-color, #0f2238));
+  font-family: var(--showcase-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: left;
+  text-transform: none;
+}
+section.crossSellingShelf18 [data-fs-product-shelf] {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+@container (max-width: 960px) {
+  section.crossSellingShelf18 {
+    gap: 18px;
+    padding: 36px 0 32px;
+    overflow: hidden;
+  }
+  section.crossSellingShelf18.crossSellingShelf18.crossSellingShelf18 > h2 {
+    display: block;
+    min-height: 0;
+    padding: 0 16px;
+    font-size: 22px;
+    line-height: 1.15;
+  }
+}
+
+/* ── o carrossel (Rail18) ── */
+.rail18 {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.arrows {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 28px);
+  display: flex;
+  gap: 8px;
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid color-mix(in srgb, var(--showcase-text, var(--text-primary-color, #0f2238)) 16%, var(--showcase-bg, #ffffff));
+  border-radius: 50%;
+  background-color: var(--showcase-bg, #ffffff);
+  color: var(--showcase-text, var(--text-primary-color, #0f2238));
+  cursor: pointer;
+}
+.arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.arrow:focus-visible {
+  outline: 3px solid var(--text-secundary-color, #155e95);
+  outline-offset: 2px;
+}
+
+.railList {
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.railList::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  display: flex;
+  flex: 0 0 calc((100% - 80px) / 5);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.slide > * {
+  flex: 1;
+  min-width: 0;
+}
+
+@container (min-width: 961px) and (max-width: 1199px) {
+  .slide {
+    flex-basis: calc((100% - 40px) / 3);
+  }
+}
+@container (max-width: 960px) {
+  .arrows {
+    display: none;
+  }
+  .railList {
+    gap: 12px;
+    padding: 0 16px;
+    scroll-padding: 0 16px;
+  }
+  .slide {
+    flex-basis: 44%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .railList {
+    scroll-behavior: auto;
+  }
+}
+.crossSellingShelf18Box {
+  container-type: inline-size;
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */

@@ -1,0 +1,107 @@
+/* Espelha molecules/BannerGrid18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media (max/min-width)` → `@container`, consultando o envelope `.bannerGrid18Box`.
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+.bannerGrid18 {
+  width: 100%;
+  padding: 8px 0;
+  background-color: var(--banner-grid-bg, #ffffff);
+  color: var(--banner-grid-text, var(--text-primary-color, #0f2238));
+  font-family: var(--banner-grid-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.bannerGrid18 *,
+.bannerGrid18 *::before,
+.bannerGrid18 *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.bannerGrid18 :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+.bannerGrid18 :where(a):focus-visible {
+  outline: 3px solid var(--banner-grid-accent, var(--text-secundary-color, #155e95));
+  outline-offset: 2px;
+}
+.bannerGrid18 img {
+  display: block;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  list-style: none;
+}
+
+.item {
+  min-width: 0;
+}
+
+.card {
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--banner-grid-text, var(--text-primary-color, #0f2238)) 7%, var(--banner-grid-bg, #ffffff));
+}
+.art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.card:hover .art img {
+  transform: scale(1.02);
+}
+.wide .art {
+  aspect-ratio: 2/1;
+}
+
+@container (max-width: 960px) {
+  .grid {
+    display: flex;
+    gap: 12px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scroll-padding: 0 16px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+  .item {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art img {
+    transition: none;
+  }
+  .card:hover .art img {
+    transform: none;
+  }
+}
+.bannerGrid18Box {
+  container-type: inline-size;
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */

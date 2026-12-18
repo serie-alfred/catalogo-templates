@@ -1,0 +1,347 @@
+/* Espelha organisms/CartSidebar18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media (max/min-width)` → `@container`, consultando o envelope `.cartSidebar18Box`.
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+.cartSidebar18 {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  visibility: hidden;
+  pointer-events: none;
+  color: var(--cart-text, var(--text-primary-color, #0f2238));
+  font-family: var(--cart-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  line-height: normal;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.cartSidebar18 *,
+.cartSidebar18 *::before,
+.cartSidebar18 *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.cartSidebar18 :where(h2, p) {
+  margin: 0;
+  color: inherit;
+}
+.cartSidebar18 :where(ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cartSidebar18 :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+.cartSidebar18 :where(button) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.cartSidebar18 :where(a, button):focus-visible {
+  outline: 3px solid var(--cart-focus, var(--text-secundary-color, #155e95));
+  outline-offset: 2px;
+}
+.cartSidebar18 img,
+.cartSidebar18 svg {
+  display: block;
+  flex: none;
+}
+
+.open {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--cart-text, var(--text-primary-color, #0f2238)) 50%, transparent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.open .overlay {
+  opacity: 1;
+}
+
+.drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(440px, 92vw);
+  background-color: var(--cart-bg, #ffffff);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--cart-text, var(--text-primary-color, #0f2238)) 25%, transparent);
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+}
+.open .drawer {
+  transform: none;
+}
+
+/* ── Cabeça ────────────────────────────────────────────────────────────── */
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: 12px 20px;
+  border-bottom: 1px solid color-mix(in srgb, var(--cart-text, var(--text-primary-color, #0f2238)) 14%, var(--cart-bg, #ffffff));
+}
+
+.title {
+  font-family: var(--cart-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50% !important;
+  background-color: color-mix(in srgb, var(--cart-text, var(--text-primary-color, #0f2238)) 6%, var(--cart-bg, #ffffff)) !important;
+}
+
+/* ── Frete grátis ──────────────────────────────────────────────────────── */
+.ship {
+  flex: none;
+  padding: 14px 20px;
+  background-color: var(--cart-ship-bg, #eef6fc);
+  font-size: 13px;
+}
+
+.shipText {
+  margin-bottom: 8px !important;
+}
+
+.bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: #ffffff;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--cart-bar-bg, var(--background-tertiary-color, #4aa0d6));
+  transition: width 0.3s ease;
+}
+
+/* ── Itens ─────────────────────────────────────────────────────────────── */
+.list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px;
+}
+
+.line {
+  display: flex;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--cart-text, var(--text-primary-color, #0f2238)) 14%, var(--cart-bg, #ffffff));
+}
+
+.lineImage {
+  display: block;
+  flex: none;
+  width: 84px;
+  height: 84px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--cart-text, var(--text-primary-color, #0f2238)) 14%, var(--cart-bg, #ffffff));
+  border-radius: 10px;
+  background-color: color-mix(in srgb, var(--cart-text, var(--text-primary-color, #0f2238)) 6%, var(--cart-bg, #ffffff));
+}
+.lineImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lineBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lineName {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+a.lineName:hover {
+  text-decoration: underline;
+}
+
+.lineVariation {
+  color: color-mix(in srgb, var(--cart-text, var(--text-primary-color, #0f2238)) 64%, var(--cart-bg, #ffffff));
+  font-size: 13px;
+}
+
+.lineRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid color-mix(in srgb, var(--cart-text, var(--text-primary-color, #0f2238)) 14%, var(--cart-bg, #ffffff));
+  border-radius: 999px;
+}
+.qty button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 36px;
+  border-radius: 999px;
+}
+.qty button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.qtyValue {
+  min-width: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.linePrice {
+  font: 700 16px var(--cart-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+}
+
+.remove {
+  align-self: flex-start;
+  min-height: 24px;
+  color: color-mix(in srgb, var(--cart-text, var(--text-primary-color, #0f2238)) 64%, var(--cart-bg, #ffffff)) !important;
+  font-size: 12px !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── Rodapé ────────────────────────────────────────────────────────────── */
+.footer {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px 20px;
+  border-top: 1px solid color-mix(in srgb, var(--cart-text, var(--text-primary-color, #0f2238)) 14%, var(--cart-bg, #ffffff));
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.row b {
+  font-family: var(--cart-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+}
+
+.pixRow {
+  color: var(--cart-pix, #0a7a2f);
+  font-weight: 600;
+}
+
+.checkout,
+.continue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+  border-radius: 999px;
+  font: 700 15px var(--cart-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  letter-spacing: 0.04em;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.checkout {
+  background-color: var(--cart-button-bg, var(--background-primary-color, #2ad230)) !important;
+  color: var(--cart-button-text, var(--text-color-base, #0b2a10)) !important;
+}
+.checkout:hover {
+  background-color: color-mix(in srgb, var(--cart-button-bg, var(--background-primary-color, #2ad230)) 88%, #000000) !important;
+}
+
+.continue {
+  min-height: 48px;
+  border: 2px solid var(--cart-text, var(--text-primary-color, #0f2238)) !important;
+  background-color: var(--cart-bg, #ffffff) !important;
+  color: var(--cart-text, var(--text-primary-color, #0f2238)) !important;
+  font-size: 13px;
+}
+.continue:hover {
+  background-color: var(--cart-text, var(--text-primary-color, #0f2238)) !important;
+  color: var(--cart-bg, #ffffff) !important;
+}
+
+.empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 48px 20px;
+  color: color-mix(in srgb, var(--cart-text, var(--text-primary-color, #0f2238)) 64%, var(--cart-bg, #ffffff));
+  text-align: center;
+}
+.empty .continue {
+  width: auto;
+  padding: 0 24px;
+}
+
+.emptyText {
+  font-size: 15px;
+}
+
+@container (max-width: 960px) {
+  .drawer {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .drawer,
+  .bar i {
+    transition: none;
+  }
+}
+.cartSidebar18Box {
+  container-type: inline-size;
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */
+/* Envelope das `@container` da gaveta. No starter ela vai por portal para o <body> e
+   as `@media` decidem; aqui ela fica junto do header (as vars do tema vêm do wrapper
+   acima), e uma camada `position: fixed` dentro de um container-type ficaria presa a
+   ele. Por isso o próprio envelope é a camada fixa do tamanho da tela. */
+.cartSidebar18Box {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  container-type: inline-size;
+  pointer-events: none;
+}

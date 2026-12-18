@@ -1,0 +1,223 @@
+/* Espelha organisms/CategorySeoFaq18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media (max/min-width)` → `@container`, consultando o envelope `.categorySeoFaq18Box`.
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+.categorySeoFaq18 {
+  overflow-wrap: anywhere;
+  width: 100%;
+  background-color: var(--cat-desc-bg, #ffffff);
+  color: var(--cat-desc-text, var(--text-primary-color, #0f2238));
+  font-family: var(--cat-desc-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.categorySeoFaq18 *,
+.categorySeoFaq18 *::before,
+.categorySeoFaq18 *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.categorySeoFaq18 :where(h2, h3, p) {
+  margin: 0;
+}
+.categorySeoFaq18 :where(a) {
+  color: inherit;
+}
+.categorySeoFaq18 :where(summary, a, button):focus-visible {
+  outline: 3px solid var(--cat-desc-accent, var(--text-secundary-color, #155e95));
+  outline-offset: 2px;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 32px;
+}
+
+.sobre {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px;
+  align-items: center;
+}
+
+.sobreSemImagem {
+  grid-template-columns: minmax(0, 780px);
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.eyebrow {
+  font-family: var(--cat-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--cat-desc-accent, var(--text-secundary-color, #155e95));
+}
+
+.titulo {
+  font-family: var(--cat-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--cat-desc-text, var(--text-primary-color, #0f2238)) 88%, var(--cat-desc-bg, #ffffff));
+}
+.corpo :where(p, ul, ol) {
+  margin: 0;
+}
+.corpo :where(ul, ol) {
+  padding-left: 20px;
+}
+.corpo :where(a) {
+  color: var(--cat-desc-accent, var(--text-secundary-color, #155e95));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background-color: var(--cat-desc-button-bg, var(--background-secundary-color, #0f2238));
+  color: var(--cat-desc-button-text, var(--text-color-secundary, #ffffff));
+  font-family: var(--cat-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+.botao:hover {
+  opacity: 0.9;
+}
+
+.imagem {
+  display: block;
+  aspect-ratio: 1101/902;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: color-mix(in srgb, var(--cat-desc-text, var(--text-primary-color, #0f2238)) 6%, var(--cat-desc-bg, #ffffff));
+}
+.imagem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── perguntas frequentes ── */
+.faq {
+  max-width: 780px;
+}
+
+.faqTitulo {
+  margin-bottom: 8px;
+  font-family: var(--cat-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.faqItem {
+  border-bottom: 1px solid color-mix(in srgb, var(--cat-desc-text, var(--text-primary-color, #0f2238)) 16%, var(--cat-desc-bg, #ffffff));
+}
+
+.pergunta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 12px 0;
+  font-family: var(--cat-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+.pergunta::-webkit-details-marker {
+  display: none;
+}
+.pergunta svg {
+  flex: none;
+  transition: transform 0.15s;
+}
+
+.faqItem[open] > .pergunta svg {
+  transform: rotate(180deg);
+}
+
+.resposta {
+  padding-bottom: 16px;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--cat-desc-text, var(--text-primary-color, #0f2238)) 88%, var(--cat-desc-bg, #ffffff));
+}
+.resposta :where(p) {
+  margin: 0 0 12px;
+}
+
+.faqHtml {
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--cat-desc-text, var(--text-primary-color, #0f2238)) 88%, var(--cat-desc-bg, #ffffff));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botao,
+  .pergunta svg {
+    transition: none;
+  }
+}
+@container (max-width: 960px) {
+  .inner {
+    gap: 32px;
+    padding: 32px 16px;
+  }
+  .sobre {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .sobreSemImagem {
+    grid-template-columns: 1fr;
+  }
+  .imagem {
+    order: -1;
+  }
+  .titulo {
+    font-size: 26px;
+  }
+  .faqTitulo {
+    font-size: 18px;
+  }
+}
+.categorySeoFaq18Box {
+  container-type: inline-size;
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */

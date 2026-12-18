@@ -252,6 +252,7 @@ const gravadas = page => page.evaluate(() => JSON.parse(sessionStorage.getItem('
 // ── 1. a lista nas três plataformas ─────────────────────────────────────────
 // A Wake do seletor é a do Design Studio ('Wake 2.0'), com todas as famílias desde
 // `1c4a35e`; a clássica ('Wake') saiu do seletor e uma aba salva com ela abre na 2.0.
+const SEM_WAKE = ['18'];
 const NOME_DA_FAMILIA = { 9: '09 · Editorial', 10: '10 · Varejo', 17: '17 · Pet' };
 for (const plat of ['VTEX', 'Tray', 'Wake 2.0']) {
   const { page } = await aba(browser);
@@ -269,12 +270,13 @@ for (const plat of ['VTEX', 'Tray', 'Wake 2.0']) {
     `${plat}: as famílias ${fa.padStart(2, '0')} e ${fb} estão entre eles`,
     esp.includes(fa) && esp.includes(fb)
   );
+  // A 18 ainda não tem porte Wake (só Tray e VTEX, 18/12/2026): sai da comparação até ganhar.
   // Antes de `1c4a35e` a Wake 2.0 só tinha 09 a 17: a 01 (completa) prova que as
   // famílias 01–08 entraram, e a lista inteira é a mesma da VTEX.
   if (plat === 'Wake 2.0')
     r.ok(
       'Wake 2.0: as mesmas famílias completas da VTEX, inclusive a 01',
-      esp.join() === esperadas('VTEX').join() && esp.includes('1'),
+      esp.join() === esperadas('VTEX').filter(f => !SEM_WAKE.includes(f)).join() && esp.includes('1'),
       `${esp.join()} · VTEX: ${esperadas('VTEX').join()}`
     );
   const ca = lista.find(c => c.t === fa);

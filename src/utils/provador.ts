@@ -26,6 +26,18 @@ export type VisualDoTemplate = {
 };
 
 export const VISUAL_DOS_TEMPLATES: Record<string, VisualDoTemplate> = {
+  '18': {
+    nome: 'Esporte',
+    // Inter 800 é a fonte de títulos da 18 (Montserrat no texto).
+    fonte: 'var(--f-esporte)',
+    peso: 800,
+    estilo: 'normal',
+    fundo: '#0a1626',
+    acento: '#2ad230',
+    textoNoAcento: '#0b2a10',
+    amostra: '#0f2238',
+    textoNaAmostra: '#4aa0d6',
+  },
   '17': {
     nome: 'Pet',
     // Bricolage Grotesque 800 é a fonte de títulos da 17 e também a do site.

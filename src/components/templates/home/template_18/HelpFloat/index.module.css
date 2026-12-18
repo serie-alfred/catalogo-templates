@@ -1,0 +1,61 @@
+/* Espelha organisms/HelpFloatButton18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media` mantido (overlay fixo na viewport, sem envelope de container).
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+.helpFloatButton18 *,
+.helpFloatButton18 *::before,
+.helpFloatButton18 *::after {
+  box-sizing: border-box;
+}
+
+.toggle {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--help-bg, #25d366);
+  color: var(--help-text, #ffffff);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--text-primary-color, #0f2238) 25%, transparent);
+  text-decoration: none;
+  transition: bottom 0.25s ease, background-color 0.15s ease;
+}
+.toggle:hover {
+  background-color: color-mix(in srgb, var(--help-bg, #25d366) 88%, #000000);
+}
+.toggle:focus-visible {
+  outline: 3px solid var(--help-focus, var(--text-secundary-color, #155e95));
+  outline-offset: 3px;
+}
+.toggle svg {
+  display: block;
+}
+
+:global(body.has-sbar) .toggle {
+  bottom: 100px;
+}
+
+@media (max-width: 960px) {
+  .toggle {
+    right: 16px;
+    bottom: 16px;
+    width: 52px;
+    height: 52px;
+  }
+  :global(body.has-sbar) .toggle {
+    bottom: 96px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    transition: none;
+  }
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */

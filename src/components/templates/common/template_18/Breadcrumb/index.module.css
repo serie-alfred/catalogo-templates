@@ -1,0 +1,113 @@
+/* Espelha overrides/Breadcrumb18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media (max/min-width)` → `@container`, consultando o envelope `.breadcrumbSection18Box`.
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+/* Breadcrumb da família 18 (Esporte) — medidas do `.crumbs` do protótipo (sanitizado).
+   HERDA a marca: `--breadcrumb-text` → --text-primary-color (nível atual, navy); os níveis
+   anteriores e as setas são o texto a 64% com o fundo (neutro derivado, nunca cinza fixo).
+   `--breadcrumb-bg` é o branco da faixa: fundo claro estrutural, do Nível 1 direto ao hex.
+   Foco: `--breadcrumb-accent` → --text-secundary-color. Fonte: a trilha é toda em Montserrat,
+   uma cadeia só (`--breadcrumb-font` → `--font-secundary`). */
+.breadcrumbSection18 [data-fs-breadcrumb] {
+  padding: 0;
+}
+
+.breadcrumb18 {
+  width: 100%;
+  background-color: var(--breadcrumb-bg, #ffffff);
+  color: var(--breadcrumb-text, var(--text-primary-color, #0f2238));
+  font-family: var(--breadcrumb-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  line-height: normal;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.breadcrumb18 *,
+.breadcrumb18 *::before,
+.breadcrumb18 *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.breadcrumb18 :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+.breadcrumb18 :where(ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.breadcrumb18 svg {
+  display: block;
+  flex: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px 32px 0;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+  font-size: 13px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+}
+
+.sep {
+  display: flex;
+  color: color-mix(in srgb, var(--breadcrumb-text, var(--text-primary-color, #0f2238)) 64%, var(--breadcrumb-bg, #ffffff));
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: color-mix(in srgb, var(--breadcrumb-text, var(--text-primary-color, #0f2238)) 64%, var(--breadcrumb-bg, #ffffff));
+}
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.link:focus-visible {
+  outline: 3px solid var(--breadcrumb-accent, var(--text-secundary-color, #155e95));
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.current {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+@container (max-width: 960px) {
+  .nav {
+    padding: 0 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+  .list {
+    flex-wrap: nowrap;
+  }
+}
+.breadcrumbSection18Box {
+  container-type: inline-size;
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */

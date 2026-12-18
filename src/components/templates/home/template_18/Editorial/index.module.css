@@ -1,0 +1,136 @@
+/* Espelha organisms/Editorial18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media (max/min-width)` → `@container`, consultando o envelope `.editorial18Box`.
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+.editorial18 {
+  width: 100%;
+  background-color: var(--editorial-bg, #ffffff);
+  color: var(--editorial-text, var(--text-primary-color, #0f2238));
+  font-family: var(--editorial-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.editorial18 *,
+.editorial18 *::before,
+.editorial18 *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.editorial18 :where(h2, p) {
+  margin: 0;
+}
+.editorial18 :where(a) {
+  text-decoration: none;
+}
+.editorial18 :where(a):focus-visible {
+  outline: 3px solid var(--editorial-accent, var(--text-secundary-color, #155e95));
+  outline-offset: 2px;
+}
+.editorial18 img {
+  display: block;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px;
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 32px;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kicker {
+  color: var(--editorial-accent, var(--text-secundary-color, #155e95));
+  font-family: var(--editorial-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.title {
+  color: var(--editorial-title-color, var(--text-primary-color, #0f2238));
+  font-family: var(--editorial-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  color: color-mix(in srgb, var(--editorial-text, var(--text-primary-color, #0f2238)) 88%, var(--editorial-bg, #ffffff));
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background-color: var(--editorial-button-bg, var(--background-secundary-color, #0f2238));
+  color: var(--editorial-button-text, var(--text-color-secundary, #ffffff));
+  font-family: var(--editorial-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: opacity 0.15s;
+}
+.cta:hover {
+  opacity: 0.88;
+}
+.cta:focus-visible {
+  outline-color: var(--editorial-button-bg, var(--background-secundary-color, #0f2238));
+}
+
+.media {
+  width: 100%;
+  aspect-ratio: 494/508;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: color-mix(in srgb, var(--editorial-text, var(--text-primary-color, #0f2238)) 6%, var(--editorial-bg, #ffffff));
+}
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@container (max-width: 960px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 32px 16px;
+  }
+  .media {
+    order: -1;
+  }
+  .title {
+    font-size: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta {
+    transition: none;
+  }
+}
+.editorial18Box {
+  container-type: inline-size;
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */

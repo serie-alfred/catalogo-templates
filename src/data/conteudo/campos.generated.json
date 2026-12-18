@@ -82,6 +82,9 @@
     "BannerGrid17": [
       "banners"
     ],
+    "BannerGrid18": [
+      "banners"
+    ],
     "BannerMain01": [
       "desktopSlides",
       "mobileSlides"
@@ -125,6 +128,9 @@
       "slides"
     ],
     "BannerMain17": [
+      "slides"
+    ],
+    "BannerMain18": [
       "slides"
     ],
     "BannerSide01": [
@@ -328,6 +334,12 @@
       "viewAllUrl",
       "categories"
     ],
+    "Categories18": [
+      "title",
+      "categories",
+      "timesLabel",
+      "times"
+    ],
     "CategoryDescription06": [
       "showSeoTitle",
       "faqTitle",
@@ -386,6 +398,16 @@
       "faqTitle",
       "readMoreLabel",
       "readLessLabel"
+    ],
+    "CategoryDescription18": [
+      "eyebrow",
+      "aboutTitle",
+      "buttonLabel",
+      "buttonUrl",
+      "imageDesktop",
+      "imageMobile",
+      "imageAlt",
+      "faqTitle"
     ],
     "CategoryMain01": [
       "filterLabel",
@@ -656,6 +678,29 @@
       "emptySecondaryLabel",
       "emptySecondaryUrl"
     ],
+    "CategoryMain18": [
+      "pageSizes",
+      "sizeFacetKey",
+      "promoFacetKey",
+      "promoFacetValue",
+      "promoLabel",
+      "filterLabel",
+      "sortLabel",
+      "showLabel",
+      "sortLabels",
+      "clearLabel",
+      "clearAllLabel",
+      "resultsLabel",
+      "pageLabel",
+      "priceTitle",
+      "priceFromLabel",
+      "priceToLabel",
+      "soldOutText",
+      "emptyTitle",
+      "emptySearchTitle",
+      "emptyText",
+      "emptyPrimaryLabel"
+    ],
     "CategoryTabs06": [
       "title",
       "tabs"
@@ -693,6 +738,11 @@
     ],
     "CategoryTitle17": [
       "countLabel"
+    ],
+    "CategoryTitle18": [
+      "countLabel",
+      "readMoreLabel",
+      "readLessLabel"
     ],
     "CategoryTriple06": [
       "slides"
@@ -748,6 +798,16 @@
     ],
     "ClientReview17": [
       "title",
+      "reviews"
+    ],
+    "ClientReview18": [
+      "title",
+      "subtitle",
+      "score",
+      "summary",
+      "sealLabel",
+      "linkLabel",
+      "linkUrl",
       "reviews"
     ],
     "Countdown08": [
@@ -990,6 +1050,15 @@
       "helpText",
       "helpLabel",
       "helpUrl"
+    ],
+    "Editorial18": [
+      "kicker",
+      "title",
+      "paragraphs",
+      "ctaLabel",
+      "ctaUrl",
+      "image",
+      "imageAlt"
     ],
     "Footer01": [
       "institucionalTitle",
@@ -1277,6 +1346,23 @@
       "payments",
       "copyright"
     ],
+    "Footer18": [
+      "logo",
+      "logoAlt",
+      "contactTitle",
+      "emailLabel",
+      "emailUrl",
+      "whatsappLabel",
+      "whatsappUrl",
+      "socials",
+      "columns",
+      "paymentTitle",
+      "payments",
+      "securityTitle",
+      "securityItems",
+      "legalTitle",
+      "copyright"
+    ],
     "Header01": [
       "logo",
       "topbar",
@@ -1534,6 +1620,19 @@
       "cartLabel",
       "viewAllLabel"
     ],
+    "Header18": [
+      "viewAllLabel",
+      "topbarItems",
+      "logo",
+      "logoAlt",
+      "brandName",
+      "menu",
+      "searchPlaceholder",
+      "accountLabel",
+      "cartLabel",
+      "freeShippingMin",
+      "pixDiscountPercent"
+    ],
     "HelpFloat06": [
       "helpLabel",
       "helpItems"
@@ -1595,6 +1694,10 @@
       "helpItems",
       "ctaLabel",
       "ctaUrl"
+    ],
+    "HelpFloat18": [
+      "buttonLabel",
+      "url"
     ],
     "HomeCarousel06": [
       "categories"
@@ -1771,6 +1874,15 @@
       "privacyPrefix",
       "privacyLabel",
       "privacyUrl"
+    ],
+    "Newsletter18": [
+      "title",
+      "nameLabel",
+      "namePlaceholder",
+      "emailLabel",
+      "emailPlaceholder",
+      "buttonLabel",
+      "successMessage"
     ],
     "PopupNews06": [
       "title",
@@ -2037,6 +2149,20 @@
       "hiddenSpecs",
       "brandLabel",
       "referenceLabel"
+    ],
+    "ProductDescription18": [
+      "navLabel",
+      "descriptionTitle",
+      "sizeTitle",
+      "specsTitle",
+      "faqTitle",
+      "sizeColumns",
+      "sizeRows",
+      "sizeNote",
+      "hiddenSpecs",
+      "brandLabel",
+      "referenceLabel",
+      "faq"
     ],
     "ProductInfo01": [
       "trustMessage"
@@ -2311,6 +2437,35 @@
       "freeShippingLabel",
       "accordions"
     ],
+    "ProductInfo18": [
+      "showSummary",
+      "ratingLabel",
+      "pills",
+      "pixLabel",
+      "installmentPrefix",
+      "installmentNoInterestLabel",
+      "installmentInterestLabel",
+      "paymentLabel",
+      "paymentPixLabel",
+      "paymentCardLabel",
+      "colorLabel",
+      "sizeLabel",
+      "sizeGuideLabel",
+      "sizeErrorLabel",
+      "buyLabel",
+      "soldOutButtonLabel",
+      "promises",
+      "shippingLabel",
+      "cepPlaceholder",
+      "cepButtonLabel",
+      "freeShippingLabel",
+      "shareLabel",
+      "sizeColumns",
+      "sizeRows",
+      "sizeNote",
+      "guideContactLabel",
+      "guideContactUrl"
+    ],
     "ProductRelated07": [
       "title"
     ],
@@ -2339,6 +2494,9 @@
       "title"
     ],
     "ProductRelated17": [
+      "title"
+    ],
+    "ProductRelated18": [
       "title"
     ],
     "ProductReviews06": [
@@ -2506,6 +2664,26 @@
       "formSubmitLabel",
       "formSuccess"
     ],
+    "ProductReviews18": [
+      "title",
+      "subtitle",
+      "countLabel",
+      "verifiedLabel",
+      "starSingular",
+      "starPlural",
+      "writeLabel",
+      "emptyText",
+      "prevLabel",
+      "nextLabel",
+      "maxReviews",
+      "formRatingLabel",
+      "formTitleLabel",
+      "formTextLabel",
+      "formNameLabel",
+      "formSubmitLabel",
+      "formSuccess",
+      "formError"
+    ],
     "Ruler01": [
       "benefits"
     ],
@@ -2550,6 +2728,9 @@
       "benefits"
     ],
     "Ruler17": [
+      "benefits"
+    ],
+    "Ruler18": [
       "benefits"
     ],
     "ShelfBanner08": [
@@ -2721,6 +2902,12 @@
     "Showcase17": [
       "title",
       "subtitle",
+      "viewAllLabel",
+      "viewAllUrl",
+      "tagLabel"
+    ],
+    "Showcase18": [
+      "title",
       "viewAllLabel",
       "viewAllUrl",
       "tagLabel"

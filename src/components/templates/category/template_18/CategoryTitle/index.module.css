@@ -1,0 +1,175 @@
+/* Espelha organisms/CategoryTitle18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media (max/min-width)` → `@container`, consultando o envelope `.categoryTitle18Box`.
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+.categoryTitle18 {
+  width: 100%;
+  background-color: var(--cat-title-bg, #ffffff);
+  color: var(--cat-title-text, var(--text-primary-color, #0f2238));
+  font-family: var(--cat-title-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.categoryTitle18 *,
+.categoryTitle18 *::before,
+.categoryTitle18 *::after {
+  box-sizing: border-box;
+}
+.categoryTitle18 :where(h1, p) {
+  margin: 0;
+}
+.categoryTitle18 :where(ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.categoryTitle18 :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+.categoryTitle18 :where(button) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.categoryTitle18 :where(a, button):focus-visible {
+  outline: 3px solid var(--cat-title-accent, var(--text-secundary-color, #155e95));
+  outline-offset: 2px;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px 32px 0;
+}
+
+.head {
+  max-width: 780px;
+}
+
+.title {
+  font-family: var(--cat-title-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--cat-title-text, var(--text-primary-color, #0f2238));
+}
+
+.count {
+  font-family: var(--cat-title-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: color-mix(in srgb, var(--cat-title-text, var(--text-primary-color, #0f2238)) 65%, var(--cat-title-bg, #ffffff));
+}
+
+.seo {
+  display: -webkit-box;
+  margin-top: 10px;
+  overflow: hidden;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--cat-title-text, var(--text-primary-color, #0f2238)) 88%, var(--cat-title-bg, #ffffff));
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.seoOpen {
+  display: block;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+  font-family: var(--cat-title-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cat-title-accent, var(--text-secundary-color, #155e95));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chips {
+  margin-top: 8px;
+}
+
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chipItem {
+  display: flex;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid color-mix(in srgb, var(--cat-title-text, var(--text-primary-color, #0f2238)) 16%, var(--cat-title-bg, #ffffff));
+  border-radius: 999px;
+  background-color: var(--cat-title-bg, #ffffff);
+  color: var(--cat-title-text, var(--text-primary-color, #0f2238));
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+.chip:hover {
+  border-color: var(--cat-title-text, var(--text-primary-color, #0f2238));
+}
+
+.chipActive,
+.chipActive:hover {
+  border-color: var(--cat-title-chip-bg, var(--background-secundary-color, #0f2238));
+  background-color: var(--cat-title-chip-bg, var(--background-secundary-color, #0f2238));
+  color: var(--cat-title-chip-text, var(--text-color-secundary, #ffffff));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip {
+    transition: none;
+  }
+}
+@container (max-width: 960px) {
+  .inner {
+    padding: 14px 16px 0;
+  }
+  .title {
+    font-size: 30px;
+  }
+  .chipList {
+    flex-wrap: nowrap;
+    margin: 0 -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .chipList::-webkit-scrollbar {
+    display: none;
+  }
+  .chipItem {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+}
+.categoryTitle18Box {
+  container-type: inline-size;
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */

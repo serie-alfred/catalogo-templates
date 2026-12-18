@@ -1068,6 +1068,61 @@
         "required": []
       }
     },
+    "BannerGrid18": {
+      "path": "molecules/BannerGrid18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Grade de banners 18",
+        "description": "Dupla de banners da família 18 (Esporte): dois banners lado a lado com o canto arredondado, cada um quadrado ou largo (campo do CMS); a arte é a própria chamada. Trilho que rola de lado no mobile. Apresentacional — sem evento de analytics.",
+        "properties": {
+          "banners": {
+            "type": "array",
+            "title": "Banners",
+            "items": {
+              "type": "object",
+              "title": "Banner",
+              "properties": {
+                "format": {
+                  "type": "string",
+                  "title": "Formato",
+                  "enum": [
+                    "square",
+                    "wide"
+                  ],
+                  "enumNames": [
+                    "Quadrado (640 × 640)",
+                    "Largo (1280 × 640)"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "title": "Link do banner"
+                },
+                "imageDesktop": {
+                  "type": "string",
+                  "title": "Arte desktop (quadrado 640 × 640; largo 1280 × 640)",
+                  "widget": {
+                    "ui:widget": "image-uploader"
+                  }
+                },
+                "imageMobile": {
+                  "type": "string",
+                  "title": "Arte mobile (opcional)",
+                  "widget": {
+                    "ui:widget": "image-uploader"
+                  }
+                },
+                "imageAlt": {
+                  "type": "string",
+                  "title": "Texto alternativo da arte"
+                }
+              }
+            }
+          }
+        },
+        "required": []
+      }
+    },
     "BannerMain01": {
       "path": "organisms/BannerMain01",
       "schema": {
@@ -2291,6 +2346,49 @@
                 "imageMobile": {
                   "type": "string",
                   "title": "Arte mobile (750 × 640)",
+                  "widget": {
+                    "ui:widget": "image-uploader"
+                  }
+                },
+                "imageAlt": {
+                  "type": "string",
+                  "title": "Texto alternativo da arte"
+                }
+              }
+            }
+          }
+        },
+        "required": []
+      }
+    },
+    "BannerMain18": {
+      "path": "organisms/BannerMain18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Banner principal 18",
+        "description": "Banner principal da família 18 (Esporte): arte larga (1920 × 510) com o canto arredondado, arte desktop/mobile separadas e link. Aceita lista de slides e desenha só os que existem: com 1 slide não há pontos nem setas. Sem autoplay. Apresentacional — sem evento de analytics.",
+        "properties": {
+          "slides": {
+            "type": "array",
+            "title": "Banners",
+            "items": {
+              "type": "object",
+              "title": "Banner",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "title": "Link do banner"
+                },
+                "imageDesktop": {
+                  "type": "string",
+                  "title": "Arte desktop (1920 × 510)",
+                  "widget": {
+                    "ui:widget": "image-uploader"
+                  }
+                },
+                "imageMobile": {
+                  "type": "string",
+                  "title": "Arte mobile (750 × 560)",
                   "widget": {
                     "ui:widget": "image-uploader"
                   }
@@ -3982,6 +4080,72 @@
         "required": []
       }
     },
+    "Categories18": {
+      "path": "molecules/Categories18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Categorias 18",
+        "description": "'Escolha pela categoria' da família 18 (Esporte): título, cards com imagem e nome (grade de 7 no desktop, trilho no mobile) e a linha de times (rótulo + chips em pílula com contorno). Cards e chips são listas do CMS. Apresentacional — sem evento de analytics.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título"
+          },
+          "categories": {
+            "type": "array",
+            "title": "Categorias",
+            "items": {
+              "type": "object",
+              "title": "Categoria",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "title": "Nome"
+                },
+                "url": {
+                  "type": "string",
+                  "title": "Link"
+                },
+                "image": {
+                  "type": "string",
+                  "title": "Imagem (200 × 179)",
+                  "widget": {
+                    "ui:widget": "image-uploader"
+                  }
+                },
+                "imageAlt": {
+                  "type": "string",
+                  "title": "Texto alternativo da imagem"
+                }
+              }
+            }
+          },
+          "timesLabel": {
+            "type": "string",
+            "title": "Rótulo da linha de chips (ex.: TIMES; vazio esconde)"
+          },
+          "times": {
+            "type": "array",
+            "title": "Chips (times)",
+            "items": {
+              "type": "object",
+              "title": "Chip",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "title": "Texto"
+                },
+                "url": {
+                  "type": "string",
+                  "title": "Link"
+                }
+              }
+            }
+          }
+        },
+        "required": []
+      }
+    },
     "CategoryDescription06": {
       "path": "organisms/CategorySeoFaq06",
       "schema": {
@@ -4330,6 +4494,59 @@
           "readLessLabel": {
             "type": "string",
             "title": "Link 'Ler menos'"
+          }
+        },
+        "required": []
+      }
+    },
+    "CategoryDescription18": {
+      "path": "organisms/CategorySeoFaq18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Descrição da categoria 18",
+        "description": "Bloco 'Sobre' da PLP da família 18 (Esporte): chamada em caixa alta, título grande em Inter 800, parágrafos, botão escuro opcional e a imagem à direita (no mobile, antes do texto), seguido das perguntas frequentes em acordeão. O CONTEÚDO vem por categoria dos banners do Intelligent Search (getCategoryHtml): área \"one\" = texto (um <h2> inicial vira o título), área \"two\" = perguntas (<details><summary>Pergunta</summary>Resposta</details> ou <h3> + texto). Aqui só os rótulos, o botão e a imagem. Sem banner cadastrado, a seção não aparece. Analytics: view_promotion do banner \"one\".",
+        "properties": {
+          "eyebrow": {
+            "type": "string",
+            "title": "Chamada acima do título (ex.: SOBRE A CATEGORIA)",
+            "description": "Vazio esconde."
+          },
+          "aboutTitle": {
+            "type": "string",
+            "title": "Título do texto quando o HTML não traz <h2>",
+            "description": "{categoria} = nome em minúsculas; {Categoria} = como está. Ex.: Sobre {Categoria}"
+          },
+          "buttonLabel": {
+            "type": "string",
+            "title": "Botão escuro (texto)",
+            "description": "O botão só aparece com o texto e o link."
+          },
+          "buttonUrl": {
+            "type": "string",
+            "title": "Botão escuro (link)"
+          },
+          "imageDesktop": {
+            "type": "string",
+            "title": "Imagem (desktop)",
+            "description": "Vazio = sem imagem (o texto ocupa a largura toda).",
+            "widget": {
+              "ui:widget": "image-uploader"
+            }
+          },
+          "imageMobile": {
+            "type": "string",
+            "title": "Imagem (mobile)",
+            "widget": {
+              "ui:widget": "image-uploader"
+            }
+          },
+          "imageAlt": {
+            "type": "string",
+            "title": "Texto alternativo da imagem"
+          },
+          "faqTitle": {
+            "type": "string",
+            "title": "Título das perguntas (ex.: Perguntas frequentes)"
           }
         },
         "required": []
@@ -6206,6 +6423,150 @@
         "required": []
       }
     },
+    "CategoryMain18": {
+      "path": "organisms/MainCategory18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Categoria/PLP 18",
+        "description": "PLP da família 18 (Esporte): coluna de filtros sticky de 260 (acordeões: Categorias em árvore, Tamanho em grade de 3, Marcas, Faixa de preço De/Até e o toggle 'Somente promoções' quando a loja configura a faceta), barra com os filtros ativos em chips removíveis, 'Ordenar por' e 'Exibir', grade auto-fill de 210 com o card da família e paginação numerada. No mobile os filtros viram tela cheia (Ordenar em rádio, Limpar / Ver N produtos) com a barra sticky. Produtos, facetas, contagem e ordenação vêm da busca da VTEX. Analytics: view_item_list por resultado; select_item/add_to_cart no card.",
+        "properties": {
+          "pageSizes": {
+            "type": "string",
+            "title": "Opções do 'Exibir' (ex.: 24, 36, 48)",
+            "description": "Separadas por vírgula, de 1 a 50 cada. A primeira é o padrão (produtos por página). Vazio = 24.",
+            "default": "24, 36, 48"
+          },
+          "sizeFacetKey": {
+            "type": "string",
+            "title": "Chave da faceta de tamanho (ex.: size)",
+            "description": "Só se a faceta de tamanho da loja não se chamar 'tamanho'. Vazio = automática."
+          },
+          "promoFacetKey": {
+            "type": "string",
+            "title": "Chave da faceta que marca promoção (ex.: promocao)",
+            "description": "O toggle 'Somente promoções' só aparece quando a busca devolve esta faceta com o valor abaixo. Vazio = sem o toggle."
+          },
+          "promoFacetValue": {
+            "type": "string",
+            "title": "Valor da faceta de promoção (ex.: sim)"
+          },
+          "promoLabel": {
+            "type": "string",
+            "title": "Nome do toggle e do chip de promoção (ex.: Somente promoções)"
+          },
+          "filterLabel": {
+            "type": "string",
+            "title": "Botão de filtros no mobile e título da tela cheia (ex.: Filtrar e ordenar)"
+          },
+          "sortLabel": {
+            "type": "string",
+            "title": "Antes da ordenação (ex.: Ordenar por)"
+          },
+          "showLabel": {
+            "type": "string",
+            "title": "Antes do tamanho da página (ex.: Exibir)"
+          },
+          "sortLabels": {
+            "type": "object",
+            "title": "Ordenação — nome de cada opção",
+            "properties": {
+              "score_desc": {
+                "type": "string",
+                "title": "Mais relevantes",
+                "default": "Mais relevantes"
+              },
+              "release_desc": {
+                "type": "string",
+                "title": "Novidades",
+                "default": "Novidades"
+              },
+              "price_desc": {
+                "type": "string",
+                "title": "Maiores preços",
+                "default": "Maiores preços"
+              },
+              "price_asc": {
+                "type": "string",
+                "title": "Menores preços",
+                "default": "Menores preços"
+              },
+              "discount_desc": {
+                "type": "string",
+                "title": "Maiores descontos",
+                "default": "Maiores descontos"
+              },
+              "name_asc": {
+                "type": "string",
+                "title": "Alfabética de A>Z",
+                "default": "Alfabética de A>Z"
+              },
+              "name_desc": {
+                "type": "string",
+                "title": "Alfabética de Z>A",
+                "default": "Alfabética de Z>A"
+              }
+            }
+          },
+          "clearLabel": {
+            "type": "string",
+            "title": "Tela de filtros — 'Limpar'"
+          },
+          "clearAllLabel": {
+            "type": "string",
+            "title": "Chips ativos — 'Limpar tudo'"
+          },
+          "resultsLabel": {
+            "type": "string",
+            "title": "Tela de filtros — botão de resultados",
+            "description": "{total} vira a contagem. Ex.: Ver {total} produtos"
+          },
+          "pageLabel": {
+            "type": "string",
+            "title": "Paginação — texto (ex.: Página: {page} de {pages})",
+            "description": "{page} e {pages} viram números."
+          },
+          "priceTitle": {
+            "type": "string",
+            "title": "Nome do filtro de preço (ex.: Faixa de preço)",
+            "description": "Vazio = o nome da faceta que a busca devolve."
+          },
+          "priceFromLabel": {
+            "type": "string",
+            "title": "Faixa de preço — campo mínimo (ex.: De)"
+          },
+          "priceToLabel": {
+            "type": "string",
+            "title": "Faixa de preço — campo máximo (ex.: Até)"
+          },
+          "soldOutText": {
+            "type": "string",
+            "title": "Linha do card esgotado (ex.: Indisponível no momento)"
+          },
+          "emptyTitle": {
+            "type": "string",
+            "title": "Estado vazio com filtros — título"
+          },
+          "emptySearchTitle": {
+            "type": "string",
+            "title": "Estado vazio na busca — começo do título",
+            "description": "O termo buscado entra entre aspas depois dele."
+          },
+          "emptyText": {
+            "type": "string",
+            "title": "Estado vazio — texto",
+            "widget": {
+              "ui:widget": "textarea"
+            }
+          },
+          "emptyPrimaryLabel": {
+            "type": "string",
+            "title": "Estado vazio — botão que limpa os filtros",
+            "description": "Vazio = sem o botão."
+          }
+        },
+        "required": []
+      }
+    },
     "CategoryTabs06": {
       "path": "molecules/CategoryTabs06",
       "schema": {
@@ -6469,6 +6830,29 @@
           "countLabel": {
             "type": "string",
             "title": "Texto depois da contagem (ex.: produtos)"
+          }
+        },
+        "required": []
+      }
+    },
+    "CategoryTitle18": {
+      "path": "organisms/CategoryTitle18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Título da categoria 18",
+        "description": "Título da PLP da família 18 (Esporte): o nome da categoria (ou termo buscado) grande em Inter 800 com a contagem pequena ao lado, o texto SEO da categoria (seo.description) limitado a 2 linhas com 'Ler mais'/'Ler menos' e os chips de subcategoria (o facet do nível abaixo da página). Tudo do contexto real da página. Compor acima da PLP 18. Apresentacional — sem evento de analytics.",
+        "properties": {
+          "countLabel": {
+            "type": "string",
+            "title": "Texto depois da contagem (ex.: produtos)"
+          },
+          "readMoreLabel": {
+            "type": "string",
+            "title": "Link que abre o texto (ex.: Ler mais)"
+          },
+          "readLessLabel": {
+            "type": "string",
+            "title": "Link que recolhe o texto (ex.: Ler menos)"
           }
         },
         "required": []
@@ -7121,6 +7505,75 @@
                   "widget": {
                     "ui:widget": "image-uploader"
                   }
+                }
+              }
+            }
+          }
+        },
+        "required": []
+      }
+    },
+    "ClientReview18": {
+      "path": "organisms/ClientReview18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Avaliações 18",
+        "description": "Avaliações da família 18 (Esporte): cartão escuro com a nota, estrelas, 'Com base em N opiniões', o selo e o link; trilho de depoimentos em cartões brancos (estrelas, nota, título e a linha 'Opinião de … por …'). Cabeça opcional. Textos e números do CMS. Apresentacional — sem evento de analytics.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título (opcional)"
+          },
+          "subtitle": {
+            "type": "string",
+            "title": "Linha de apoio (opcional)"
+          },
+          "score": {
+            "type": "string",
+            "title": "Nota geral (ex.: 4.7; vazio esconde o cartão escuro)"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Linha sob as estrelas (ex.: Com base em 877 opiniões)"
+          },
+          "sealLabel": {
+            "type": "string",
+            "title": "Selo (ex.: Avaliações Verificadas)"
+          },
+          "linkLabel": {
+            "type": "string",
+            "title": "Link — texto (ex.: Ver todas as avaliações neste site)"
+          },
+          "linkUrl": {
+            "type": "string",
+            "title": "Link — URL"
+          },
+          "reviews": {
+            "type": "array",
+            "title": "Depoimentos",
+            "items": {
+              "type": "object",
+              "title": "Depoimento",
+              "properties": {
+                "rating": {
+                  "type": "number",
+                  "title": "Nota (1 a 5)"
+                },
+                "title": {
+                  "type": "string",
+                  "title": "Título do depoimento"
+                },
+                "date": {
+                  "type": "string",
+                  "title": "Data da opinião (ex.: 14/12/2026)"
+                },
+                "experienceDate": {
+                  "type": "string",
+                  "title": "Data da experiência de compra (opcional)"
+                },
+                "author": {
+                  "type": "string",
+                  "title": "Autor (de preferência só as iniciais)"
                 }
               }
             }
@@ -8682,6 +9135,61 @@
           "helpUrl": {
             "type": "string",
             "title": "Cartão de ajuda — URL"
+          }
+        },
+        "required": []
+      }
+    },
+    "Editorial18": {
+      "path": "organisms/Editorial18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Editorial 18",
+        "description": "'Sobre a loja' da família 18 (Esporte): kicker em azul, título grande, parágrafos, botão escuro opcional e a imagem à direita (acima do texto no mobile). Texto manual do CMS. Apresentacional — sem evento de analytics.",
+        "properties": {
+          "kicker": {
+            "type": "string",
+            "title": "Chamada acima do título (ex.: DESDE 2015)"
+          },
+          "title": {
+            "type": "string",
+            "title": "Título"
+          },
+          "paragraphs": {
+            "type": "array",
+            "title": "Parágrafos",
+            "items": {
+              "type": "object",
+              "title": "Parágrafo",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "title": "Texto",
+                  "widget": {
+                    "ui:widget": "textarea"
+                  }
+                }
+              }
+            }
+          },
+          "ctaLabel": {
+            "type": "string",
+            "title": "Botão — texto (opcional)"
+          },
+          "ctaUrl": {
+            "type": "string",
+            "title": "Botão — URL"
+          },
+          "image": {
+            "type": "string",
+            "title": "Imagem (494 × 508)",
+            "widget": {
+              "ui:widget": "image-uploader"
+            }
+          },
+          "imageAlt": {
+            "type": "string",
+            "title": "Texto alternativo da imagem"
           }
         },
         "required": []
@@ -11735,6 +12243,180 @@
         "required": []
       }
     },
+    "Footer18": {
+      "path": "organisms/Footer18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Footer 18",
+        "description": "Rodapé da família 18 (Esporte): faixa navy com a central de atendimento (e-mail, WhatsApp opcional e redes em botões redondos), colunas de links, pagamento e segurança (selos em texto), acordeão no mobile; bloco legal com o nome da loja, razão social/CNPJ/endereço e o crédito SÉRIE//A. Apresentacional.",
+        "properties": {
+          "logo": {
+            "type": "string",
+            "title": "Logo (imagem; opcional, aparece sobre o atendimento)",
+            "widget": {
+              "ui:widget": "image-uploader"
+            }
+          },
+          "logoAlt": {
+            "type": "string",
+            "title": "Texto alternativo do logo"
+          },
+          "contactTitle": {
+            "type": "string",
+            "title": "Título do atendimento"
+          },
+          "emailLabel": {
+            "type": "string",
+            "title": "E-mail (texto)"
+          },
+          "emailUrl": {
+            "type": "string",
+            "title": "E-mail (link mailto:…; vazio = texto)"
+          },
+          "whatsappLabel": {
+            "type": "string",
+            "title": "WhatsApp (texto; vazio esconde)"
+          },
+          "whatsappUrl": {
+            "type": "string",
+            "title": "WhatsApp (link https://wa.me/…)"
+          },
+          "socials": {
+            "type": "array",
+            "title": "Redes sociais",
+            "items": {
+              "type": "object",
+              "title": "Rede",
+              "properties": {
+                "network": {
+                  "type": "string",
+                  "title": "Rede",
+                  "default": "instagram",
+                  "enum": [
+                    "youtube",
+                    "instagram",
+                    "x",
+                    "linkedin",
+                    "facebook"
+                  ],
+                  "enumNames": [
+                    "YouTube",
+                    "Instagram",
+                    "X",
+                    "LinkedIn",
+                    "Facebook"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "title": "Link"
+                }
+              }
+            }
+          },
+          "columns": {
+            "type": "array",
+            "title": "Colunas de links",
+            "items": {
+              "type": "object",
+              "title": "Coluna",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "title": "Título"
+                },
+                "links": {
+                  "type": "array",
+                  "title": "Links",
+                  "items": {
+                    "type": "object",
+                    "title": "Link",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "title": "Texto"
+                      },
+                      "url": {
+                        "type": "string",
+                        "title": "URL"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "paymentTitle": {
+            "type": "string",
+            "title": "Título do pagamento"
+          },
+          "payments": {
+            "type": "array",
+            "title": "Formas de pagamento",
+            "items": {
+              "type": "object",
+              "title": "Forma de pagamento",
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "title": "Forma",
+                  "default": "visa",
+                  "enum": [
+                    "visa",
+                    "mastercard",
+                    "diners",
+                    "hipercard",
+                    "elo",
+                    "amex",
+                    "aura",
+                    "boleto",
+                    "pix"
+                  ],
+                  "enumNames": [
+                    "Visa",
+                    "Mastercard",
+                    "Diners",
+                    "Hipercard",
+                    "Elo",
+                    "Amex",
+                    "Aura",
+                    "Boleto",
+                    "Pix"
+                  ]
+                }
+              }
+            }
+          },
+          "securityTitle": {
+            "type": "string",
+            "title": "Título da segurança"
+          },
+          "securityItems": {
+            "type": "array",
+            "title": "Selos de segurança",
+            "items": {
+              "type": "object",
+              "title": "Selo",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "title": "Texto"
+                }
+              }
+            }
+          },
+          "legalTitle": {
+            "type": "string",
+            "title": "Nome da loja (linha de cima do bloco legal)"
+          },
+          "copyright": {
+            "type": "string",
+            "title": "Linha legal (razão social · CNPJ · endereço)"
+          }
+        },
+        "required": []
+      }
+    },
     "Header01": {
       "path": "organisms/Header01",
       "schema": {
@@ -14531,6 +15213,144 @@
         "required": []
       }
     },
+    "Header18": {
+      "path": "organisms/Header18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Header 18",
+        "description": "Header da família 18 (Esporte): régua navy com mensagens rotativas (setas), barra branca fixa ao rolar com logo (marca em texto SERIE//A sem imagem), busca em pílula com sugestões (evento search), Minha conta e carrinho com contador real (gaveta CartSidebar18 com barra de frete grátis); barra de departamentos com megamenu (colunas + card de destaque). Mobile: gaveta do menu com acordeões. Sem favoritos.",
+        "properties": {
+          "topbarItems": {
+            "type": "array",
+            "title": "Mensagens da régua (rotativas)",
+            "items": {
+              "type": "object",
+              "title": "Mensagem",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "title": "Texto"
+                },
+                "url": {
+                  "type": "string",
+                  "title": "Link (vazio = texto)"
+                }
+              }
+            }
+          },
+          "logo": {
+            "type": "string",
+            "title": "Logo (imagem; vazio = marca em texto)",
+            "widget": {
+              "ui:widget": "image-uploader"
+            }
+          },
+          "logoAlt": {
+            "type": "string",
+            "title": "Texto alternativo do logo"
+          },
+          "brandName": {
+            "type": "string",
+            "title": "Marca em texto (quando não há logo)"
+          },
+          "menu": {
+            "type": "array",
+            "title": "Menu de departamentos",
+            "items": {
+              "type": "object",
+              "title": "Departamento",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "title": "Rótulo"
+                },
+                "url": {
+                  "type": "string",
+                  "title": "Link"
+                },
+                "children": {
+                  "type": "array",
+                  "title": "Colunas do megamenu",
+                  "items": {
+                    "type": "object",
+                    "title": "Coluna",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "title": "Título da coluna"
+                      },
+                      "url": {
+                        "type": "string",
+                        "title": "Link do título"
+                      },
+                      "children": {
+                        "type": "array",
+                        "title": "Links da coluna",
+                        "items": {
+                          "type": "object",
+                          "title": "Link",
+                          "properties": {
+                            "label": {
+                              "type": "string",
+                              "title": "Rótulo"
+                            },
+                            "url": {
+                              "type": "string",
+                              "title": "Link"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "featureLabel": {
+                  "type": "string",
+                  "title": "Card de destaque: rótulo da pílula (vazio = nome do departamento)"
+                },
+                "featureUrl": {
+                  "type": "string",
+                  "title": "Card de destaque: link (vazio = link do departamento)"
+                },
+                "featureImage": {
+                  "type": "string",
+                  "title": "Card de destaque: imagem",
+                  "widget": {
+                    "ui:widget": "image-uploader"
+                  }
+                }
+              }
+            }
+          },
+          "searchPlaceholder": {
+            "type": "string",
+            "title": "Placeholder da busca"
+          },
+          "accountLabel": {
+            "type": "string",
+            "title": "Rótulo da conta (ex.: Minha conta)"
+          },
+          "cartLabel": {
+            "type": "string",
+            "title": "Nome do carrinho (ex.: Carrinho)"
+          },
+          "viewAllLabel": {
+            "type": "string",
+            "title": "Texto do link Ver tudo (leitores de tela, menu mobile)",
+            "default": "Ver tudo"
+          },
+          "freeShippingMin": {
+            "type": "number",
+            "title": "Frete grátis: valor mínimo em R$ (vazio ou 0 esconde a barra do carrinho)"
+          },
+          "pixDiscountPercent": {
+            "type": "number",
+            "title": "Desconto do Pix em % (config da loja; vazio ou 0 esconde a linha Pix do carrinho)"
+          }
+        },
+        "required": []
+      }
+    },
     "HelpFloat06": {
       "path": "organisms/HelpFloatButton06",
       "schema": {
@@ -15160,6 +15980,25 @@
           "ctaUrl": {
             "type": "string",
             "title": "Link do botão do pé (ex.: https://wa.me/…)"
+          }
+        },
+        "required": []
+      }
+    },
+    "HelpFloat18": {
+      "path": "organisms/HelpFloatButton18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Ajuda flutuante 18",
+        "description": "Ajuda flutuante da família 18 (Esporte): botão redondo verde do WhatsApp fixo no canto inferior direito, com o ícone branco e o link de atendimento (wa.me). Só link: sem painel, chat ao vivo ou status. Apresentacional — sem evento de analytics.",
+        "properties": {
+          "buttonLabel": {
+            "type": "string",
+            "title": "Nome do botão para leitores de tela (ex.: Atendimento pelo WhatsApp)"
+          },
+          "url": {
+            "type": "string",
+            "title": "Link do atendimento (ex.: https://wa.me/5500000000000; vazio esconde o botão)"
           }
         },
         "required": []
@@ -16079,6 +16918,49 @@
           "privacyUrl": {
             "type": "string",
             "title": "URL da política"
+          }
+        },
+        "required": []
+      }
+    },
+    "Newsletter18": {
+      "path": "organisms/Newsletter18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Newsletter 18",
+        "description": "Newsletter da família 18 (Esporte): faixa azul clara com o título, nome e e-mail em pílulas brancas (subscribeNewsletter → entidade NW), botão redondo navy com seta e confirmação inline. generate_lead no sucesso.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título"
+          },
+          "nameLabel": {
+            "type": "string",
+            "title": "Rótulo do nome (leitores de tela)"
+          },
+          "namePlaceholder": {
+            "type": "string",
+            "title": "Placeholder do nome"
+          },
+          "emailLabel": {
+            "type": "string",
+            "title": "Rótulo do e-mail (leitores de tela)"
+          },
+          "emailPlaceholder": {
+            "type": "string",
+            "title": "Placeholder do e-mail"
+          },
+          "buttonLabel": {
+            "type": "string",
+            "title": "Nome acessível do botão redondo (ex.: Enviar cadastro)"
+          },
+          "successMessage": {
+            "type": "string",
+            "title": "Mensagem de sucesso"
+          },
+          "errorMessage": {
+            "type": "string",
+            "title": "Mensagem de erro"
           }
         },
         "required": []
@@ -17603,6 +18485,120 @@
             "title": "Rótulo da referência na ficha",
             "description": "Nome da linha com a referência (SKU) do produto, na frente da ficha. Vazio = sem a linha.",
             "default": "Referência"
+          }
+        },
+        "required": []
+      }
+    },
+    "ProductDescription18": {
+      "path": "molecules/ProductDescription18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Descrição do produto 18",
+        "description": "Descrição da PDP da família 18 (Esporte): barra de âncoras sticky e acordeões abertos (Descrição, Tabela de medidas, Características, Perguntas frequentes) com as imagens da descrição numa coluna à direita (no mobile, abaixo). Descrição, tabela e características vêm do cadastro do produto (description e specs); aqui ficam os rótulos, os nomes das especificações e as perguntas. Bloco sem conteúdo não aparece; sem nenhum, a seção some.",
+        "properties": {
+          "navLabel": {
+            "type": "string",
+            "title": "Nome da barra de âncoras, para leitor de tela",
+            "default": "Seções do produto"
+          },
+          "descriptionTitle": {
+            "type": "string",
+            "title": "Título da descrição",
+            "default": "Descrição"
+          },
+          "sizeTitle": {
+            "type": "string",
+            "title": "Título da tabela de medidas",
+            "default": "Tabela de medidas"
+          },
+          "specsTitle": {
+            "type": "string",
+            "title": "Título das características",
+            "default": "Características"
+          },
+          "faqTitle": {
+            "type": "string",
+            "title": "Título das perguntas frequentes",
+            "default": "Perguntas frequentes"
+          },
+          "sizeTableSpecName": {
+            "type": "string",
+            "title": "Especificação do produto com a tabela de medidas",
+            "description": "Uma linha por tamanho: 'P | 68 cm | 50 cm'; a 1ª linha é o cabeçalho. Sem ela (e sem a tabela abaixo), o bloco some.",
+            "default": "Tabela de medidas"
+          },
+          "sizeColumns": {
+            "type": "string",
+            "title": "Colunas da tabela do CMS (ex.: ALTURA, LARGURA)",
+            "description": "Usadas só quando o produto não traz a especificação."
+          },
+          "sizeRows": {
+            "type": "array",
+            "title": "Linhas da tabela do CMS",
+            "items": {
+              "type": "object",
+              "title": "Tamanho",
+              "properties": {
+                "size": {
+                  "type": "string",
+                  "title": "Tamanho (ex.: P)"
+                },
+                "values": {
+                  "type": "string",
+                  "title": "Valores das colunas, por vírgula (ex.: 68 cm, 50 cm)"
+                }
+              }
+            }
+          },
+          "sizeNote": {
+            "type": "string",
+            "title": "Aviso sob o título da tabela",
+            "widget": {
+              "ui:widget": "textarea"
+            }
+          },
+          "imagesSpecName": {
+            "type": "string",
+            "title": "Especificação do produto com as imagens da descrição",
+            "description": "Um valor por imagem (URL ou arquivo do /arquivos). Vazio = sem a coluna de imagens.",
+            "default": "Imagens da descrição"
+          },
+          "hiddenSpecs": {
+            "type": "string",
+            "title": "Especificações a esconder das características, separadas por vírgula",
+            "description": "Ex.: as que a PDP já mostra (tabela de medidas, imagem do guia)."
+          },
+          "brandLabel": {
+            "type": "string",
+            "title": "Rótulo da marca nas características (ex.: Marca)",
+            "description": "Vazio = sem a linha."
+          },
+          "referenceLabel": {
+            "type": "string",
+            "title": "Rótulo da referência (SKU) nas características (ex.: Referência)",
+            "description": "Vazio = sem a linha."
+          },
+          "faq": {
+            "type": "array",
+            "title": "Perguntas frequentes",
+            "items": {
+              "type": "object",
+              "title": "Pergunta",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "title": "Pergunta"
+                },
+                "answer": {
+                  "type": "string",
+                  "title": "Resposta",
+                  "widget": {
+                    "ui:widget": "textarea"
+                  }
+                }
+              }
+            }
           }
         },
         "required": []
@@ -19369,6 +20365,208 @@
         "required": []
       }
     },
+    "ProductInfo18": {
+      "path": "organisms/ProductDetails18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Detalhes do produto 18",
+        "description": "PDP da família 18 (Esporte): galeria com miniaturas verticais, zoom, setas e contador; buybox sticky com nome, avaliação, resumo, preço (Pix real do plano), parcelas, 'Formas de pagamento', cor em miniaturas ('Outras opções'), tamanhos (esgotado tracejado; sem escolher mostra o erro e a fileira treme), COMPRAR AGORA, promessas, frete por CEP, compartilhar no WhatsApp, guia de tamanhos em gaveta e barra fixa de compra. Preço, parcelas, Pix, estoque e nota vêm do produto da VTEX; o -N% é derivado do preço 'de' × 'por'. Sem lista de desejos.",
+        "properties": {
+          "showSummary": {
+            "type": "boolean",
+            "title": "Mostrar o resumo (1º parágrafo da descrição do produto)",
+            "default": true
+          },
+          "ratingLabel": {
+            "type": "string",
+            "title": "Texto depois da contagem de avaliações (ex.: avaliações)",
+            "default": "avaliações"
+          },
+          "pills": {
+            "type": "array",
+            "title": "Rótulos fixos sobre a foto",
+            "description": "Empilhados antes do -N% real (derivado do preço). Ex.: PRODUTO OFICIAL.",
+            "items": {
+              "type": "object",
+              "title": "Rótulo",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "title": "Texto"
+                }
+              }
+            }
+          },
+          "pixLabel": {
+            "type": "string",
+            "title": "Texto do Pix (ex.: no pix)",
+            "default": "no pix"
+          },
+          "installmentPrefix": {
+            "type": "string",
+            "title": "Antes das parcelas (ex.: em até)",
+            "default": "em até"
+          },
+          "installmentNoInterestLabel": {
+            "type": "string",
+            "title": "Parcela sem juros (ex.: sem juros)",
+            "default": "sem juros"
+          },
+          "installmentInterestLabel": {
+            "type": "string",
+            "title": "Parcela com juros (ex.: com juros)",
+            "default": "com juros"
+          },
+          "paymentLabel": {
+            "type": "string",
+            "title": "Botão do quadro de pagamento (ex.: Formas de pagamento)",
+            "description": "Vazio = sem o botão.",
+            "default": "Formas de pagamento"
+          },
+          "paymentPixLabel": {
+            "type": "string",
+            "title": "Quadro de pagamento — linha do Pix (ex.: PIX)",
+            "default": "PIX"
+          },
+          "paymentCardLabel": {
+            "type": "string",
+            "title": "Quadro de pagamento — linha do cartão (ex.: Cartão)",
+            "default": "Cartão"
+          },
+          "colorLabel": {
+            "type": "string",
+            "title": "Título do eixo de cor (ex.: Outras opções)",
+            "description": "Vazio = o nome do eixo na loja.",
+            "default": "Outras opções"
+          },
+          "sizeLabel": {
+            "type": "string",
+            "title": "Título do eixo de tamanho (ex.: Tamanho)",
+            "default": "Tamanho"
+          },
+          "sizeGuideLabel": {
+            "type": "string",
+            "title": "Botão do guia de tamanhos",
+            "description": "Só aparece com tabela (abaixo ou na especificação do produto) ou imagem do guia.",
+            "default": "Guia de tamanhos"
+          },
+          "sizeErrorLabel": {
+            "type": "string",
+            "title": "Erro sem tamanho escolhido",
+            "default": "Selecione um tamanho para continuar"
+          },
+          "buyLabel": {
+            "type": "string",
+            "title": "Botão de compra (ex.: COMPRAR AGORA)",
+            "default": "COMPRAR AGORA"
+          },
+          "soldOutButtonLabel": {
+            "type": "string",
+            "title": "Botão quando não há estoque (ex.: ESGOTADO)",
+            "default": "ESGOTADO"
+          },
+          "promises": {
+            "type": "array",
+            "title": "Promessas da loja (3 linhas; a 1ª em destaque)",
+            "description": "Texto editorial da loja: não escreva prazos ou valores que a loja não cumpra.",
+            "items": {
+              "type": "object",
+              "title": "Promessa",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "title": "Título"
+                },
+                "text": {
+                  "type": "string",
+                  "title": "Texto",
+                  "widget": {
+                    "ui:widget": "textarea"
+                  }
+                }
+              }
+            }
+          },
+          "shippingLabel": {
+            "type": "string",
+            "title": "Título do cálculo de frete (ex.: Frete e prazo)",
+            "default": "Frete e prazo"
+          },
+          "cepPlaceholder": {
+            "type": "string",
+            "title": "Campo do CEP (ex.: Insira seu CEP)",
+            "default": "Insira seu CEP"
+          },
+          "cepButtonLabel": {
+            "type": "string",
+            "title": "Botão do CEP (ex.: CALCULAR)",
+            "default": "CALCULAR"
+          },
+          "freeShippingLabel": {
+            "type": "string",
+            "title": "Entrega sem custo (ex.: Grátis)",
+            "default": "Grátis"
+          },
+          "shareLabel": {
+            "type": "string",
+            "title": "Compartilhar (ex.: Compartilhe este produto)",
+            "description": "Vazio = sem o link do WhatsApp.",
+            "default": "Compartilhe este produto"
+          },
+          "sizeTableSpecName": {
+            "type": "string",
+            "title": "Especificação do produto com a tabela de medidas",
+            "description": "Uma linha por tamanho: 'P | 68 cm | 50 cm'; a 1ª linha é o cabeçalho ('TAMANHO | ALTURA | LARGURA'). Sem ela, vale a tabela abaixo.",
+            "default": "Tabela de medidas"
+          },
+          "sizeColumns": {
+            "type": "string",
+            "title": "Colunas da tabela do CMS (ex.: ALTURA, LARGURA)"
+          },
+          "sizeRows": {
+            "type": "array",
+            "title": "Linhas da tabela do CMS",
+            "items": {
+              "type": "object",
+              "title": "Tamanho",
+              "properties": {
+                "size": {
+                  "type": "string",
+                  "title": "Tamanho (ex.: P)"
+                },
+                "values": {
+                  "type": "string",
+                  "title": "Valores das colunas, por vírgula (ex.: 68 cm, 50 cm)"
+                }
+              }
+            }
+          },
+          "sizeNote": {
+            "type": "string",
+            "title": "Aviso sob o título do guia",
+            "widget": {
+              "ui:widget": "textarea"
+            }
+          },
+          "guideImageSpecName": {
+            "type": "string",
+            "title": "Especificação do produto com a imagem do guia (URL ou arquivo do /arquivos)",
+            "default": "Imagem do guia de tamanhos"
+          },
+          "guideContactLabel": {
+            "type": "string",
+            "title": "Botão 'Fale com a gente' do guia",
+            "description": "Só aparece com o link.",
+            "default": "Fale com a gente"
+          },
+          "guideContactUrl": {
+            "type": "string",
+            "title": "Link do botão do guia (ex.: WhatsApp da loja)"
+          }
+        },
+        "required": []
+      }
+    },
     "ProductRelated07": {
       "path": "overrides/CrossSellingShelf07",
       "schema": {
@@ -19524,6 +20722,22 @@
             "type": "string",
             "title": "Título da seção",
             "default": "Quem levou esta ração também levou"
+          }
+        },
+        "required": []
+      }
+    },
+    "ProductRelated18": {
+      "path": "overrides/CrossSellingShelf18",
+      "schema": {
+        "type": "object",
+        "title": "Produtos relacionados 18",
+        "description": "Campo NATIVO da seção CrossSellingShelf (o CMS da VTEX já o tem). Sem `name`: o generator não registra seção; só o catálogo do e-temas lê este schema.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título da seção",
+            "default": "Quem viu este produto também viu"
           }
         },
         "required": []
@@ -20337,6 +21551,98 @@
         "required": []
       }
     },
+    "ProductReviews18": {
+      "path": "organisms/ProductReviews18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Avaliações do produto 18",
+        "description": "Avaliações da PDP da família 18 (Esporte): título e subtítulo, cartão da nota (média grande em fundo escuro, estrelas, 'Com base em N opiniões', 'Avaliações Verificadas', escrever avaliação) e trilho de avaliações em cartões brancos sobre fundo claro (setas; até o máximo configurado). Com Trustvox (NEXT_PUBLIC_TRUSTVOX_STORE_ID) só a moldura e o widget. Sem Trustvox, nota, contagem e lista vêm do app Reviews and Ratings da VTEX; nada é fabricado. Sem distribuição por estrela.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título (ex.: O que os tutores dizem)"
+          },
+          "subtitle": {
+            "type": "string",
+            "title": "Subtítulo (vazio esconde)"
+          },
+          "countLabel": {
+            "type": "string",
+            "title": "Contagem sob as estrelas",
+            "description": "{total} vira o número de avaliações. Ex.: Com base em {total} opiniões"
+          },
+          "starSingular": {
+            "type": "string",
+            "title": "Estrela no singular (ex.: estrela)"
+          },
+          "starPlural": {
+            "type": "string",
+            "title": "Estrela no plural (ex.: estrelas)"
+          },
+          "writeLabel": {
+            "type": "string",
+            "title": "Botão 'Escrever avaliação'",
+            "description": "Vazio = sem o botão."
+          },
+          "emptyText": {
+            "type": "string",
+            "title": "Texto sem avaliações",
+            "widget": {
+              "ui:widget": "textarea"
+            }
+          },
+          "prevLabel": {
+            "type": "string",
+            "title": "Paginação — página anterior (leitor de tela)"
+          },
+          "nextLabel": {
+            "type": "string",
+            "title": "Paginação — próxima página (leitor de tela)"
+          },
+          "formRatingLabel": {
+            "type": "string",
+            "title": "Formulário — nota"
+          },
+          "formTitleLabel": {
+            "type": "string",
+            "title": "Formulário — título"
+          },
+          "formTextLabel": {
+            "type": "string",
+            "title": "Formulário — texto"
+          },
+          "formNameLabel": {
+            "type": "string",
+            "title": "Formulário — nome"
+          },
+          "formSubmitLabel": {
+            "type": "string",
+            "title": "Formulário — botão"
+          },
+          "formSuccess": {
+            "type": "string",
+            "title": "Formulário — mensagem de sucesso"
+          },
+          "formError": {
+            "type": "string",
+            "title": "Formulário — mensagem de erro"
+          },
+          "verifiedLabel": {
+            "type": "string",
+            "title": "Selo sob a contagem (ex.: Avaliações Verificadas)",
+            "description": "Vazio esconde. Use só se a loja realmente verifica as compras."
+          },
+          "maxReviews": {
+            "type": "integer",
+            "title": "Máximo de avaliações no trilho (1 a 20)",
+            "default": 8,
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": []
+      }
+    },
     "Ruler01": {
       "path": "molecules/Ruler01",
       "schema": {
@@ -21023,6 +22329,61 @@
                 "text": {
                   "type": "string",
                   "title": "Linha de apoio (ex.: Pedido pronto no balcão; só desktop)"
+                },
+                "url": {
+                  "type": "string",
+                  "title": "Link (opcional)"
+                }
+              }
+            }
+          }
+        },
+        "required": []
+      }
+    },
+    "Ruler18": {
+      "path": "molecules/BenefitsStrip18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Régua de benefícios 18",
+        "description": "Régua de benefícios da família 18 (Esporte): faixa no tom claro da marca com benefícios lado a lado (ícone de lista fixa num círculo branco, título em negrito e linha de apoio); trilho com cartões brancos no mobile. Apresentacional — sem evento de analytics.",
+        "properties": {
+          "benefits": {
+            "type": "array",
+            "title": "Benefícios",
+            "items": {
+              "type": "object",
+              "title": "Benefício",
+              "properties": {
+                "icon": {
+                  "type": "string",
+                  "title": "Ícone",
+                  "enum": [
+                    "card",
+                    "truck",
+                    "shield",
+                    "pix",
+                    "exchange",
+                    "store",
+                    "gift"
+                  ],
+                  "enumNames": [
+                    "Cartão / parcelas",
+                    "Entrega",
+                    "Selo / garantia",
+                    "Pix",
+                    "Troca",
+                    "Loja / retirada",
+                    "Presente"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "title": "Título (ex.: Frete grátis)"
+                },
+                "text": {
+                  "type": "string",
+                  "title": "Linha de apoio (ex.: para o Sul e Sudeste nas compras acima de R$399,90)"
                 },
                 "url": {
                   "type": "string",
@@ -22550,6 +23911,41 @@
         "required": []
       }
     },
+    "Showcase18": {
+      "path": "organisms/ProductShelfCustom18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Vitrine 18",
+        "description": "Vitrine da família 18 (Esporte): título, 'Ver todos' com seta e botões redondos de anterior/próximo; cinco cards ProductCard18 por vez (três no tablet, 44% no mobile). Uma coleção, sem abas. view_item_list + select_item + add_to_cart + add_to_wishlist. Núcleo em molecules/ProductShelf18.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título"
+          },
+          "viewAllLabel": {
+            "type": "string",
+            "title": "Rótulo do 'Ver todos'"
+          },
+          "viewAllUrl": {
+            "type": "string",
+            "title": "URL do 'Ver todos'"
+          },
+          "collectionId": {
+            "type": "string",
+            "title": "ID da coleção VTEX (productClusterIds)"
+          },
+          "collectionUrl": {
+            "type": "string",
+            "title": "Ou caminho de categoria (ex.: camisas/selecoes)"
+          },
+          "tagLabel": {
+            "type": "string",
+            "title": "Rótulo fixo em todos os cards (vazio esconde)"
+          }
+        },
+        "required": []
+      }
+    },
     "SpecialOffers04": {
       "path": "organisms/SpecialOffers04",
       "schema": {
@@ -22647,6 +24043,7 @@
     "Breadcrumb15",
     "Breadcrumb16",
     "Breadcrumb17",
+    "Breadcrumb18",
     "CategoryDescription01",
     "ProductDescription01",
     "ProductRelated01",
@@ -22665,6 +24062,7 @@
     "Spot14",
     "Spot15",
     "Spot16",
-    "Spot17"
+    "Spot17",
+    "Spot18"
   ]
 }
