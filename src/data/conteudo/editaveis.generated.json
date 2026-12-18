@@ -2341,6 +2341,7 @@
         "clearLabel",
         "clearAllLabel",
         "resultsLabel",
+        "pageLabel",
         "priceTitle",
         "priceFromLabel",
         "priceToLabel",
