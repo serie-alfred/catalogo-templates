@@ -179,7 +179,7 @@ const BASE: Array<
   [
     'camisa-clube-litoral-vermelha-f',
     'Camisa de Vôlei Clube Litoral 2026/27 Vermelha - Feminina',
-    'Marca Saque',
+    'Marca Rede',
     269.9,
     269.9,
     6,
@@ -203,7 +203,7 @@ const BASE: Array<
   [
     'camisa-clube-capital-amarela-m',
     'Camisa de Vôlei Clube Capital 2026/27 Amarela - Masculina',
-    'Marca Saque',
+    'Marca Rede',
     289.9,
     319.9,
     6,
@@ -227,7 +227,7 @@ const BASE: Array<
   [
     'camisa-clube-vale-laranja-m',
     'Camisa de Vôlei Clube Vale 2026/27 Laranja - Masculina',
-    'Marca Saque',
+    'Marca Rede',
     289.9,
     289.9,
     6,
@@ -337,7 +337,7 @@ const mockFacets18: RawFacet18[] = [
     values: lista([
       ['marca-quadra', 'Marca Quadra', 12],
       ['marca-rede', 'Marca Rede', 8],
-      ['marca-saque', 'Marca Saque', 4],
+      ['marca-rede', 'Marca Rede', 4],
     ]),
   },
   {
