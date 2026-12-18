@@ -89,6 +89,7 @@
   font-family: var(--ruler-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
   font-size: 14px;
   font-weight: 700;
+  line-height: normal;
 }
 
 @container (max-width: 960px) {
@@ -113,6 +114,11 @@
   }
   .badge {
     background-color: var(--ruler-bg, #eef6fc);
+  }
+}
+@media (max-width: 767px) {
+  .benefitsStrip18 {
+    font-size: 14px;
   }
 }
 .benefitsStrip18Box {

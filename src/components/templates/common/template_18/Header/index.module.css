@@ -79,7 +79,7 @@
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.06em;
-  line-height: 1.2;
+  line-height: 1;
 }
 
 .topbarIn {
@@ -445,6 +445,10 @@
   column-gap: 24px;
   columns: 2;
 }
+.megaColsOne ul li {
+  display: block;
+  break-inside: avoid;
+}
 
 .megaTitle {
   margin: 0 0 10px !important;
@@ -634,9 +638,6 @@
   }
   .topbarIn {
     padding: 0 8px;
-  }
-  .topbar {
-    font-size: 11px;
   }
   .barIn,
   .scrolled .barIn {

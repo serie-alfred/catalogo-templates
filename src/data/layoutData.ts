@@ -176,6 +176,9 @@ export type Layouts = {
   categoryTitle: LayoutSection;
   countdown: LayoutSection;
   editorial: LayoutSection;
+  despacho: LayoutSection;
+  midia: LayoutSection;
+  ugc: LayoutSection;
 };
 
 export const LAYOUTS: Layouts = {
@@ -3586,6 +3589,47 @@ export const LAYOUTS: Layouts = {
         { cssVar: "--editorial-button-text", label: "Texto do botão", type: "color", default: "#ffffff", group: "Botão", inheritsLabel: "cor secundária de contraste da marca" },
         { cssVar: "--editorial-title-font", label: "Fonte dos títulos", type: "font", default: "'Inter', system-ui, sans-serif", group: "Tipografia", inheritsLabel: "fonte primária" },
         { cssVar: "--editorial-font", label: "Fonte do texto", type: "font", default: "'Montserrat', system-ui, sans-serif", group: "Tipografia", inheritsLabel: "fonte secundária" },
+      ] },
+    ],
+  },
+
+  despacho: {
+    name: "Faixa de despacho",
+    items: [
+      { id: "18", selection: "dispatch", key: "dsp18esp3k2m", image: "despacho/Despacho18.webp", imageSource: "auto", mobile: "", title: "Faixa de despacho Template 18", description: "Caixa escura de canto arredondado com o ícone num círculo amarelo, o título em negrito com um trecho de destaque em amarelo e a nota em letra miúda. No mobile, a caixa fica mais compacta com o ícone e o título menores", template: "18", pagina: ["home"], component: "Despacho18", path: "molecules/Despacho18", platforms: ['Tray', 'VTEX'], backgroundVars: ["secondary"], variablesSchema: [
+        { cssVar: "--dispatch-bg", label: "Fundo da caixa", type: "color", default: "#0f2238", group: "Faixa", inheritsLabel: "cor secundária da marca" },
+        { cssVar: "--dispatch-text", label: "Texto da caixa", type: "color", default: "#ffffff", group: "Faixa", inheritsLabel: "cor secundária de contraste da marca" },
+        { cssVar: "--dispatch-accent", label: "Círculo do ícone e destaque do título", type: "color", default: "#ffc531", group: "Faixa" },
+        { cssVar: "--dispatch-icon", label: "Ícone sobre o círculo", type: "color", default: "#0f2238", group: "Faixa" },
+        { cssVar: "--dispatch-title-font", label: "Fonte do título", type: "font", default: "'Inter', system-ui, sans-serif", group: "Tipografia", inheritsLabel: "fonte primária" },
+        { cssVar: "--dispatch-font", label: "Fonte da nota", type: "font", default: "'Montserrat', system-ui, sans-serif", group: "Tipografia", inheritsLabel: "fonte secundária" },
+      ] },
+    ],
+  },
+
+  midia: {
+    name: "Na mídia / blog",
+    items: [
+      { id: "18", selection: "media", key: "mid18esp5p9r", image: "midia/Midia18.webp", imageSource: "auto", mobile: "", title: "Na mídia Template 18", description: "Título da seção e três matérias lado a lado: imagem, data, título da matéria e o link com seta. No mobile, as matérias viram um trilho que rola de lado", template: "18", pagina: ["home"], component: "Midia18", path: "organisms/Midia18", platforms: ['Tray', 'VTEX'], backgroundVars: [], variablesSchema: [
+        { cssVar: "--media-bg", label: "Fundo da seção", type: "color", default: "#ffffff", group: "Na mídia" },
+        { cssVar: "--media-text", label: "Texto da seção", type: "color", default: "#0f2238", group: "Na mídia", inheritsLabel: "cor base do texto" },
+        { cssVar: "--media-link", label: "Link Ler mais", type: "color", default: "#155e95", group: "Na mídia", inheritsLabel: "cor de texto secundária" },
+        { cssVar: "--media-cta-color", label: "Botão: texto e contorno", type: "color", default: "#0f2238", group: "Na mídia", inheritsLabel: "cor base do texto" },
+        { cssVar: "--media-cta-bg", label: "Botão: fundo", type: "color", default: "#ffffff", group: "Na mídia" },
+        { cssVar: "--media-title-font", label: "Fonte dos títulos", type: "font", default: "'Inter', system-ui, sans-serif", group: "Tipografia", inheritsLabel: "fonte primária" },
+        { cssVar: "--media-font", label: "Fonte do texto", type: "font", default: "'Montserrat', system-ui, sans-serif", group: "Tipografia", inheritsLabel: "fonte secundária" },
+      ] },
+    ],
+  },
+
+  ugc: {
+    name: "Fotos de clientes",
+    items: [
+      { id: "18", selection: "ugc", key: "ugc18esp6w4t", image: "ugc/Ugc18.webp", imageSource: "auto", mobile: "", title: "Fotos de clientes Template 18", description: "Sobre o fundo azul claro da marca, o título com a linha de apoio e uma grade de quatro fotos verticais de canto arredondado. No mobile, as fotos viram um trilho que rola de lado", template: "18", pagina: ["category"], component: "Ugc18", path: "organisms/Ugc18", platforms: ['Tray', 'VTEX'], backgroundVars: [], variablesSchema: [
+        { cssVar: "--ugc-bg", label: "Fundo da seção", type: "color", default: "#eef6fc", group: "Fotos de clientes" },
+        { cssVar: "--ugc-text", label: "Texto da seção", type: "color", default: "#0f2238", group: "Fotos de clientes", inheritsLabel: "cor base do texto" },
+        { cssVar: "--ugc-title-font", label: "Fonte do título", type: "font", default: "'Inter', system-ui, sans-serif", group: "Tipografia", inheritsLabel: "fonte primária" },
+        { cssVar: "--ugc-font", label: "Fonte do texto", type: "font", default: "'Montserrat', system-ui, sans-serif", group: "Tipografia", inheritsLabel: "fonte secundária" },
       ] },
     ],
   },

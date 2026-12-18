@@ -337,7 +337,7 @@ const mockFacets18: RawFacet18[] = [
     values: lista([
       ['marca-quadra', 'Marca Quadra', 12],
       ['marca-rede', 'Marca Rede', 8],
-      ['marca-rede', 'Marca Rede', 4],
+      ['marca-ponto', 'Marca Ponto', 4],
     ]),
   },
   {
@@ -359,7 +359,20 @@ const mockFacets18: RawFacet18[] = [
 const MOCK_PAGE_LEVEL_18 = 1;
 const MOCK_SCOPE_18: Selected18[] = [{ key: 'category-1', value: 'camisas' }];
 const MOCK_PAGE_CATEGORY_18 = { name: 'Liga Nacional', href: '#' };
-const MOCK_COUNT_18 = 24;
+/** As outras categorias da loja, abaixo das subcategorias (protótipo: .tree). */
+const MOCK_OTHER_CATEGORIES_18 = [
+  { name: 'Seleções', href: '/selecoes' },
+  { name: 'Lançamentos', href: '/lancamentos' },
+  { name: 'Fitness', href: '/fitness' },
+  { name: 'Homens', href: '/homens' },
+  { name: 'Mulheres', href: '/mulheres' },
+  { name: 'Acessórios', href: '/acessorios' },
+  { name: 'Linha Exclusiva', href: '/linha-exclusiva' },
+  { name: 'Times', href: '/times' },
+  { name: 'Marcas', href: '/marcas' },
+  { name: 'Navegue Por', href: '/navegue-por' },
+];
+const MOCK_COUNT_18 = 48; // 2 páginas de 24: a paginação aparece, como no protótipo
 const MOCK_SORT_18 = 'score_desc';
 
 /** Rótulos do enum `StoreSort` da busca, na ordem do desenho. */
@@ -678,6 +691,11 @@ export default function CategoryMain18() {
             >
               {v.label}
             </button>
+          ))}
+          {MOCK_OTHER_CATEGORIES_18.map(c => (
+            <a key={c.href} className={styles.treeLink} href={c.href}>
+              {c.name}
+            </a>
           ))}
         </div>
       );

@@ -9,6 +9,7 @@
   background-color: var(--newsletter-bg, var(--background-tertiary-color, #4aa0d6));
   color: var(--newsletter-title-color, var(--text-tertiary-color, #0f2238));
   font-family: var(--newsletter-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  font-size: 15px;
   line-height: 1.55;
   letter-spacing: normal;
   -webkit-font-smoothing: antialiased;
@@ -139,6 +140,11 @@
 @media (prefers-reduced-motion: reduce) {
   .submit {
     transition: none;
+  }
+}
+@media (max-width: 767px) {
+  .newsletter18 {
+    font-size: 14px;
   }
 }
 .newsletter18Box {

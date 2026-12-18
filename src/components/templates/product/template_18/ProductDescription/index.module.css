@@ -10,7 +10,7 @@
   font-family: var(--prod-desc-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
   font-size: 15px;
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1.55;
   letter-spacing: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -36,43 +36,39 @@
   position: sticky;
   top: 150px;
   z-index: 20;
-  border-top: 1px solid color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 16%, var(--prod-desc-bg, #ffffff));
+  display: flex;
+  gap: 32px;
+  margin-bottom: 32px;
   border-bottom: 1px solid color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 16%, var(--prod-desc-bg, #ffffff));
   background-color: var(--prod-desc-bg, #ffffff);
-}
-
-.pnavIn {
-  display: flex;
-  gap: 8px;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 32px;
   overflow-x: auto;
   scrollbar-width: none;
 }
 
 .pnavLink {
-  display: inline-flex;
-  align-items: center;
   flex: none;
-  min-height: 56px;
-  padding: 0 16px;
+  padding: 14px 0;
+  border-bottom: 3px solid transparent;
   font-family: var(--prod-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
   font-size: 14px;
   font-weight: 700;
+  line-height: normal;
   white-space: nowrap;
 }
-.pnavLink:hover {
-  color: var(--prod-desc-accent, var(--text-secundary-color, #155e95));
+.pnavLink:hover, .pnavLink:focus-visible {
+  border-bottom-color: var(--prod-desc-accent, var(--text-secundary-color, #155e95));
 }
 
 .inner {
-  display: flex;
-  gap: 56px;
-  align-items: flex-start;
   max-width: 1280px;
   margin: 0 auto;
   padding: 32px 32px 56px;
+}
+
+.cols {
+  display: flex;
+  gap: 56px;
+  align-items: flex-start;
 }
 
 .texto {
@@ -82,6 +78,7 @@
 }
 
 .pacc {
+  padding: 4px 0;
   border-bottom: 1px solid color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 16%, var(--prod-desc-bg, #ffffff));
   scroll-margin-top: 220px;
 }
@@ -111,15 +108,24 @@
   font-family: var(--prod-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
   font-size: 22px;
   font-weight: 800;
+  line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
 .accBody {
-  padding: 4px 0 24px;
+  padding: 4px 0 28px;
 }
 
 .html {
-  line-height: 1.7;
+  line-height: 1.75;
+}
+.html :where(h3) {
+  margin: 0 0 12px;
+  font-family: var(--prod-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 .html :where(p) {
   margin: 0 0 14px;
@@ -139,30 +145,38 @@
 }
 
 .note {
-  margin-bottom: 12px;
-  font-size: 12.5px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.5;
   color: color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 65%, var(--prod-desc-bg, #ffffff));
 }
 
 .tbl {
   overflow-x: auto;
+  border: 1px solid color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 16%, var(--prod-desc-bg, #ffffff));
+  border-radius: 12px;
 }
 .tbl table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
-  text-align: center;
+  font-size: 14.5px;
+  text-align: left;
 }
 .tbl th,
 .tbl td {
-  padding: 12px 10px;
-  border-bottom: 1px solid color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 16%, var(--prod-desc-bg, #ffffff));
+  padding: 10px 14px;
+  border-top: 1px solid color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 16%, var(--prod-desc-bg, #ffffff));
+  text-align: left;
+}
+.tbl thead tr {
+  background-color: var(--prod-desc-tint, #eef6fc);
 }
 .tbl thead th {
-  background-color: var(--prod-desc-tint, #eef6fc);
+  border: 0;
   font-family: var(--prod-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
   font-size: 12px;
   font-weight: 700;
+  line-height: normal;
   letter-spacing: 0.06em;
 }
 .tbl tbody th {
@@ -178,19 +192,16 @@
 .spec {
   display: flex;
   justify-content: space-between;
-  gap: 24px;
-  padding: 12px 0;
+  gap: 16px;
+  padding: 11px 0;
   border-bottom: 1px solid color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 16%, var(--prod-desc-bg, #ffffff));
-  font-size: 14px;
-}
-.spec:last-child {
-  border-bottom: 0;
+  font-size: 14.5px;
 }
 .spec dt {
   color: color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 65%, var(--prod-desc-bg, #ffffff));
 }
 .spec dd {
-  font-weight: 700;
+  font-weight: 600;
   text-align: right;
 }
 
@@ -202,9 +213,6 @@
 .faqItem {
   border-bottom: 1px solid color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 16%, var(--prod-desc-bg, #ffffff));
 }
-.faqItem:last-child {
-  border-bottom: 0;
-}
 .faqItem[open] > .pergunta svg {
   transform: rotate(180deg);
 }
@@ -214,10 +222,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 52px;
+  min-height: 56px;
+  padding: 12px 0;
   font-family: var(--prod-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
   font-size: 15px;
   font-weight: 700;
+  line-height: 1.4;
   list-style: none;
   cursor: pointer;
 }
@@ -232,7 +242,7 @@
 .resposta {
   padding-bottom: 16px;
   color: color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 65%, var(--prod-desc-bg, #ffffff));
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 .imagens {
@@ -261,13 +271,12 @@
   .pnav {
     top: 116px;
   }
-  .pnavIn {
-    padding: 0 8px;
-  }
   .inner {
+    padding: 16px 16px 40px;
+  }
+  .cols {
     flex-direction: column;
     gap: 24px;
-    padding: 16px 16px 40px;
   }
   .texto {
     max-width: none;
@@ -291,9 +300,16 @@
     width: 50%;
   }
 }
-@container (max-width: 767px) {
+@media (max-width: 767px) {
   .pnav {
     display: none;
+  }
+  .accTitle {
+    font-size: 16px;
+  }
+  .html,
+  .resposta {
+    font-size: 14px;
   }
   .imagens {
     flex-direction: column;
@@ -302,8 +318,33 @@
     width: 100%;
   }
 }
+@media (max-width: 767px) {
+  .productDescription18 {
+    font-size: 14px;
+  }
+}
 .productDescription18Box {
   container-type: inline-size;
 }
 
 /* ── Só no catálogo ───────────────────────────────────────────────────── */
+
+/* Item de `images` sem arte no mock: bloco quadrado cinza (o protótipo tem imagens 1:1). */
+.imgPh {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--prod-desc-text, var(--text-primary-color, #0f2238)) 8%, var(--prod-desc-bg, #ffffff));
+}
+@container (max-width: 960px) {
+  .imgPh {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 50%;
+  }
+}
+@media (max-width: 767px) {
+  .imgPh {
+    width: 100%;
+  }
+}

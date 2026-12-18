@@ -71,7 +71,7 @@
   transform: scale(1.02);
 }
 .wide .art {
-  aspect-ratio: 2/1;
+  aspect-ratio: 725/460;
 }
 
 @container (max-width: 960px) {

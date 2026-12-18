@@ -121,7 +121,7 @@
 .linkList {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 0;
 }
 .linkList a {
   display: inline-flex;
@@ -250,6 +250,11 @@
 @media (prefers-reduced-motion: reduce) {
   .social {
     transition: none;
+  }
+}
+@media (max-width: 767px) {
+  .footer18 {
+    font-size: 14px;
   }
 }
 .footer18Box {

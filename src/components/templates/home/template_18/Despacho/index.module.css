@@ -1,0 +1,107 @@
+/* Espelha molecules/Despacho18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media (max/min-width)` → `@container`, consultando o envelope `.despacho18Box`.
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+.despacho18 {
+  width: 100%;
+  color: var(--dispatch-text, var(--text-color-secundary, #ffffff));
+  font-family: var(--dispatch-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.despacho18 *,
+.despacho18 *::before,
+.despacho18 *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.despacho18 :where(p) {
+  margin: 0;
+}
+.despacho18 svg {
+  display: block;
+  flex: none;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px 32px;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 36px;
+  border-radius: 16px;
+  background-color: var(--dispatch-bg, var(--background-secundary-color, #0f2238));
+  color: var(--dispatch-text, var(--text-color-secundary, #ffffff));
+}
+
+.badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--dispatch-accent, #ffc531);
+  color: var(--dispatch-icon, #0f2238);
+}
+
+.icon {
+  width: 30px;
+  height: 30px;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--dispatch-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: normal;
+}
+
+.highlight {
+  color: var(--dispatch-accent, #ffc531);
+}
+
+.note {
+  margin-top: 6px;
+  color: color-mix(in srgb, var(--dispatch-text, var(--text-color-secundary, #ffffff)) 72%, var(--dispatch-bg, var(--background-secundary-color, #0f2238)));
+  font-size: 11.5px;
+}
+
+@container (max-width: 960px) {
+  .inner {
+    padding: 8px 16px;
+  }
+  .box {
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+  }
+  .badge {
+    width: 48px;
+    height: 48px;
+  }
+  .title {
+    font-size: 17px;
+  }
+}
+.despacho18Box {
+  container-type: inline-size;
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */

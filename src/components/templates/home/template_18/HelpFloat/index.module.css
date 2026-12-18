@@ -1,5 +1,5 @@
 /* Espelha organisms/HelpFloatButton18 (faststore.starter, família 18): o SCSS compilado com o sass,
-   `@media` mantido (overlay fixo na viewport, sem envelope de container).
+   `@media (max/min-width)` → `@container`, consultando o envelope `.helpFloatButton18Box`.
    Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
    SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
 
@@ -41,7 +41,7 @@
   bottom: 100px;
 }
 
-@media (max-width: 960px) {
+@container (max-width: 960px) {
   .toggle {
     right: 16px;
     bottom: 16px;
@@ -56,6 +56,9 @@
   .toggle {
     transition: none;
   }
+}
+.helpFloatButton18Box {
+  container-type: inline-size;
 }
 
 /* ── Só no catálogo ───────────────────────────────────────────────────── */

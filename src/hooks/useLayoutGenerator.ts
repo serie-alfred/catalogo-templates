@@ -1607,7 +1607,11 @@ export function useLayoutGenerator(conta?: ContaAtual) {
         selection: found.selection,
         title: found.title,
         key: found.key,
-        pagina: found.pagina,
+        // A página da SEÇÃO, não a do item: o "Por template" põe seção de home na
+        // categoria e no produto quando o desenho da família pede (a 18 repete
+        // benefícios, depoimentos, "sobre" e newsletter). Item `common` fica com a
+        // dele; para toda seção nascida pelo picker as duas são a mesma.
+        pagina: found.pagina.includes('common') ? found.pagina : [item.pagina],
         // Componente que vai em TODA página (ajuda flutuante, pop-up). O generator da Wake o
         // tira da home e o põe em toda página com conteúdo editável por ID — inclusive na
         // Wake 2.0, porque o Design Studio não tem bloco global. Ver `LayoutItem.global`.
@@ -1740,7 +1744,8 @@ export function useLayoutGenerator(conta?: ContaAtual) {
         ({ found }) => !found.override && !found.pagina.includes('common')
       )
       .reduce<Record<string, FaststoreEntry[]>>((acc, mapped) => {
-        mapped.found.pagina.forEach(pg => {
+        // A página da seção (ver `mapToConfig` do Tray/Wake).
+        [mapped.item.pagina].forEach(pg => {
           if (!acc[pg]) acc[pg] = [];
           acc[pg].push(toEntry(mapped));
         });

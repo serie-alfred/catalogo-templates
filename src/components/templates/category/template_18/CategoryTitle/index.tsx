@@ -79,8 +79,15 @@ export default function CategoryTitle18() {
       if (!aberto) setPassa(el.scrollHeight > el.clientHeight + 1);
     };
     medir();
+    // Remede quando a caixa muda e quando a fonte chega (com 2 linhas, a caixa não muda).
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(medir);
+    ro?.observe(el);
+    document.fonts?.ready.then(medir);
     window.addEventListener('resize', medir);
-    return () => window.removeEventListener('resize', medir);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', medir);
+    };
   }, [description, aberto]);
 
   const escolher = (e: React.MouseEvent, value: string) => {

@@ -116,6 +116,7 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
+  line-height: normal;
 }
 
 .chips {
@@ -193,6 +194,11 @@
   }
   .link:hover .media {
     transform: none;
+  }
+}
+@media (max-width: 767px) {
+  .categories18 {
+    font-size: 14px;
   }
 }
 .categories18Box {

@@ -110,10 +110,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 44px;
+  min-height: 28px;
   font-family: var(--cat-main-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
   font-size: 14px;
   font-weight: 700;
+  line-height: normal;
   list-style: none;
   cursor: pointer;
 }
@@ -138,11 +139,11 @@
 }
 
 .treeOn,
-.treeSub {
+.treeSub,
+.treeLink {
   display: block;
   width: 100%;
-  min-height: 44px;
-  padding: 10px 0;
+  padding: 6px 0;
   text-align: left;
   font-size: 14px;
   color: var(--cat-main-text, var(--text-primary-color, #0f2238));
@@ -150,6 +151,10 @@
 
 .treeOn {
   font-weight: 700;
+  color: var(--cat-main-accent, var(--text-secundary-color, #155e95));
+}
+
+.treeLink:hover {
   color: var(--cat-main-accent, var(--text-secundary-color, #155e95));
 }
 
@@ -171,13 +176,14 @@
 }
 
 .size {
-  min-height: 44px;
+  min-height: 42px;
   border: 1.5px solid color-mix(in srgb, var(--cat-main-text, var(--text-primary-color, #0f2238)) 16%, var(--cat-main-bg, #ffffff));
   border-radius: 8px;
   background-color: var(--cat-main-bg, #ffffff);
   font-family: var(--cat-main-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
   font-size: 13px;
   font-weight: 600;
+  line-height: normal;
   transition: border-color 0.15s;
 }
 .size:hover {
@@ -198,7 +204,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
+  min-height: 36px;
   font-size: 14px;
   cursor: pointer;
 }
@@ -583,6 +589,7 @@
     font-family: var(--cat-main-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
     font-size: 13px;
     font-weight: 700;
+    line-height: normal;
     letter-spacing: 0.04em;
   }
   .badge {
@@ -608,6 +615,11 @@
   .grid {
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     gap: 24px 12px;
+  }
+}
+@media (max-width: 767px) {
+  .mainCategory18 {
+    font-size: 14px;
   }
 }
 .mainCategory18Box {

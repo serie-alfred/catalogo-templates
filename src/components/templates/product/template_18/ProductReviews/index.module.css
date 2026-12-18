@@ -97,11 +97,10 @@
   font-size: 48px;
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
 }
 .big small {
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 22px;
   opacity: 0.8;
 }
 
@@ -131,6 +130,7 @@
   font-family: var(--prod-reviews-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
   font-size: 13px;
   font-weight: 700;
+  line-height: normal;
 }
 
 .empty {
@@ -179,7 +179,7 @@
   font-family: var(--prod-reviews-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
   font-size: 15px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.4;
 }
 
 .reviewText {
@@ -310,7 +310,7 @@
   color: #b42318;
 }
 
-@container (max-width: 1023px) {
+@media (max-width: 1023px) {
   .body {
     grid-template-columns: 1fr;
   }
@@ -327,6 +327,11 @@
   }
   .arrows {
     display: none;
+  }
+}
+@media (max-width: 767px) {
+  .productReviews18 {
+    font-size: 14px;
   }
 }
 .productReviews18Box {

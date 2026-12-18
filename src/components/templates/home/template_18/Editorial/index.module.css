@@ -57,6 +57,7 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
+  line-height: normal;
 }
 
 .title {
@@ -88,6 +89,7 @@
   font-family: var(--editorial-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
   font-size: 13px;
   font-weight: 700;
+  line-height: normal;
   letter-spacing: 0.04em;
   transition: opacity 0.15s;
 }
@@ -100,7 +102,7 @@
 
 .media {
   width: 100%;
-  aspect-ratio: 494/508;
+  aspect-ratio: 1101/902;
   overflow: hidden;
   border-radius: 16px;
   background-color: color-mix(in srgb, var(--editorial-text, var(--text-primary-color, #0f2238)) 6%, var(--editorial-bg, #ffffff));
@@ -127,6 +129,11 @@
 @media (prefers-reduced-motion: reduce) {
   .cta {
     transition: none;
+  }
+}
+@media (max-width: 767px) {
+  .editorial18 {
+    font-size: 14px;
   }
 }
 .editorial18Box {

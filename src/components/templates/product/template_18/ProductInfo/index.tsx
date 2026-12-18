@@ -304,9 +304,9 @@ const STAR =
   'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z';
 const BAG = (
   <>
-    <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.4a2 2 0 0 0 2-1.5L20 8H6" />
-    <circle cx="10" cy="20" r="1.4" />
-    <circle cx="17" cy="20" r="1.4" />
+    <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6" />
+    <circle cx="10" cy="20" r="1.3" />
+    <circle cx="17" cy="20" r="1.3" />
   </>
 );
 const CARD = (
@@ -406,6 +406,8 @@ export default function ProductInfo18() {
   const [lbOpen, setLbOpen] = useState(false);
   const [showBar, setShowBar] = useState(false);
   const [cep, setCep] = useState('');
+  // As opções de exemplo só depois do CALCULAR (como no protótipo).
+  const [calculou, setCalculou] = useState(false);
   const [shareUrl, setShareUrl] = useState('');
   const trackRef = useRef<HTMLDivElement>(null);
   const sizesRef = useRef<HTMLDivElement>(null);
@@ -498,7 +500,10 @@ export default function ProductInfo18() {
     }
   };
 
-  const onCep = (e: React.FormEvent) => e.preventDefault();
+  const onCep = (e: React.FormEvent) => {
+    e.preventDefault();
+    setCalculou(true);
+  };
 
   useEffect(() => {
     setShareUrl(window.location.href);
@@ -1057,7 +1062,7 @@ export default function ProductInfo18() {
                   {cepButtonLabel}
                 </button>
               </div>
-              {
+              {calculou && (
                 <ul
                   className={styles.shipList}
                   aria-live="polite"
@@ -1081,7 +1086,7 @@ export default function ProductInfo18() {
                     );
                   })}
                 </ul>
-              }
+              )}
             </form>
 
             {shareLabel && (

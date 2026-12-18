@@ -9,7 +9,7 @@ em `src/data/layoutData.ts`. O campo `imageSource` diz de onde ela veio.
 | | itens | o que é |
 |---|---|---|
 | `design` | 56 | mockup entregue pelo designer (pasta *Banners E-temas*) |
-| `auto` | 283 | screenshot do componente real — **pendente de arte do designer** |
+| `auto` | 286 | screenshot do componente real — **pendente de arte do designer** |
 | sem imagem | 0 | cai no placeholder |
 
 ## Pendente do designer
@@ -46,6 +46,9 @@ Estes têm thumb automática. É a lista do que falta chegar do design:
 - **Produtos Relacionados** — ProductRelated07, ProductRelated09, ProductRelated10, ProductRelated11, ProductRelated12, ProductRelated13, ProductRelated14, ProductRelated15, ProductRelated16, ProductRelated17, ProductRelated18
 - **Contador de ofertas** — Countdown08, Countdown09, Countdown10, Countdown11, Countdown12, Countdown13, Countdown14, Countdown15, Countdown16, Countdown17
 - **Bloco editorial** — Editorial08, Editorial09, Editorial10, Editorial11, Editorial12, Editorial13, Editorial14, Editorial15, Editorial16, Editorial17, Editorial18
+- **Faixa de despacho** — Despacho18
+- **Na mídia / blog** — Midia18
+- **Fotos de clientes** — Ugc18
 
 ## Arte do designer
 

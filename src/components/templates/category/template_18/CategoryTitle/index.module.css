@@ -69,6 +69,7 @@
   font-family: var(--cat-title-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
   font-size: 15px;
   font-weight: 600;
+  line-height: normal;
   letter-spacing: 0;
   color: color-mix(in srgb, var(--cat-title-text, var(--text-primary-color, #0f2238)) 65%, var(--cat-title-bg, #ffffff));
 }
@@ -91,18 +92,18 @@
 .more {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
   padding: 6px 0;
   font-family: var(--cat-title-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
   font-size: 13px;
   font-weight: 700;
+  line-height: normal;
   color: var(--cat-title-accent, var(--text-secundary-color, #155e95));
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .chips {
-  margin-top: 8px;
+  margin-top: 20px;
 }
 
 .chipList {
@@ -166,6 +167,11 @@
   .chipItem {
     flex-shrink: 0;
     scroll-snap-align: start;
+  }
+}
+@media (max-width: 767px) {
+  .categoryTitle18 {
+    font-size: 14px;
   }
 }
 .categoryTitle18Box {

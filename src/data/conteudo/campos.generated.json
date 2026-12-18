@@ -964,6 +964,12 @@
       "imageMobile",
       "imageAlt"
     ],
+    "Despacho18": [
+      "icon",
+      "highlight",
+      "title",
+      "note"
+    ],
     "Editorial08": [
       "eyebrowStart",
       "eyebrowHighlight",
@@ -1720,6 +1726,12 @@
       "discountCtaLabel",
       "discountCtaUrl"
     ],
+    "Midia18": [
+      "title",
+      "items",
+      "ctaLabel",
+      "ctaUrl"
+    ],
     "MultiCategories04": [
       "title",
       "description",
@@ -2152,6 +2164,10 @@
     ],
     "ProductDescription18": [
       "navLabel",
+      "navDescription",
+      "navSize",
+      "navSpecs",
+      "navFaq",
       "descriptionTitle",
       "sizeTitle",
       "specsTitle",
@@ -2162,6 +2178,8 @@
       "hiddenSpecs",
       "brandLabel",
       "referenceLabel",
+      "specsNote",
+      "images",
       "faq"
     ],
     "ProductInfo01": [
@@ -2921,6 +2939,11 @@
     ],
     "TextArea": [
       "html"
+    ],
+    "Ugc18": [
+      "title",
+      "subtitle",
+      "items"
     ]
   }
 }

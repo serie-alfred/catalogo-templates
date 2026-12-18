@@ -44,7 +44,7 @@ section.crossSellingShelf18.crossSellingShelf18.crossSellingShelf18 > h2 {
   font-family: var(--showcase-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
   font-size: 30px;
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   text-align: left;
   text-transform: none;

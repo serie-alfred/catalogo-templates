@@ -1,0 +1,167 @@
+/* Espelha organisms/Midia18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media (max/min-width)` → `@container`, consultando o envelope `.midia18Box`.
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+.midia18 {
+  width: 100%;
+  background-color: var(--media-bg, #ffffff);
+  color: var(--media-text, var(--text-primary-color, #0f2238));
+  font-family: var(--media-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.midia18 *,
+.midia18 *::before,
+.midia18 *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.midia18 :where(h2, h3, p) {
+  margin: 0;
+}
+.midia18 :where(a) {
+  text-decoration: none;
+}
+.midia18 :where(a):focus-visible {
+  outline: 3px solid var(--media-link, var(--text-secundary-color, #155e95));
+  outline-offset: 2px;
+}
+.midia18 img,
+.midia18 svg {
+  display: block;
+}
+.midia18 svg {
+  flex: none;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 32px;
+}
+
+.heading {
+  margin-bottom: 24px;
+  font-family: var(--media-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.thumb {
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--media-text, var(--text-primary-color, #0f2238)) 6%, var(--media-bg, #ffffff));
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.date {
+  color: color-mix(in srgb, var(--media-text, var(--text-primary-color, #0f2238)) 62%, var(--media-bg, #ffffff));
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.name {
+  font-family: var(--media-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--media-link, var(--text-secundary-color, #155e95));
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 2px solid var(--media-cta-color, var(--media-text, var(--text-primary-color, #0f2238)));
+  background-color: var(--media-cta-bg, #ffffff);
+  color: var(--media-cta-color, var(--media-text, var(--text-primary-color, #0f2238)));
+  font-family: var(--media-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: background-color 0.15s, color 0.15s;
+}
+.cta:hover {
+  background-color: var(--media-cta-color, var(--media-text, var(--text-primary-color, #0f2238)));
+  color: var(--media-cta-bg, #ffffff);
+}
+
+@container (max-width: 960px) {
+  .inner {
+    padding: 32px 16px;
+  }
+  .heading {
+    font-size: 22px;
+  }
+  .list {
+    display: flex;
+    gap: 12px;
+    margin: 0 -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .list::-webkit-scrollbar {
+    display: none;
+  }
+  .item {
+    flex: 0 0 270px;
+    scroll-snap-align: start;
+  }
+  .name {
+    font-size: 15px;
+  }
+}
+.midia18Box {
+  container-type: inline-size;
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */

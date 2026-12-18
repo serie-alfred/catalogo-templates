@@ -63,6 +63,7 @@
   font-family: var(--cat-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
   font-size: 12px;
   font-weight: 700;
+  line-height: normal;
   letter-spacing: 0.1em;
   color: var(--cat-desc-accent, var(--text-secundary-color, #155e95));
 }
@@ -109,6 +110,7 @@
   font-family: var(--cat-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
   font-size: 13px;
   font-weight: 700;
+  line-height: normal;
   letter-spacing: 0.04em;
   text-decoration: none;
   transition: opacity 0.15s;
@@ -141,6 +143,7 @@
   font-family: var(--cat-desc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
   font-size: 22px;
   font-weight: 800;
+  line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
@@ -214,6 +217,11 @@
   }
   .faqTitulo {
     font-size: 18px;
+  }
+}
+@media (max-width: 767px) {
+  .categorySeoFaq18 {
+    font-size: 14px;
   }
 }
 .categorySeoFaq18Box {

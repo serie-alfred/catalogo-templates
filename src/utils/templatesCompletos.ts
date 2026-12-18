@@ -6,6 +6,7 @@ import {
 } from '@/data/layoutData';
 import type { LayoutSelection } from '@/hooks/useLayoutGenerator';
 import type { Platform } from '@/types/platform';
+import type { ConteudoDaSecao } from '@/types/conteudo';
 import type { FrameColors, FrameFonts } from '@/types/frameMessage';
 import { contrastOn } from './themeStyle';
 import { TOKEN_DO_NIVEL1 } from './nivel1Tokens';
@@ -971,15 +972,127 @@ export function pinosDoTemplate(
   return variables ? { variables: { ...variables } } : {};
 }
 
+/** Uma seção da sequência do desenho: o componente e, se precisar, o conteúdo dela. */
+type SecaoDoDesenho = { component: string; content?: ConteudoDaSecao };
+
+const TITULO = (title: string): SecaoDoDesenho => ({
+  component: 'Showcase18',
+  content: { title },
+});
+
+/** Os depoimentos da loja na categoria e no produto: com o título e o apoio do desenho
+ * (na home o bloco vem sem eles). Na PDP o desenho usa este bloco, não o de avaliações
+ * do produto. */
+const DEPOIMENTOS: SecaoDoDesenho = {
+  component: 'ClientReview18',
+  content: {
+    title: 'O que nossos clientes falam da loja?',
+    subtitle: 'Avaliações reais coletadas pelo site Avaliações Verificadas',
+  },
+};
+
+/**
+ * A sequência do desenho, página a página, da família cujo desenho NÃO é "uma seção
+ * por slot" na `ORDEM` padrão. A 18 (protótipo da loja de esporte) repete vitrine
+ * e banners na home, põe a faixa de despacho entre as vitrines e leva benefícios,
+ * fotos de clientes, depoimentos da loja, "sobre" e newsletter à categoria e ao produto;
+ * a descrição de SEO da categoria, as avaliações do produto e os relacionados não
+ * estão no desenho.
+ *
+ * Cada entrada vira uma seção com a página DA ENTRADA, não a do item (o export
+ * agrupa pela página da seção — ver `mapToConfig` em useLayoutGenerator), e com o
+ * `content` dela como Nível 1 (o título de cada vitrine, os banners largos).
+ * Página fora do mapa e as camadas (`CAMADAS`) seguem o padrão. Componente que a
+ * plataforma não tem fica de fora.
+ */
+export const COMPOSICAO_DAS_FAMILIAS: Record<
+  string,
+  Partial<Record<Exclude<Pagina, 'common'>, SecaoDoDesenho[]>>
+> = {
+  '18': {
+    home: [
+      { component: 'BannerMain18' },
+      { component: 'Ruler18' },
+      { component: 'Categories18' },
+      TITULO('Acabaram de chegar'),
+      { component: 'BannerGrid18' },
+      TITULO('Últimas unidades'),
+      { component: 'Despacho18' },
+      TITULO('Produtos exclusivos'),
+      {
+        component: 'BannerGrid18',
+        content: {
+          banners: [
+            { format: 'wide', url: '/lancamentos', imageAlt: 'Lançamentos da temporada' },
+            { format: 'wide', url: '/treino', imageAlt: 'Linha de treino' },
+          ],
+        },
+      },
+      TITULO('Para quem joga vôlei'),
+      TITULO('Para quem malha'),
+      TITULO('Camisetas para o dia a dia'),
+      { component: 'ClientReview18' },
+      { component: 'Editorial18' },
+      { component: 'Midia18' },
+      { component: 'Newsletter18' },
+    ],
+    category: [
+      { component: 'CategoryTitle18' },
+      { component: 'CategoryMain18' },
+      { component: 'Ruler18' },
+      { component: 'Ugc18' },
+      DEPOIMENTOS,
+      { component: 'Editorial18', content: { title: 'Sobre a loja' } },
+      { component: 'Newsletter18' },
+    ],
+    product: [
+      { component: 'ProductInfo18' },
+      { component: 'Ugc18' },
+      { component: 'ProductDescription18' },
+      DEPOIMENTOS,
+      { component: 'Ruler18' },
+      { component: 'Editorial18', content: { title: 'Sobre a loja' } },
+      { component: 'Newsletter18' },
+    ],
+  },
+};
+
 /** As seções da loja com a família inteira, em todas as páginas. */
 export function selecoesDoTemplate(t: TemplateCompleto): LayoutSelection[] {
-  return t.itens.map(({ layoutKey, item }) => ({
+  const secao = (
+    { layoutKey, item }: { layoutKey: LayoutKey; item: LayoutItem },
+    pagina: string = item.pagina[0],
+    content?: ConteudoDaSecao
+  ): LayoutSelection => ({
     uid: crypto.randomUUID(),
     id: item.id,
     layoutKey,
-    pagina: item.pagina[0],
+    pagina,
     ...pinosDoTemplate(item),
-  }));
+    // Cópia: o conteúdo do mapa não pode virar estado mutável de uma seção.
+    ...(content ? { content: structuredClone(content) } : {}),
+  });
+  const desenho = COMPOSICAO_DAS_FAMILIAS[t.template];
+  if (!desenho) return t.itens.map(x => secao(x));
+
+  const porComponente = new Map(t.itens.map(x => [x.item.component, x]));
+  const composta = (pagina: string) =>
+    pagina in desenho && pagina !== 'common';
+  const feitas = new Set<string>();
+  return t.itens.flatMap(x => {
+    const pagina = x.item.pagina[0];
+    if (!composta(pagina) || CAMADAS.includes(x.item.selection))
+      return [secao(x)];
+    // A página composta entra inteira no lugar do seu primeiro item.
+    if (feitas.has(pagina)) return [];
+    feitas.add(pagina);
+    return (desenho[pagina as Exclude<Pagina, 'common'>] ?? []).flatMap(
+      ({ component, content }) => {
+        const achado = porComponente.get(component);
+        return achado ? [secao(achado, pagina, content)] : [];
+      }
+    );
+  });
 }
 
 /**

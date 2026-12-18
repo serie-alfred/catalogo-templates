@@ -71,6 +71,32 @@ const PAGINAS = [
   { slug: 'categoria', pagina: 'category', nome: 'Página de Categoria' },
   { slug: 'produto', pagina: 'product', nome: 'Página de Produto' },
 ];
+/**
+ * A sequência do desenho por página (`COMPOSICAO_DAS_FAMILIAS`): a página composta
+ * troca as peças dela pelos componentes do mapa, na mesma regra do
+ * `selecoesDoTemplate` — as comuns e as camadas (`CAMADAS`) continuam.
+ * Lê o bloco do .ts: `component: 'X'` direto, ou uma constante/função do arquivo
+ * que o declare (`TITULO(…)`, `DEPOIMENTOS`).
+ */
+const COMPOSICAO = (() => {
+  const ini = TS.indexOf('export const COMPOSICAO_DAS_FAMILIAS');
+  if (ini < 0) return {};
+  const bloco = TS.slice(ini, TS.indexOf('\n};', ini));
+  // TITULO(…) e DEPOIMENTOS: a constante/função do arquivo e o componente que ela declara.
+  const atalhos = Object.fromEntries(
+    [...TS.matchAll(/\nconst ([A-Z][A-Z_]*)\b[^\n]*\n?(?:[^\n]*\n){0,3}?[^\n]*component: '(\w+)'/g)].map(m => [m[1], m[2]])
+  );
+  const out = {};
+  for (const [, fam, corpo] of bloco.matchAll(/\n {2}'(\d+)': \{([\s\S]*?)\n {2}\},/g))
+    for (const [, pg, lista] of corpo.matchAll(/\n {4}(home|category|product): \[([\s\S]*?)\n {4}\],/g))
+      (out[fam] ??= {})[pg] = [...lista.matchAll(/component: '(\w+)'|\b([A-Z][A-Z_]*)\b/g)]
+        .map(m => m[1] ?? atalhos[m[2]])
+        .filter(Boolean);
+  return out;
+})();
+const CAMADAS = TS.match(/const CAMADAS = \[([^\]]*)\]/)?.[1].match(/[\w-]+/g) ?? [];
+const composta = (t, pagina) => COMPOSICAO[t]?.[pagina]?.filter(c => daFamilia(t).some(i => i.component === c));
+
 /** O que a página mostra (previewRender.belongsToPage), em ordem de selection. */
 const naPagina = (t, pagina) =>
   daFamilia(t)
@@ -78,9 +104,11 @@ const naPagina = (t, pagina) =>
       const pg = i.pagina[0];
       if (i.selection === 'spot') return false;
       if (i.selection === 'breadcrumb' && pagina === 'home') return false;
+      if (composta(t, pagina) && pg === pagina && !CAMADAS.includes(i.selection)) return false;
       return pg === pagina || pg === 'common';
     })
     .map(i => i.selection)
+    .concat((composta(t, pagina) ?? []).map(c => daFamilia(t).find(i => i.component === c).selection))
     .sort();
 
 /** Família → tema e família → componente → Nível 1, lidos dos blocos gerados. */
@@ -190,6 +218,7 @@ async function esperarLoja(page, alvo) {
   return lerLoja(page);
 }
 const componenteDe = (t, pagina, selection) =>
+  (composta(t, pagina) ?? []).find(c => daFamilia(t).some(i => i.component === c && i.selection === selection)) ??
   daFamilia(t).find(i => i.selection === selection && (i.pagina[0] === pagina || i.pagina[0] === 'common'))?.component;
 const difNivel1 = (t, pagina, secoes) =>
   secoes.flatMap(s => {

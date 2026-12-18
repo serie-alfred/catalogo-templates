@@ -18,7 +18,7 @@
   background-color: var(--breadcrumb-bg, #ffffff);
   color: var(--breadcrumb-text, var(--text-primary-color, #0f2238));
   font-family: var(--breadcrumb-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
-  line-height: normal;
+  line-height: 1.55;
   letter-spacing: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -48,7 +48,7 @@
   align-items: center;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 8px 32px 0;
+  padding: 20px 32px 0;
 }
 
 .list {
@@ -72,7 +72,6 @@
 .link {
   display: flex;
   align-items: center;
-  min-height: 44px;
   color: color-mix(in srgb, var(--breadcrumb-text, var(--text-primary-color, #0f2238)) 64%, var(--breadcrumb-bg, #ffffff));
 }
 .link:hover {
@@ -88,13 +87,12 @@
 .current {
   display: flex;
   align-items: center;
-  min-height: 44px;
   font-weight: 600;
 }
 
 @container (max-width: 960px) {
   .nav {
-    padding: 0 16px;
+    padding: 20px 16px 0;
     overflow-x: auto;
     white-space: nowrap;
     scrollbar-width: none;

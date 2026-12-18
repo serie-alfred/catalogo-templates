@@ -1,0 +1,108 @@
+/* Espelha organisms/Ugc18 (faststore.starter, família 18): o SCSS compilado com o sass,
+   `@media (max/min-width)` → `@container`, consultando o envelope `.ugc18Box`.
+   Mesmas vars de Nível 1, mesmos Níveis 3. Derivado (scripts/derivar-replica.mjs) — mexa no
+   SCSS de lá e derive de novo. O que é só do canvas está no fim, depois de "Só no catálogo". */
+
+.ugc18 {
+  width: 100%;
+  background-color: var(--ugc-bg, #eef6fc);
+  color: var(--ugc-text, var(--text-primary-color, #0f2238));
+  font-family: var(--ugc-font, var(--font-secundary, 'Montserrat', system-ui, sans-serif));
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.ugc18 *,
+.ugc18 *::before,
+.ugc18 *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.ugc18 :where(h2, p) {
+  margin: 0;
+}
+.ugc18 img {
+  display: block;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 32px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-family: var(--ugc-title-font, var(--font-primary, 'Inter', system-ui, sans-serif));
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: color-mix(in srgb, var(--ugc-text, var(--text-primary-color, #0f2238)) 62%, var(--ugc-bg, #eef6fc));
+}
+
+@media (max-width: 767px) {
+  .subtitle {
+    font-size: 14px;
+  }
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.photo {
+  aspect-ratio: 470/748;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--ugc-text, var(--text-primary-color, #0f2238)) 8%, var(--ugc-bg, #eef6fc));
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@container (max-width: 960px) {
+  .inner {
+    padding: 32px 16px;
+  }
+  .title {
+    font-size: 22px;
+  }
+  .grid {
+    display: flex;
+    gap: 10px;
+    margin: 0 -16px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+  .photo {
+    flex: 0 0 46%;
+    scroll-snap-align: start;
+  }
+}
+.ugc18Box {
+  container-type: inline-size;
+}
+
+/* ── Só no catálogo ───────────────────────────────────────────────────── */

@@ -405,6 +405,9 @@ import Editorial17 from '@/components/templates/home/template_17/Editorial';
 import Editorial18 from '@/components/templates/home/template_18/Editorial';
 import ClientReview17 from '@/components/templates/home/template_17/ClientReview';
 import ClientReview18 from '@/components/templates/home/template_18/ClientReview';
+import Despacho18 from '@/components/templates/home/template_18/Despacho';
+import Midia18 from '@/components/templates/home/template_18/Midia';
+import Ugc18 from '@/components/templates/category/template_18/Ugc';
 import Brand17 from '@/components/templates/home/template_17/Brand';
 import Newsletter17 from '@/components/templates/home/template_17/Newsletter';
 import Newsletter18 from '@/components/templates/home/template_18/Newsletter';
@@ -755,6 +758,9 @@ export const TemplateRegistry: Record<
   Editorial18,
   ClientReview17,
   ClientReview18,
+  Despacho18,
+  Midia18,
+  Ugc18,
   Brand17,
   Newsletter17,
   Newsletter18,

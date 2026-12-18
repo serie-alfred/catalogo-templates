@@ -8313,6 +8313,49 @@
         "required": []
       }
     },
+    "Despacho18": {
+      "path": "molecules/Despacho18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Faixa de despacho 18",
+        "description": "Faixa de despacho da família 18 (Esporte): caixa na cor escura da marca com o ícone (lista fixa) num círculo amarelo, o título em negrito com um trecho de destaque e a nota em letra miúda. Apresentacional — sem evento de analytics.",
+        "properties": {
+          "icon": {
+            "type": "string",
+            "title": "Ícone",
+            "enum": [
+              "clock",
+              "truck",
+              "box",
+              "bolt",
+              "store",
+              "shield"
+            ],
+            "enumNames": [
+              "Relógio / prazo",
+              "Entrega",
+              "Caixa / pacote",
+              "Raio / rápido",
+              "Loja / retirada",
+              "Selo / garantia"
+            ]
+          },
+          "highlight": {
+            "type": "string",
+            "title": "Destaque do título (em amarelo, ex.: PEDIDO APROVADO ATÉ O MEIO-DIA)"
+          },
+          "title": {
+            "type": "string",
+            "title": "Resto do título (ex.: — SEU PEDIDO É DESPACHADO NO MESMO DIA*)"
+          },
+          "note": {
+            "type": "string",
+            "title": "Nota em letra miúda (opcional)"
+          }
+        },
+        "required": []
+      }
+    },
     "Editorial08": {
       "path": "organisms/Editorial08",
       "schema": {
@@ -16153,6 +16196,66 @@
         "required": []
       }
     },
+    "Midia18": {
+      "path": "organisms/Midia18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Na mídia 18",
+        "description": "\"Na mídia\" da família 18 (Esporte): título e matérias lado a lado (imagem 16/10, data, título e link); trilho que rola de lado no mobile. Textos e links do CMS. Apresentacional — sem evento de analytics.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título da seção (ex.: SERIE//A na Mídia)"
+          },
+          "items": {
+            "type": "array",
+            "title": "Matérias",
+            "items": {
+              "type": "object",
+              "title": "Matéria",
+              "properties": {
+                "image": {
+                  "type": "string",
+                  "title": "Imagem (650x406)",
+                  "widget": {
+                    "ui:widget": "image-uploader"
+                  }
+                },
+                "imageAlt": {
+                  "type": "string",
+                  "title": "Texto alternativo da imagem"
+                },
+                "date": {
+                  "type": "string",
+                  "title": "Data (ex.: 22/02/2024)"
+                },
+                "title": {
+                  "type": "string",
+                  "title": "Título da matéria"
+                },
+                "url": {
+                  "type": "string",
+                  "title": "Link da matéria"
+                },
+                "linkLabel": {
+                  "type": "string",
+                  "title": "Texto do link (ex.: Ler mais)"
+                }
+              }
+            }
+          },
+          "ctaLabel": {
+            "type": "string",
+            "title": "Texto do botão abaixo das matérias (ex.: ACESSAR BLOG)"
+          },
+          "ctaUrl": {
+            "type": "string",
+            "title": "Link do botão (ex.: /blog)"
+          }
+        },
+        "required": []
+      }
+    },
     "MultiCategories04": {
       "path": "organisms/MultiCategories04",
       "schema": {
@@ -18502,25 +18605,45 @@
             "title": "Nome da barra de âncoras, para leitor de tela",
             "default": "Seções do produto"
           },
+          "navDescription": {
+            "type": "string",
+            "title": "Rótulo da âncora da descrição",
+            "default": "Descrição do produto"
+          },
+          "navSize": {
+            "type": "string",
+            "title": "Rótulo da âncora da tabela de medidas",
+            "default": "Tabela de dimensões e tamanhos"
+          },
+          "navSpecs": {
+            "type": "string",
+            "title": "Rótulo da âncora das características",
+            "default": "Principais características"
+          },
+          "navFaq": {
+            "type": "string",
+            "title": "Rótulo da âncora das perguntas",
+            "default": "Perguntas frequentes"
+          },
           "descriptionTitle": {
             "type": "string",
             "title": "Título da descrição",
-            "default": "Descrição"
+            "default": "Descrição do produto"
           },
           "sizeTitle": {
             "type": "string",
             "title": "Título da tabela de medidas",
-            "default": "Tabela de medidas"
+            "default": "TABELA DE DIMENSÕES E TAMANHOS"
           },
           "specsTitle": {
             "type": "string",
             "title": "Título das características",
-            "default": "Características"
+            "default": "PRINCIPAIS CARACTERÍSTICAS"
           },
           "faqTitle": {
             "type": "string",
             "title": "Título das perguntas frequentes",
-            "default": "Perguntas frequentes"
+            "default": "PERGUNTAS FREQUENTES"
           },
           "sizeTableSpecName": {
             "type": "string",
@@ -18578,6 +18701,34 @@
             "type": "string",
             "title": "Rótulo da referência (SKU) nas características (ex.: Referência)",
             "description": "Vazio = sem a linha."
+          },
+          "specsNote": {
+            "type": "string",
+            "title": "Nota depois das características (ex.: * A cor da foto pode variar no monitor)",
+            "widget": {
+              "ui:widget": "textarea"
+            }
+          },
+          "images": {
+            "type": "array",
+            "title": "Imagens da coluna à direita (usadas quando o produto não traz a especificação de imagens)",
+            "items": {
+              "type": "object",
+              "title": "Imagem",
+              "properties": {
+                "image": {
+                  "type": "string",
+                  "title": "Imagem (quadrada, ex.: 640x640)",
+                  "widget": {
+                    "ui:widget": "image-uploader"
+                  }
+                },
+                "imageAlt": {
+                  "type": "string",
+                  "title": "Texto alternativo da imagem"
+                }
+              }
+            }
           },
           "faq": {
             "type": "array",
@@ -24027,6 +24178,46 @@
             "title": "Conteúdo"
           }
         }
+      }
+    },
+    "Ugc18": {
+      "path": "organisms/Ugc18",
+      "schema": {
+        "type": "object",
+        "title": "[SerieA] Fotos de clientes 18",
+        "description": "Fotos de clientes da família 18 (Esporte): título, apoio e grade de 4 fotos verticais sobre o fundo claro da marca; trilho que rola de lado no mobile. Imagens do CMS. Apresentacional — sem evento de analytics.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Título (ex.: Clientes reais usando produtos comprados na loja)"
+          },
+          "subtitle": {
+            "type": "string",
+            "title": "Linha de apoio (ex.: Imagens foram compartilhadas nas redes sociais)"
+          },
+          "items": {
+            "type": "array",
+            "title": "Fotos",
+            "items": {
+              "type": "object",
+              "title": "Foto",
+              "properties": {
+                "image": {
+                  "type": "string",
+                  "title": "Imagem (470x748)",
+                  "widget": {
+                    "ui:widget": "image-uploader"
+                  }
+                },
+                "imageAlt": {
+                  "type": "string",
+                  "title": "Texto alternativo da imagem"
+                }
+              }
+            }
+          }
+        },
+        "required": []
       }
     }
   },

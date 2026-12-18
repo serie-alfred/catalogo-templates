@@ -3180,6 +3180,14 @@
         "imageAlt"
       ]
     },
+    "Despacho18": {
+      "Tray": [
+        "icon",
+        "highlight",
+        "title",
+        "note"
+      ]
+    },
     "Editorial08": {
       "Tray": [
         "eyebrowStart",
@@ -5238,6 +5246,14 @@
         "discountCtaUrl"
       ]
     },
+    "Midia18": {
+      "Tray": [
+        "title",
+        "items",
+        "ctaLabel",
+        "ctaUrl"
+      ]
+    },
     "MultiCategories04": {
       "Tray": [
         "title",
@@ -6481,6 +6497,10 @@
     "ProductDescription18": {
       "Tray": [
         "navLabel",
+        "navDescription",
+        "navSize",
+        "navSpecs",
+        "navFaq",
         "descriptionTitle",
         "sizeTitle",
         "specsTitle",
@@ -6491,6 +6511,8 @@
         "hiddenSpecs",
         "brandLabel",
         "referenceLabel",
+        "specsNote",
+        "images",
         "faq"
       ]
     },
@@ -7976,6 +7998,13 @@
       ],
       "Nuvemshop": [
         "html"
+      ]
+    },
+    "Ugc18": {
+      "Tray": [
+        "title",
+        "subtitle",
+        "items"
       ]
     }
   }

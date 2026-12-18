@@ -15,6 +15,11 @@
  * As duas origens são os irmãos `../faststore.starter` e `../global-templates`. Um
  * checkout em outro lugar (um worktree, ou um clone na ponta do origin) entra por
  * `DERIVAR_STARTER` e `DERIVAR_GLOBAL_TEMPLATES`, a raiz de cada repo.
+ *
+ * `DERIVAR_SO=<regex>` regera só os portes cujo `derivar.json` casa com a expressão
+ * (ex.: `DERIVAR_SO=Tray/.+/template_18/`) e pula as peças do catálogo: sem ele a
+ * rodada regrava todos os portes e as réplicas 08, e qualquer diferença de fim de
+ * linha ou de SCSS de outra família vira ruído no diff.
  */
 import fs from 'node:fs';
 import * as sass from 'sass';
@@ -149,7 +154,9 @@ function partes(arquivo, raiz) {
   return { cab: t.slice(0, i), extra: t.slice(j) };
 }
 
-for (const p of PECAS) {
+const SO = process.env.DERIVAR_SO ? new RegExp(process.env.DERIVAR_SO) : null;
+
+for (const p of SO ? [] : PECAS) {
   const base = aspas(
     sass
       .compile(`${STARTER}/${p.nome}/style.module.scss`, { style: 'expanded' })
@@ -270,6 +277,7 @@ for (const arq of [
   ...acharDerivar(`${GT}/Tray`),
   ...acharDerivar(`${GT}/Nuvemshop`),
 ]) {
+  if (SO && !SO.test(arq)) continue;
   const pasta = arq.slice(0, arq.lastIndexOf('/'));
   const d = JSON.parse(fs.readFileSync(arq, 'utf8'));
   // Peça feita de mais de um componente do starter (vitrine + card, PDP = galeria +
